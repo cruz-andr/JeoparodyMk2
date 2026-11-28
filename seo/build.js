@@ -52,13 +52,32 @@ function boardPage(b) {
 
 function structuredData(page) {
   if (page.home) {
+    /* The name Google shows above the result instead of the bare domain
+       comes from WebSite on the home page; the logo and image are what it may
+       show beside it. */
     return [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, description: page.description },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        alternateName: ['Jeoparody Trivia', 'Jeoparody: free daily trivia'],
+        url: `${SITE_URL}/`,
+        description: page.description,
+        inLanguage: 'en',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon-512.png`,
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'VideoGame',
         name: SITE_NAME,
         url: `${SITE_URL}/`,
+        image: `${SITE_URL}/og.png`,
         description: page.description,
         genre: ['Trivia', 'Quiz', 'Game show'],
         gamePlatform: 'Web browser',

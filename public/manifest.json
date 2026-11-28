@@ -1,7 +1,7 @@
 {
   "name": "Jeoparody",
   "short_name": "Jeoparody",
-  "description": "Play Jeopardy with friends. A daily board, private rooms, quickplay, and a host mode with a projector screen.",
+  "description": "Free Jeopardy-style trivia in your browser: a daily board and six daily clues from real episodes, quickplay, private rooms with friends, and community boards.",
   "start_url": "/menu",
   "scope": "/",
   "display": "standalone",
@@ -9,7 +9,9 @@
   "theme_color": "#0B0D1F",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
