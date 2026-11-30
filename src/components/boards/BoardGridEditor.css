@@ -473,7 +473,16 @@ button.ge-row.is-on .ge-row-text { color: #10121f; font-style: normal; }
     border-top: 1px solid rgba(242, 236, 224, 0.12);
   }
 
-  button.ge-final { min-height: 60px; }
+  /* Taller here, so the words sat at the top of the tile with the space under
+     them. The line is centred instead, and a long category drops under the
+     label rather than being cut to a word beside it. */
+  button.ge-final {
+    min-height: 60px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 3px;
+  }
+  .ge-final-text { max-width: 100%; }
 }
 
 /* ---------------------------------------------------------------- phone */
@@ -502,4 +511,12 @@ button.ge-action {
     display: inline-flex;
     align-items: center;
   }
+
+  /* The phone's own small print, up to a size that reads. */
+  .ge-tab-n { font-size: 0.75rem; }
+  button.ge-choices-toggle { font-size: 0.75rem; }
+
+  /* The hint tucks up under a field by 6px, which under the media box put
+     it against the box's edge. */
+  .media-attachment + .ge-hint { margin-top: 10px; }
 }

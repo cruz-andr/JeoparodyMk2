@@ -1209,3 +1209,19 @@ button.lobby-board-random.rolling svg { animation: lobby-die-roll 0.8s linear in
     gap: 8px;
   }
 }
+
+/* The room and quickplay clue clock: its own row above the category on a
+   phone, reserved whether or not the clock is showing so the category does
+   not jump when it goes away on a buzz. */
+@media (max-width: 768px) and (orientation: portrait), (max-width: 480px) {
+  .mp-question-content { padding-top: 84px; }
+  .mp-question-content .question-timer { top: 12px; right: auto; left: 50%; transform: translateX(-50%); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mp-question-content .question-header { padding-inline: 72px; }
+  .mp-question-content .question-timer { top: 12px; right: 12px; }
+}
+
+/* A name inside a sentence stays inside it: "Femi's turn to pick". */
+.turn-indicator-subtle .player-name,
+.buzzer-winner-text .player-name { display: inline; }

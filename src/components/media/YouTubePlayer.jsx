@@ -241,7 +241,13 @@ const YouTubePlayer = forwardRef(function YouTubePlayer(
       {/* Audio-only placeholder */}
       {audioOnly && isReady && (
         <div className="yt-audio-placeholder">
-          <span className="yt-audio-icon">&#9835;</span>
+          {/* Drawn, not a character: a phone is free to swap a music glyph
+              for its own emoji. */}
+          <span className="yt-audio-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" focusable="false">
+              <path d="M9 3h12v13.5a3.5 3.5 0 1 1-2-3.16V7h-8v9.5a3.5 3.5 0 1 1-2-3.16V3z" />
+            </svg>
+          </span>
           <span>Audio Clue</span>
         </div>
       )}

@@ -842,6 +842,14 @@ input.st-head-input {
 /* ── Phones ──────────────────────────────────────────────── */
 
 @media (max-width: 820px) {
+  /* Tracks that size to their widest control pushed a room lobby past a
+     320px phone; they take the column's width instead. */
+  .st-two { grid-template-columns: minmax(0, 1fr); }
+  .st-stack { grid-template-columns: minmax(0, 1fr); }
+  .st-code .st-cell { min-width: 0; }
+  .st-rule:has(.st-seg) { flex-direction: column; align-items: stretch; }
+  .st-rule .st-seg { width: 100%; }
+  button.st-seg-item { min-width: 0; padding: 9px 4px; }
   .st-top { padding: 10px 14px 8px; }
   /* The title is the page you are already on; the room needs the width. */
   .st-title { display: none; }
@@ -859,15 +867,18 @@ input.st-head-input {
   .st-cell { min-height: 28px; }
   .st-cell.is-head { min-height: 40px; }
   .st-cell .st-money { font-size: 0.85rem; }
-  .st-cell .st-head-text { font-size: 0.5rem; }
+  /* 8px was past reading. Larger, with the cell's padding given to the
+     words so a name like CAPITALS still fits one line at 320px. */
+  .st-cell.is-head { padding: 4px 2px; }
+  .st-cell .st-head-text { font-size: 0.6rem; }
   /* No scroll container: it would clip the selected tab where it rises out
      of the bar. The tabs share the width instead, as the archive's do. */
   button.st-tab { padding: 11px 8px; }
   button.st-tab.is-on { padding-top: 21px; padding-bottom: 18px; }
   .st-tab-name { font-size: 0.9rem; letter-spacing: 1.2px; }
-  .st-tab-note { font-size: 0.7rem; letter-spacing: 0.8px; }
+  .st-tab-note { font-size: 0.75rem; letter-spacing: 0.6px; }
   .st-plate { min-height: 46px; }
   .st-plate img { height: 30px; }
   .st-plate .st-name { font-size: 1.5rem; }
-  .st-status { min-width: 76px; font-size: 0.7rem; }
+  .st-status { min-width: 76px; font-size: 0.75rem; }
 }

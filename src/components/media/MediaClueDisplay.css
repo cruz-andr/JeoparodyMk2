@@ -74,3 +74,10 @@
     max-height: 250px;
   }
 }
+
+/* Replay sits under a clip a thumb has to find mid clue; 29px was short of
+   it. The credit line under a picture was 10.9px. */
+@media (max-width: 640px), (max-height: 500px) {
+  .media-btn { min-height: 44px; padding: 8px 20px; }
+  .media-credit { font-size: 0.75rem; }
+}

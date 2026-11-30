@@ -752,3 +752,110 @@
   text-align: center;
   color: rgba(242, 236, 224, 0.45);
 }
+
+/* ── Phone polish ───────────────────────────────────────── */
+
+@media (max-width: 780px) {
+  /* The header stays one line. A long display name used to wrap the rail and
+     drop onto a row of its own under the wordmark; it now takes what is left
+     beside it and trails off instead. */
+  .menu-rail {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .menu-brand {
+    flex-shrink: 0;
+  }
+
+  .menu-identity {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .menu-identity-wrap {
+    min-width: 0;
+  }
+
+  .menu-player {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    /* A fingertip's worth of height, though the word is small. */
+    min-height: 44px;
+  }
+
+  .menu-player:not(:has(img)) {
+    display: block;
+    line-height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Today's categories: a name that runs to two lines had no room above or
+     below it and sat against the edges of its tile. */
+  .menu-rail-head {
+    padding: 0 16px;
+  }
+
+  .menu-rail-row {
+    padding: 8px 16px;
+  }
+
+  /* The smallest type on the page, brought up to a size a phone can be read
+     at without pinching. */
+  .menu-category-meta,
+  .menu-category-streak {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+
+  .menu-notice {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* The button reads as the thing to press when it spans the card, rather
+     than stopping two thirds of the way across. */
+  .menu-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .menu-cta {
+    width: 100%;
+    padding: 16px 20px;
+  }
+
+  /* Two even columns, so a long streak or a five figure score has its half
+     of the card and the labels stay on one line. */
+  .menu-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+  }
+
+  .menu-bigstat {
+    min-width: 0;
+  }
+
+  .menu-bigstat-value {
+    /* 36px, easing down on the narrowest phones so -$12,400 keeps to its own
+       half of the card. */
+    font-size: clamp(2rem, 9.5vw, 2.25rem);
+    white-space: nowrap;
+  }
+
+  .menu-bigstat-label {
+    white-space: nowrap;
+  }
+
+  .menu-hero-title {
+    font-size: 2.5rem;
+  }
+}

@@ -145,3 +145,24 @@ button.bb-foot-link {
   button.bb-make { width: 100%; }
   .bb-topics { gap: 16px; }
 }
+
+@media (max-width: 640px) {
+  /* 16px, so focusing the search does not zoom the page on an iPhone, and an
+     ellipsis rather than a word sliced through when the hint does not fit. */
+  .bb-search { font-size: 1rem; text-overflow: ellipsis; }
+  button.bb-make,
+  .bb-empty .btn-primary { min-height: 44px; }
+  .bb-tools { margin-bottom: 8px; }
+
+  /* Taller words, same rule under them: the padding grows above, and the
+     underline still sits on the rule. */
+  button.bb-topic { padding: 12px 0 13px; }
+
+  /* The note gives way to the row's name, and wraps rather than running into
+     it. */
+  .bb-row-head h2 { flex: 0 0 auto; max-width: 62%; }
+  .bb-row-note { min-width: 0; font-size: 0.75rem; text-align: right; }
+
+  /* Inline in a sentence: the reach grows, the line does not. */
+  button.bb-foot-link { padding: 12px 0; margin: -12px 0; }
+}

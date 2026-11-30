@@ -139,7 +139,10 @@ export default function QuestionModal({
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="question-modal"
+        /* has-clock holds the clock's place on a phone from the moment the
+           clue opens, so a clip's wait does not drop the category down a
+           row when the clock appears. */
+        className={`question-modal${hasTimer && !showAnswer && !result ? ' has-clock' : ''}`}
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}

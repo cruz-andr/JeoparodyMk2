@@ -189,6 +189,34 @@
   .sixer-pips { bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 
+/* On a phone the clue is taller than the window and scrolls, and it scrolled
+   straight through the header and the marks, both of which are see-through:
+   the category ran over the date and Pass sat on the marks. Both get the clue's
+   own blue behind them, so the clue slides under them instead. At rest it is
+   the same blue on the same blue, so nothing is seen to change. */
+@media (max-width: 768px), (max-height: 640px) {
+  .daily-sixer-page .daily-header {
+    padding-bottom: 8px;
+    background: var(--jeopardy-blue);
+    /* Full bleed, and up to the top of the window, without moving the header. */
+    box-shadow: 0 0 0 100vmax var(--jeopardy-blue);
+    clip-path: inset(-100vmax -100vmax 0);
+  }
+
+  .sixer-pips {
+    bottom: 0;
+    padding: 16px 0 calc(26px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgba(14, 20, 103, 0), var(--jeopardy-blue) 12px);
+  }
+}
+
+@media (max-height: 640px) {
+  .sixer-pips {
+    padding-top: 12px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
 .daily-stats-mini {
   display: flex;
   flex-direction: column;

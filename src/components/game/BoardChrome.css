@@ -275,3 +275,11 @@ div.board-play-page {
   width: auto;
   vertical-align: middle;
 }
+
+@media (max-width: 768px) {
+  .wheel-state { font-size: 0.75rem; }
+  .wheel-podium-meta { font-size: 0.75rem; }
+  .wheel-podium-name { font-size: 0.75rem; letter-spacing: 1px; }
+}
+/* A name drawn by hand fits its podium instead of being cut at both ends. */
+.wheel-podium-name img { max-width: 100%; height: auto; max-height: 18px; margin-inline: auto; }
