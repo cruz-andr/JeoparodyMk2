@@ -85,6 +85,14 @@ await test('a pick about the response is kept only where the clue pointed at the
   // "This bird": the picture was the response, and recognising it is the clue.
   assert.equal(keepPlan({ article: 'Pelican', shows: 'response', spoils: false }, item('This', 'pelican')), true);
   assert.equal(keepPlan({ article: 'Pelican', shows: 'other', spoils: false }, item('This', 'pelican')), false);
+  /* The archive's usual link is the phrase, not the one word. "This bird
+     seen here is the national bird..." asked the real model on 1 Dec 2026
+     came back "Bald eagle", shows "response", and was thrown away, and the
+     clue then counted as having no picture and lost its whole column. */
+  assert.equal(keepPlan({ article: 'Bald eagle', shows: 'response', spoils: false }, item('this bird', 'the bald eagle')), true);
+  assert.equal(keepPlan({ article: 'Tulip', shows: 'response', spoils: false }, item('these flowers', 'tulips')), true);
+  assert.equal(keepPlan({ article: 'Bald eagle', shows: 'response', spoils: false }, item('seen here', 'the bald eagle')), true);
+  assert.equal(keepPlan({ article: 'Bald eagle', shows: 'other', spoils: false }, item('this bird', 'the bald eagle')), false);
   // Something named in the clue, not the response: kept.
   assert.equal(keepPlan({ article: 'Jewel Changi Airport', shows: 'other', spoils: false }, item('Rain Vortex', 'Singapore')), true);
   assert.equal(keepPlan({ article: 'X', shows: 'other', spoils: true }, item('Rain Vortex', 'Singapore')), false);
@@ -436,6 +444,21 @@ await test('a credit gets a short name out of whatever Commons says', () => {
 await test('Wikipedia: no free lead image is no picture', async () => {
   const stub = async () => ({ ok: true, json: async () => ({ query: { pages: { 1: { title: 'ALF (TV series)' } } } }) });
   assert.equal(await wikipediaPicture('ALF', { fetch: stub }), null);
+});
+
+await test('Wikipedia: a refusal sent as a 200 is a failure, not "no picture"', async () => {
+  const stub = async () => ({ ok: true, json: async () => ({ error: { code: 'maxlag', info: 'Waiting for a database server' } }) });
+  await assert.rejects(wikipediaPicture('Rufus the Hawk', { fetch: stub }), /maxlag/);
+  /* So the clue stays undecided and is asked about again, rather than being
+     remembered as having no picture and swapped off its board. */
+  const store = memoryStore();
+  const pictures = createCluePictures({
+    plan: async () => ({ shows: 'other', articles: [{ title: 'Rufus the Hawk', spoils: false }] }),
+    picture: (t) => wikipediaPicture(t, { fetch: stub }), store, retryDelayMs: 0,
+  });
+  const { missing } = await pictures.attach([{ ...RUFUS }]);
+  assert.deepEqual(missing, []);
+  assert.equal(store.m.size, 0);
 });
 
 console.log(`\n${passed} passed, ${failures.length} failed\n`);

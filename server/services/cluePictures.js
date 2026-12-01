@@ -131,8 +131,10 @@ export function planFrom(reply) {
   }
 }
 
-/* The words that pointed at the picture to ask what it is: "This", "here". */
-const POINTING = /^(this|these|that|those|here|it|she|he|they|him|her|seen here|shown here)$/i;
+/* The words that pointed at the picture to ask what it is: "This", "here",
+   and the archive's usual link, "this bird", "these flowers". A phrase that
+   names something else ("needle pen", "Arizona teachers") is not one. */
+const POINTING = /^(?:(?:this|these|that|those)(?:\s+[\w'\u2019-]+){0,3}|here|it|she|he|they|him|her|(?:seen|shown|pictured) here)$/i;
 const wordsOf = (text) => String(text ?? '').toLowerCase().replace(/\([^)]*\)/g, ' ').match(/[a-z0-9]+/g) ?? [];
 const STOP = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'on', 'for']);
 
@@ -210,7 +212,12 @@ async function wikiQuery(host, params, { fetch: get, timeoutMs }) {
   for (const [k, v] of Object.entries({ action: 'query', format: 'json', ...params })) url.searchParams.set(k, v);
   const res = await get(url, { headers: WIKI_HEADERS, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`wikipedia ${res.status}`);
-  return res.json();
+  /* A refusal (maxlag, a rate limit) can come back as a 200 with an error in
+     it. That is a failure, not "no picture": a clue decided to have none is
+     swapped off its board for good. */
+  const data = await res.json();
+  if (data?.error) throw new Error(`wikipedia: ${data.error.code ?? 'error'}`);
+  return data;
 }
 
 /* A title as words to compare: no case, accents, punctuation or "the". So
