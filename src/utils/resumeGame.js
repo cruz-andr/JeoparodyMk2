@@ -87,10 +87,13 @@ export function resumeView(result) {
     buzzerWinnerId: gs?.buzzedPlayerId ?? null,
     hostBuzzerOpen: Boolean(gs?.buzzWindowOpen),
     hostAnswerWindowOpen: Boolean(gs?.answerWindowOpen),
-    canBuzz: Boolean(question && gs.buzzWindowOpen && !gs.buzzedPlayerId && !you.buzzed && !you.skipped
+    // A pass does not close the buzzer: a player who passed can still buzz in.
+    canBuzz: Boolean(question && gs.buzzWindowOpen && !gs.buzzedPlayerId && !you.buzzed
       && !you.waiting && !gs.isDailyDouble && !timedOut),
     hasAlreadyBuzzed: Boolean(you.buzzed),
     hasSkipped: Boolean(you.skipped),
+    passedIds: question ? (gs.passedIds ?? []) : [],
+    answeredIds: question ? (gs.answeredIds ?? []) : [],
     hasSubmitted: Boolean(you.submitted),
     buzzTimedOut: timedOut,
     hasContinued: Boolean(timedOut && you.continued),

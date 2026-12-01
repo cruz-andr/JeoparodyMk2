@@ -485,6 +485,8 @@ export class GameStateManager {
     // players who lost the race from a clue they never got to answer.
     room.gameState.buzzes = room.gameState.buzzes || {};
     room.gameState.buzzes[playerId] = serverReactionTime;
+    // Buzzing in takes back a pass: a pass is "I'm out unless I think of it".
+    room.gameState.skippedPlayers?.delete(playerId);
 
     // Mark that a valid buzz was received (guards against stale timeout callbacks)
     room.gameState.buzzReceived = true;
@@ -1503,6 +1505,11 @@ export class GameStateManager {
         ...(fj.results ? { answer: fj.answer, results: fj.results } : {}),
       };
     }
+    /* Who has passed on the clue and who has had their shot at it, for a page
+       coming back mid-clue to draw the room's pass row. The sets themselves do
+       not survive being sent. */
+    shown.passedIds = [...(gs.skippedPlayers ?? [])];
+    shown.answeredIds = [...(gs.playersWhoBuzzed ?? [])];
     shown.you = this.viewerState(room, viewerId);
     return shown;
   }

@@ -73,7 +73,8 @@ export default function ControllerView({
   // ---- VERBAL MODE ----
   if (answerMode === 'verbal') {
     // Can buzz — show giant buzzer
-    if (canBuzz && hostBuzzerOpen && !buzzerWinnerId && !hasAlreadyBuzzed && !hasSkipped) {
+    // A pass leaves the buzzer up: buzzing in takes it back.
+    if (canBuzz && hostBuzzerOpen && !buzzerWinnerId && !hasAlreadyBuzzed) {
       return (
         <div className="controller-view">
           <motion.button
@@ -87,9 +88,11 @@ export default function ControllerView({
           >
             BUZZ
           </motion.button>
-          {onSkip && (
+          {hasSkipped ? (
+            <div className="controller-status">You passed. Buzz in if it comes to you.</div>
+          ) : onSkip && (
             <button className="controller-skip" onClick={onSkip}>
-              I don't know
+              Pass
             </button>
           )}
         </div>
@@ -111,7 +114,7 @@ export default function ControllerView({
       <div className="controller-view controller-waiting">
         <div className="controller-score">${score.toLocaleString()}</div>
         <div className="controller-status">
-          {hasAlreadyBuzzed ? 'Already buzzed' : hasSkipped ? 'Skipped' : 'Waiting...'}
+          {hasAlreadyBuzzed ? 'Already buzzed' : hasSkipped ? 'Passed' : 'Waiting...'}
         </div>
       </div>
     );

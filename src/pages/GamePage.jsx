@@ -35,6 +35,7 @@ import {
 import { money } from '../components/game/final/money';
 import { clampFinalWager, finalWagerLimit, wagerEntry } from '../utils/wagers';
 import { AI_BOARDS } from '../config/features';
+import PassRow from '../components/game/PassRow';
 import '../components/studio/studio.css';
 import './GamePage.css';
 import '../components/common/SignatureCanvas.css';
@@ -120,6 +121,10 @@ export default function GamePage() {
   const [_waitingForOthers, setWaitingForOthers] = useState(false); // Waiting for other players to continue
   const [correctAnswerReveal, setCorrectAnswerReveal] = useState(null); // Show correct answer to all after scoring
   const [hasSkipped, setHasSkipped] = useState(false); // Player clicked "I Don't Know"
+  /* The room's pass row: who has passed on this clue since the buzzers last
+     opened, and who has already had their shot at it. */
+  const [passedIds, setPassedIds] = useState([]);
+  const [answeredIds, setAnsweredIds] = useState([]);
   const [hasAlreadyBuzzed, setHasAlreadyBuzzed] = useState(false); // Player already buzzed (wrong answer) this question
   /* A typed response the server called close: one more go. And the last
      response typed, which the room is shown with its verdict. */
@@ -223,6 +228,8 @@ export default function GamePage() {
     setHasAlreadyBuzzed(view.hasAlreadyBuzzed);
     hasAlreadyBuzzedRef.current = view.hasAlreadyBuzzed;
     setHasSkipped(view.hasSkipped);
+    setPassedIds(view.passedIds ?? []);
+    setAnsweredIds(view.answeredIds ?? []);
     setBuzzTimedOut(view.buzzTimedOut);
     setHasContinued(view.hasContinued);
     setCanBuzz(view.canBuzz);
@@ -409,6 +416,8 @@ export default function GamePage() {
       setWaitingForOthers(false);
       setBuzzTimedOut(false);
       setHasSkipped(false);
+      setPassedIds([]);
+      setAnsweredIds([]);
       setHasAlreadyBuzzed(false);
       hasAlreadyBuzzedRef.current = false;
       setTypedAnswersForHost([]);
@@ -448,6 +457,11 @@ export default function GamePage() {
       }
     });
 
+    // Someone passed: the whole room sees it on the pass row.
+    const unsubPlayerSkipped = subscribe('game:player-skipped', ({ playerId }) => {
+      setPassedIds((ids) => (ids.includes(playerId) ? ids : [...ids, playerId]));
+    });
+
     // The clip has played: the buzzer is open, and its clock starts now.
     const unsubBuzzerOpened = subscribe('game:buzzer-opened', () => {
       setBuzzWaiting(false);
@@ -458,6 +472,10 @@ export default function GamePage() {
 
     // Someone buzzed first
     const unsubBuzzerWinner = subscribe('game:buzzer-winner', ({ playerId, reactionTime }) => {
+      // Their buzz took back any pass, and this clue is theirs to answer now.
+      setAnsweredIds((ids) => (ids.includes(playerId) ? ids : [...ids, playerId]));
+      setPassedIds((ids) => ids.filter((id) => id !== playerId));
+      if (playerId === currentPlayerId) setHasSkipped(false);
       setAnswerClose(0);
       setSaidNote(null);
       setBuzzerWinnerId(playerId);
@@ -522,7 +540,9 @@ export default function GamePage() {
         setSignalArrivedTime(Date.now());
         setCanBuzz(!hasAlreadyBuzzedRef.current); // Use ref for current value (closure would be stale)
         setShowAnswer(false);
-        setHasSkipped(false); // Reset skip for remaining eligible players
+        // The buzzers open again, and the server starts the passes over with them.
+        setHasSkipped(false);
+        setPassedIds([]);
         setBuzzTimerKey(prev => prev + 1);
       } else {
         // No one left to buzz, show correct answer then move on
@@ -865,6 +885,7 @@ export default function GamePage() {
       unsubSetupStarted();
       unsubBoardSet();
       unsubBuzzerOpened();
+      unsubPlayerSkipped();
       unsubGenreSelected();
       unsubCategoriesSet();
       unsubCategoryEdited();
@@ -1305,11 +1326,14 @@ export default function GamePage() {
 
     const reactionTime = Date.now() - signalArrivedTime;
     socketClient.emit('game:buzz-in', { roomCode, reactionTime });
+    // Buzzing in takes back a pass, here as on the server.
+    setHasSkipped(false);
+    setPassedIds((ids) => ids.filter((id) => id !== currentPlayerId));
     audioRef.current.playBuzz();
     setCanBuzz(false);
     setHasAlreadyBuzzed(true);
     hasAlreadyBuzzedRef.current = true;
-  }, [canBuzz, signalArrivedTime, roomCode]);
+  }, [canBuzz, signalArrivedTime, roomCode, currentPlayerId]);
 
   // Keyboard shortcut for buzzing in (Space/Enter)
   useEffect(() => {
@@ -1329,8 +1353,9 @@ export default function GamePage() {
   // Player clicks "I Don't Know" to skip the question
   const handleSkipQuestion = useCallback(() => {
     setHasSkipped(true);
+    setPassedIds((ids) => (ids.includes(currentPlayerId) ? ids : [...ids, currentPlayerId]));
     socketClient.emit('game:skip-question', { roomCode });
-  }, [roomCode]);
+  }, [roomCode, currentPlayerId]);
 
   // Buzz timer expired - no one buzzed in time
   const handleBuzzTimeUp = useCallback(() => {
@@ -1432,6 +1457,13 @@ export default function GamePage() {
     return <span className={className}>{player?.displayName || player?.name}</span>;
   };
 
+  /* The players a clue's passes are counted over, as the server counts them:
+     connected, seated, and not the host of a hosted room. */
+  const passPlayers = players.filter((p) => p.isConnected !== false && !p.waitingToJoin && !(isHostMode && p.isHost));
+
+  const passStillIn = passPlayers.filter((p) => !answeredIds.includes(p.id));
+  const everyonePassed = passStillIn.length > 0 && passStillIn.every((p) => passedIds.includes(p.id));
+
   /* Final Jeopardy's podiums, revealed as the show does: from the lowest
      score going in to the highest. Scores have already moved to where they
      ended, so where each started is worked back from the wager. */
@@ -1506,7 +1538,7 @@ export default function GamePage() {
         hostAnswerWindowOpen={hostAnswerWindowOpen}
         mcOptions={currentQuestion?.options}
         onBuzz={handleBuzz}
-        onSkip={() => socketClient.emit('game:skip-question', { roomCode })}
+        onSkip={handleSkipQuestion}
         onSubmitTypedAnswer={(answer) => socketClient.emit('player:submit-typed-answer', { roomCode, answer })}
         onSelectMCOption={(idx) => socketClient.emit('player:select-mc-option', { roomCode, optionIndex: idx })}
         score={myScore}
@@ -1931,38 +1963,32 @@ export default function GamePage() {
                     <ClueScreen clue={currentQuestion} text={currentQuestion.answer} />
                   </div>
 
-                  {/* Buzzer + Skip */}
+                  {/* Buzzer + Pass. A pass is not a lock-out: the buzzer stays
+                      up, and buzzing in takes the pass back. */}
                   {canBuzz && !buzzerWinnerId && !buzzTimedOut && (
-                    <div className="buzz-actions">
+                    <div className={`buzz-actions${hasSkipped ? ' has-passed' : ''}`}>
+                      <motion.button
+                        className="buzzer-button"
+                        onClick={handleBuzz}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                      >
+                        BUZZ IN!
+                      </motion.button>
+                      <span className="keyboard-hint">Press SPACE to buzz</span>
                       {!hasSkipped ? (
-                        <>
-                          <motion.button
-                            className="buzzer-button"
-                            onClick={handleBuzz}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                          >
-                            BUZZ IN!
-                          </motion.button>
-                          <span className="keyboard-hint">Press SPACE to buzz</span>
-                          {/* Pass, as solo and The Board call it. */}
-                          <button type="button" className="skip-link" onClick={handleSkipQuestion}>Pass</button>
-                        </>
+                        /* Pass, as solo and The Board call it. */
+                        <button type="button" className="skip-link" onClick={handleSkipQuestion}>Pass</button>
                       ) : (
-                        <p className="skip-status">Skipped. Waiting for others...</p>
+                        <p className="skip-status">You passed. Buzz in if it comes to you.</p>
                       )}
                     </div>
                   )}
 
                   {buzzWaiting && !buzzerWinnerId && (
                     <p className="waiting-for-answer">Buzzers open when the clip ends</p>
-                  )}
-
-                  {/* Already buzzed and got wrong — just wait */}
-                  {hasAlreadyBuzzed && !buzzerWinnerId && !buzzTimedOut && !canBuzz && !correctAnswerReveal && (
-                    <p className="waiting-for-answer">Waiting for other players...</p>
                   )}
 
                   {/* Buzzer Winner */}
@@ -2010,12 +2036,30 @@ export default function GamePage() {
                     />
                   )}
 
-                  {/* Nobody rang in: the response, then everyone moves on together. */}
+                  {/* Already had their shot and missed: out of this clue. */}
+                  {hasAlreadyBuzzed && !buzzerWinnerId && !buzzTimedOut && !canBuzz && !correctAnswerReveal && (
+                    <p className="waiting-for-answer">You&rsquo;ve had your shot at this one.</p>
+                  )}
+
+                  {/* Who has passed, while the buzzers are open. */}
+                  {!buzzerWinnerId && !buzzTimedOut && !correctAnswerReveal && !buzzWaiting && (
+                    <PassRow
+                      players={passPlayers}
+                      passedIds={passedIds}
+                      answeredIds={answeredIds}
+                      currentPlayerId={currentPlayerId}
+                      name={(p) => renderPlayerName(p)}
+                    />
+                  )}
+
+                  {/* Nobody (else) rang in: the response, then everyone moves on
+                      together. Said as it happened: on passes or on the clock,
+                      and after a miss or with nobody trying. */}
                   {buzzTimedOut && (
                     <TypedVerdict
                       tone="passed"
-                      label="Time's up"
-                      said="Nobody rang in. No points either way."
+                      label={everyonePassed ? 'Everyone passed' : 'Time\'s up'}
+                      said={answeredIds.length ? 'Nobody else rang in.' : 'Nobody rang in. No points either way.'}
                       truth={currentQuestion.question}
                     >
                       {!hasContinued ? (

@@ -1209,6 +1209,22 @@ test('a Final Jeopardy drawing is kept with the response, and only a real, small
   assert.equal(finalSketch({ src: png }), null);
 });
 
+/* A pass is not a lock-out: a player who passed can still buzz in, which
+   takes the pass back, and the clue only ends once everyone who could still
+   buzz has passed. */
+test('a player who passed can still buzz in, and the buzz takes the pass back', () => {
+  const { gm, code, sockets, room } = mkGame({ count: 3 });
+  gm.selectQuestion(sockets[0], code, 0, 0);
+  gm.startBuzzWindow(code);
+  const [a, b] = sockets.map((s) => s.sessionId);
+  assert.equal(gm.playerSkipped(code, a).allSkipped, false);
+  assert.equal(gm.playerSkipped(code, b).skippedCount, 2);
+  assert.deepEqual(gm.publicGameState(room, a).passedIds.sort(), [a, b].sort());
+  assert.equal(gm.recordBuzz(code, a, 10), true);
+  assert.equal(room.gameState.skippedPlayers.has(a), false);
+  assert.equal(gm.skipCount(room).skippedCount, 1);
+});
+
 test('an ineligible player cannot wager or answer in Final Jeopardy', () => {
   const { gm, code, sockets, room } = mkGame({ count: 2 });
   room.players.get(sockets[0].sessionId).score = 1000;
