@@ -1,4 +1,4 @@
-import { useRef, useCallback, useState } from 'react';
+import { useRef, useCallback, useEffect, useState } from 'react';
 import YouTubePlayer from './YouTubePlayer';
 import { socketClient } from '../../services/socket/socketClient';
 import './MediaClueDisplay.css';
@@ -12,15 +12,54 @@ import './MediaClueDisplay.css';
  * the photo, not centred in a wide box with the shadow round empty space. A
  * stand-in picture comes with its size (server/services/cluePictures.js), so
  * its room is held before it arrives and nothing jumps; any other picture is
- * measured when it loads. Until then the frame is a quiet pulse, and a
- * picture that cannot load says so rather than showing a broken image.
+ * measured when it loads. Until then the frame is a quiet pulse.
+ *
+ * A picture that fails is asked for once more on its own, a moment later: a
+ * blip on the way from Wikimedia should not cost a clue that cannot be read
+ * without its picture. If that fails too it says so rather than showing a
+ * broken image, with a way to ask again, and tells `onLost` so the clue's
+ * words can have the room back.
  */
-function CluePicture({ question }) {
+const RETRY_MS = 1200;
+
+/* The address asked for again, made different so no cache hands back the
+   failure. A picture in the clue itself (data:) is asked for as it is. */
+const againUrl = (url, tries) => (tries && /^https?:/i.test(url)
+  ? `${url}${url.includes('?') ? '&' : '?'}retry=${tries}`
+  : url);
+
+function CluePicture({ question, onLost }) {
   const known = question.mediaWidth > 0 && question.mediaHeight > 0
     ? question.mediaWidth / question.mediaHeight
     : null;
   const [ratio, setRatio] = useState(known);
+  // loading, ready, waiting (to ask once more) or failed
   const [state, setState] = useState('loading');
+  const [tries, setTries] = useState(0);
+
+  useEffect(() => {
+    if (state !== 'waiting') return undefined;
+    const timer = setTimeout(() => {
+      setTries((t) => t + 1);
+      setState('loading');
+    }, RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [state]);
+
+  const failed = useCallback(() => {
+    if (tries === 0) {
+      setState('waiting');
+    } else {
+      setState('failed');
+      onLost?.(true);
+    }
+  }, [tries, onLost]);
+
+  const askAgain = () => {
+    setTries((t) => t + 1);
+    setState('loading');
+    onLost?.(false);
+  };
 
   const loaded = useCallback((img) => {
     if (!img) return;
@@ -34,25 +73,31 @@ function CluePicture({ question }) {
   }, [loaded]);
 
   if (state === 'failed') {
-    return <p className="media-picture-lost">The picture for this clue did not load.</p>;
+    return (
+      <div className="media-picture-lost" role="status">
+        <p>The picture for this clue did not load.</p>
+        <button type="button" className="media-btn" onClick={askAgain}>Try again</button>
+      </div>
+    );
   }
 
   return (
     <>
       <div
         className="media-picture"
-        data-state={state}
+        data-state={state === 'waiting' ? 'loading' : state}
         data-shape={ratio ? (ratio < 0.9 ? 'tall' : ratio > 1.15 ? 'wide' : 'square') : 'unknown'}
         style={{ '--picture-ratio': ratio ?? 4 / 3 }}
       >
         <img
+          key={tries}
           ref={seen}
-          src={question.mediaData}
+          src={againUrl(question.mediaData, tries)}
           alt={question.altText || 'Clue image'}
           className="media-clue-image"
           decoding="async"
           onLoad={(e) => loaded(e.currentTarget)}
-          onError={() => setState('failed')}
+          onError={failed}
         />
       </div>
 
@@ -83,6 +128,8 @@ export default function MediaClueDisplay({
   fill = false,
   // Told when a clip has played to its end, so the clue's clock can start.
   onMediaDone = null,
+  // Told true when a picture could not be loaded, and false when asked again.
+  onPictureLost = null,
 }) {
   const playerRef = useRef(null);
 
@@ -126,7 +173,7 @@ export default function MediaClueDisplay({
   return (
     <div className={`media-clue-display${fill ? ' is-fill' : ''}`}>
       {question.mediaType === 'image' && question.mediaData && (
-        <CluePicture key={question.mediaData} question={question} />
+        <CluePicture key={question.mediaData} question={question} onLost={onPictureLost} />
       )}
 
       {question.mediaType === 'youtube' && question.mediaData && (

@@ -64,6 +64,10 @@ const measure = `(() => {
     input: r(document.querySelector('.typed-input')),
     column: r(document.querySelector('.clue-screen-media')),
     lost: document.querySelector('.media-picture-lost')?.textContent ?? null,
+    again: !!document.querySelector('.media-picture-lost button'),
+    screen: r(document.querySelector('.clue-screen')),
+    sideBySide: !!document.querySelector('.clue-screen.has-media'),
+    scrolled: document.querySelector('.question-modal-overlay')?.scrollTop ?? null,
     overflow: document.documentElement.scrollWidth - window.innerWidth,
     vw: window.innerWidth, vh: window.innerHeight,
   };
@@ -125,6 +129,8 @@ for (const size of sizes) {
     const wide = await b.evaluate(measure);
     check(`${size.name}: a picture with no size given takes its shape once it arrives`, near(wide.frame.width / wide.frame.height, 2),
       `${Math.round(wide.frame.width)}x${Math.round(wide.frame.height)}`);
+    check(`${size.name}: the next clue opens at the top of the clue layer, not where the last one was scrolled to`,
+      wide.scrolled === 0, `scrollTop ${wide.scrolled}`);
     check(`${size.name}: a long credit wraps rather than pushing the page sideways`,
       wide.overflow <= 0 && wide.credit.right <= wide.vw && wide.credit.left >= 0);
     await b.shot(`picture-clues-${tag}-wide.png`);
@@ -135,6 +141,11 @@ for (const size of sizes) {
     const lost = await b.evaluate(measure);
     check(`${size.name}: a picture that cannot load says so plainly`, /did not load/.test(lost.lost ?? '') && !lost.img, lost.lost);
     check(`${size.name}: and the clue still reads`, !!lost.text);
+    check(`${size.name}: with a way to ask for the picture again`, lost.again);
+    // Beside a picture they had well under half; on their own, their usual measure.
+    check(`${size.name}: the clue's words get the whole width back`,
+      !lost.sideBySide && lost.text && lost.screen && lost.text.width >= lost.screen.width * 0.6,
+      JSON.stringify({ text: lost.text?.width, screen: lost.screen?.width }));
     await b.shot(`picture-clues-${tag}-lost.png`);
   } catch (err) {
     bad++;

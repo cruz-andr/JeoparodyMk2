@@ -78,3 +78,8 @@
     --picture-max-h: 48vh;
   }
 }
+
+/* The picture could not be loaded: its note sits small above the words. */
+.clue-screen.media-lost .media-clue-display {
+  margin-bottom: clamp(12px, 2vh, 20px);
+}
