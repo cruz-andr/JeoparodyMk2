@@ -232,6 +232,21 @@ class SocketClient {
     });
   }
 
+  /* Who is in the room right now, from the server. Resolves with the list,
+     or null when the server cannot say (not seated there, not connected, or
+     no answer within a few seconds), so a caller never waits for ever. */
+  requestRoster(roomCode) {
+    return new Promise((resolve) => {
+      if (!this.socket?.connected) {
+        resolve(null);
+        return;
+      }
+      this.socket.timeout(5000).emit('room:roster', { roomCode }, (err, response) => {
+        resolve(!err && response?.success ? response.players : null);
+      });
+    });
+  }
+
   setReady(roomCode, ready) {
     this.emit('room:ready', { roomCode, ready });
   }

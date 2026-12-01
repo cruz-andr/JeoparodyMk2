@@ -1359,25 +1359,33 @@ export class GameStateManager {
   }
 
   // Disconnection
+  /* Returns true when the player was marked away, so the room can be told. */
   handleDisconnect(socket) {
     // Remove from matchmaking queue
     this.leaveMatchmakingQueue(socket);
 
     // Handle room disconnection - mark as disconnected but keep in room for reconnection
+    let away = false;
     const roomCode = this.sessionRooms.get(socket.sessionId);
     if (roomCode) {
       const room = this.rooms.get(roomCode);
       if (room) {
         const playerId = socket.sessionId;
         const player = room.players.get(playerId);
-        if (player) {
+        /* Only the socket the player is sitting on now. A phone that comes
+           back on a new connection before the server has given up on the old
+           one is already reconnected when the old one finally times out, and
+           marking them away then showed a player who was right there as gone. */
+        if (player && player.socketId === socket.id) {
           player.isConnected = false;
+          away = true;
           // Keep sessionRooms mapping so player can reconnect
           // Only remove playerRooms (socket.id mapping)
         }
       }
       this.playerRooms.delete(socket.id);
     }
+    return away;
   }
 
   // Reconnect a player to their room

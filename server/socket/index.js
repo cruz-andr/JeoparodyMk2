@@ -88,6 +88,18 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     if (socketId) io.to(socketId).emit(event, payload);
   }
 
+  /* Who is in the room, the whole list, to everyone in it. Sent after every
+     change to who is here or how they stand (an arrival, a return, a ready,
+     a leave, a kick, a dropped connection), so a screen that missed one of
+     the single events, because it was still loading the game page when the
+     next friend walked in, say, is put right by the next change rather than
+     showing the room as it was until somebody reloads. */
+  function sendRoster(roomCode) {
+    const room = gameManager.rooms.get(roomCode);
+    if (!room) return;
+    io.to(roomCode).emit('room:players', { roomCode, players: gameManager.publicPlayers(room) });
+  }
+
   /* One judge for every typed response on the site (services/answerJudge.js). */
   const answerJudge = getAnswerJudge({ log: (m) => logInfo({ msg: m }) });
   const actions = createGameActions({ gameManager, emitRoom, emitSplit, emitPlayer, archiveRoom, answerJudge });
@@ -341,24 +353,29 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     on('room:join', async ({ roomCode, displayName, signature }, callback) => {
       try {
         const result = await gameManager.joinRoom(socket, roomCode, displayName, signature);
-        socket.join(roomCode);
+        /* The room's own code, not the one typed: the room is found whatever
+           the case it was typed in, and its channel has to be the one every
+           broadcast to it goes to. */
+        const code = result.roomCode;
+        socket.join(code);
         callback({ success: true, ...result });
 
         // Notify others in room (include signature). A player coming back
         // by the code is a return: announcing them as new put a second copy
         // of them on everybody else's screen.
         if (result.isRejoin) {
-          socket.to(roomCode).emit('room:player-reconnected', {
+          socket.to(code).emit('room:player-reconnected', {
             playerId: socket.sessionId,
             displayName,
           });
         } else {
-          socket.to(roomCode).emit('room:player-joined', {
+          socket.to(code).emit('room:player-joined', {
             playerId: socket.sessionId,
             displayName,
             signature,
           });
         }
+        sendRoster(code);
       } catch (error) {
         callback({ success: false, error: error.message });
       }
@@ -379,6 +396,7 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       socket.to(roomCode).emit('room:player-left', {
         playerId: socket.sessionId,
       });
+      sendRoster(roomCode);
       actions.playerLeft(roomCode, socket.sessionId, left ?? {});
       settleHostedAnswers(roomCode);
       director.onPlayerGone(roomCode);
@@ -391,6 +409,20 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
         playerId: socket.sessionId,
         ready,
       });
+      sendRoster(roomCode);
+    });
+
+    /* The room's list as it stands, for a screen that has just started
+       listening: the game page subscribes when it loads, and anyone who
+       arrived while it was loading was announced to nobody. Only a player
+       seated in the room is told who else is in it. */
+    on('room:roster', ({ roomCode }, callback) => {
+      const room = gameManager.rooms.get(String(roomCode ?? '').toUpperCase());
+      if (!room || !room.players.has(socket.sessionId)) {
+        callback({ success: false, error: 'Not in this room' });
+        return;
+      }
+      callback({ success: true, roomCode: room.code, players: gameManager.publicPlayers(room) });
     });
 
     // Player reconnects to room after page reload
@@ -412,6 +444,7 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
         });
 
         callback(result);
+        sendRoster(roomCode);
       } else {
         console.log(`Reconnect failed: ${result.error}`);
         callback(result);
@@ -858,7 +891,11 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
         // Disconnect the kicked player's socket
         if (result.socketId) {
           io.to(result.socketId).emit('kicked', { reason: 'Removed by host' });
+          /* Out of the room's channel too, or the player who was removed
+             went on hearing every clue and every buzz. */
+          io.in(result.socketId).socketsLeave(roomCode);
         }
+        sendRoster(roomCode);
         actions.playerLeft(roomCode, result.playerId, { nextPickerId: result.nextPickerId });
         settleHostedAnswers(roomCode);
       }
@@ -924,8 +961,10 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       logInfo({ msg: 'Socket disconnected', socketId: socket.id, reason });
       sessionClaims.touch(socket.sessionId);
       const roomCode = gameManager.sessionRooms.get(socket.sessionId);
-      gameManager.handleDisconnect(socket);
+      const away = gameManager.handleDisconnect(socket);
       if (!roomCode) return;
+      // Everyone else sees them as away, and back when they return.
+      if (away) sendRoster(roomCode);
       actions.playerDropped(roomCode, socket.sessionId);
       settleHostedAnswers(roomCode);
       director.onPlayerGone(roomCode);
