@@ -75,11 +75,12 @@
   font-size: 3rem;
 }
 
+/* 12px is the floor for words anyone is meant to read. */
 .timer-label {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--text-secondary);
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .timer-small .timer-label {

@@ -191,3 +191,30 @@
   border: none;
   border-radius: 0;
 }
+
+/* Element-and-class weight, so the global `button` and `button:disabled` rules
+   cannot put the grey chip and the capitals back: before anything was drawn,
+   Clear and Undo came out as two grey boxes rather than words under the pad. */
+button.signature-action,
+button.signature-action:disabled {
+  background: none;
+  text-transform: none;
+  color: var(--jeopardy-gold-light);
+}
+
+button.signature-action:hover:not(:disabled) {
+  background: none;
+  transform: none;
+}
+
+/* Phones: Draw and Type, Clear and Undo all come up to a thumb sized target.
+   Clear and Undo hand the extra padding back with a negative margin, so the
+   line under the pad sits where it did. */
+@media (max-width: 900px) {
+  .mode-btn { min-height: 44px; }
+
+  .signature-action {
+    padding: 14px 6px;
+    margin: -10px -4px;
+  }
+}

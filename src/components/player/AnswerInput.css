@@ -194,13 +194,16 @@
     padding: var(--spacing-md);
   }
 
+  /* 16px keeps iOS from zooming in on focus; 44px is a thumb's height. */
   .answer-text-input {
     font-size: 1rem;
+    min-height: 44px;
     padding: var(--spacing-sm) var(--spacing-md);
   }
 
   .submit-button {
     font-size: 1rem;
+    min-height: 44px;
     padding: var(--spacing-sm) var(--spacing-md);
   }
 }

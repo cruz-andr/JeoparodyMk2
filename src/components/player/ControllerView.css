@@ -63,18 +63,20 @@
     inset 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
+/* Quiet next to the buzzer, but still readable and a thumb's height. */
 .controller-skip {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
   cursor: pointer;
-  padding: 8px 16px;
-  margin-top: 12px;
+  min-height: 44px;
+  padding: 8px 20px;
+  margin-top: 4px;
 }
 
 .controller-skip:hover {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---- BUZZED STATE ---- */

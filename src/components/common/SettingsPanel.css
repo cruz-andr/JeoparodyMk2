@@ -129,6 +129,7 @@
 }
 
 .radio-label {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 8px 14px;
@@ -143,6 +144,10 @@
    the same row. The whole option is the control instead. */
 .radio-label input {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -264,6 +269,15 @@
   color: var(--text-secondary);
 }
 
+/* The volume control sits outside .volume-slider, so none of the rules above
+   reached it and it came out as the system blue slider. Gold, like every
+   other control in the sheet. */
+.settings-group input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: var(--jeopardy-gold);
+}
+
 /* Footer */
 .settings-footer {
   display: flex;
@@ -278,8 +292,19 @@
     flex-direction: column;
   }
 
-  .radio-label {
+  /* `.settings-group label` outweighs `.radio-label` and made it a block, so
+     the words sat at the top of a taller option instead of in its middle. */
+  .settings-group label.radio-label {
+    display: flex;
     width: 100%;
+    min-height: 44px;
+  }
+
+  /* The field padding every input gets left the slider a 48px box with the
+     track floating in it, and a gap under it wider than between sections. */
+  .settings-group input[type="range"] {
+    height: 36px;
+    padding: 0;
   }
 }
 

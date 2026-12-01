@@ -49,3 +49,12 @@
 
 /* Both actions wear `quiet-action` from globals.css, the anchor and the
    button alike, so they are one rule there and nothing here. */
+
+/* Phones: a thumb sized target, the words where they were. */
+@media (max-width: 900px) {
+  .error-screen-actions .quiet-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

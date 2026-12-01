@@ -62,3 +62,17 @@
 .btn-back:hover {
   color: var(--jeopardy-gold);
 }
+
+/* Phones: the code's label had no room above its box, and both buttons were
+   34px tall, short of a thumb. */
+@media (max-width: 768px) {
+  .join-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .join-form .btn-primary,
+  .btn-back {
+    min-height: 44px;
+  }
+}

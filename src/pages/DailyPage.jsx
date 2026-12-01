@@ -172,6 +172,24 @@ export default function DailyPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /* The clue is a fixed layer under the header, so it has to know where the
+     header ends. That moves: the week note runs to two lines on a narrow phone
+     and the page's top padding changes with the window. The header's foot is
+     kept on the page as --sixer-head for the clue's top padding. */
+  const trackHeader = useCallback((header) => {
+    if (!header) return undefined;
+    const page = header.parentElement;
+    const mark = () => page.style.setProperty('--sixer-head', `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
+    mark();
+    const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(mark) : null;
+    watch?.observe(header);
+    window.addEventListener('resize', mark);
+    return () => {
+      watch?.disconnect();
+      window.removeEventListener('resize', mark);
+    };
+  }, []);
+
   /* The clue the player is on, taken from what has actually been played rather
      than from the stored cursor. A reload between grading a clue and closing it
      would otherwise land on a clue that is both current and already answered.
@@ -382,7 +400,7 @@ export default function DailyPage() {
     <div className="daily-page daily-sixer-page">
       {/* The clue fills the screen, so this rides above it: without it there is
           no way out of a run until the sixth clue is answered. */}
-      <header className="daily-header">
+      <header className="daily-header" ref={trackHeader}>
         <button onClick={handleBackToMenu} className="btn-back back-chevron" aria-label="Back to menu" title="Back to menu">
           &lsaquo;
         </button>

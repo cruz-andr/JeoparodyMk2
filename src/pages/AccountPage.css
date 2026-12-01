@@ -61,7 +61,16 @@
   color: var(--text-muted);
 }
 
-.account-rows dd { margin: 0; font-size: 0.92rem; }
+.account-rows dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.92rem;
+  /* Right aligned like the rest of the column, including when a long username
+     and its Change link wrap onto two lines, and a long email breaks rather
+     than pushing the page sideways. */
+  text-align: right;
+  overflow-wrap: anywhere;
+}
 
 .account-danger {
   background: none;
@@ -73,6 +82,12 @@
 }
 
 .account-danger:hover { text-decoration: underline; }
+
+/* The global `button.plain-btn` reset sets color: inherit at element-and-class
+   weight, which beat the single class colours above: Delete account came out
+   grey and Clear lost its gold. */
+button.account-link { color: var(--jeopardy-gold-light); }
+button.account-danger { color: var(--color-error); }
 
 .account-confirm {
   margin-top: 20px;
@@ -119,4 +134,21 @@
   letter-spacing: 0.3px;
   text-transform: none;
   color: rgba(152, 160, 204, 0.72);
+}
+
+/* Phones: readable labels, and thumb sized hit areas on the text links. The
+   padding is handed back with a negative margin, so nothing moves. */
+@media (max-width: 900px) {
+  .account-rows dt { font-size: 0.8rem; }
+  .account-dt-hint { font-size: 0.76rem; }
+  .account-hint { font-size: 0.84rem; }
+
+  .account-link,
+  .account-danger {
+    display: inline-block;
+    padding: 14px 6px;
+    margin: -14px -6px;
+  }
+
+  .account-confirm .account-link { margin: 0 -6px -14px; }
 }

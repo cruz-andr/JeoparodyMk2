@@ -188,9 +188,28 @@ body.wheel-locked #root {
 }
 
 .wheel-band.d1 .wheel-name {
-  font-size: 2rem;
   color: rgba(242, 236, 224, 0.95);
   text-shadow: none;
+}
+
+/* A long category name. At 2rem a 40 letter name ran to three lines and the
+   band grew past its 150px slot into the next category's tiles, and a single
+   long word ran off the right edge. The name now shrinks with its length
+   (--name-len, set per band) against the band's own width, so most names
+   keep one line; past the floor it wraps, and a word too long for the line
+   breaks rather than leaving the screen. Context rows keep their own size. */
+.wheel-band {
+  container-type: inline-size;
+}
+
+.wheel-band.playable .wheel-name {
+  font-size: 2rem;
+  font-size: clamp(1.25rem, calc(200cqi / var(--name-len, 10)), 2rem);
+  overflow-wrap: anywhere;
+}
+
+.wheel-band.context .wheel-name {
+  overflow-wrap: anywhere;
 }
 
 .wheel-fade {
@@ -240,4 +259,10 @@ body.wheel-locked #root {
 @media (prefers-reduced-motion: reduce) {
   .wheel-track,
   .wheel-band { transition: none; }
+}
+
+/* A phone on its side: the wheel is barely taller than one category, and a
+   90px fade sat over the centred row's name. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wheel-fade { height: 36px; }
 }

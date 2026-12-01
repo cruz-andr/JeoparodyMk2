@@ -47,6 +47,11 @@
 }
 .edit-save:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* Element-and-class weight: the global `button.plain-btn` reset sets
+   color: inherit, which beat the gold above and left both words white. */
+button.edit-back,
+button.edit-save { color: var(--jeopardy-gold-light); }
+
 .edit-body {
   max-width: 360px;
   margin: 0 auto;
@@ -65,3 +70,20 @@
   line-height: 1.5;
   color: rgba(152, 160, 204, 0.8);
 }
+
+/* Phones: Cancel and Save are thumb sized; the negative margin keeps the words
+   where they were. */
+@media (max-width: 900px) {
+  .edit-back,
+  .edit-save {
+    padding: 14px 8px;
+    margin: -14px -8px;
+  }
+
+  .edit-note,
+  .edit-elsewhere { font-size: 0.84rem; }
+}
+
+/* The section already says "Your name" above the pad; the pad's own label
+   said it again directly underneath. */
+.edit-body .signature-label { display: none; }

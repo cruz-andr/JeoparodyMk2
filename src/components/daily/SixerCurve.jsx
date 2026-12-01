@@ -16,7 +16,7 @@ const BASE = 150;
 const PEAK = 22;
 const TICKS = 8;
 /* The drawing scales to the column, so on a phone its 12 unit labels came out
-   about six pixels tall. There it gets half the ticks and labels twice the
+   about six pixels tall. There it gets half the ticks and labels over twice the
    size, which is what fits under the curve at a size that can be read. */
 const PHONE_TICKS = 4;
 
@@ -41,7 +41,7 @@ function smooth(points) {
 export default function SixerCurve({ stats, top: dayTop, score }) {
   const phone = useMediaQuery('(max-width: 480px)');
   const tickCount = phone ? PHONE_TICKS : TICKS;
-  const labelY = BASE + (phone ? 30 : 20);
+  const labelY = BASE + (phone ? 32 : 20);
   /* Wide enough for every score in the spread, so the estimate's reach past
      this run's clues is drawn rather than cut off. */
   const top = Math.max(dayTop, ...(stats?.scores ?? []).map((s) => s.score));

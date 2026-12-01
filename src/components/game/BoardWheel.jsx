@@ -368,7 +368,7 @@ export default function BoardWheel({
               className={`wheel-band d${Math.min(distance, 2)} ${
                 playable ? 'playable' : 'context'
               }`}
-              style={{ top: `${slot * SLOT}px` }}
+              style={{ top: `${slot * SLOT}px`, '--name-len': Math.max(String(name ?? '').length, 1) }}
             >
               <button
                 type="button"

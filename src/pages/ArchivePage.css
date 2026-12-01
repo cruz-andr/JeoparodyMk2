@@ -446,6 +446,13 @@
 
   .archive-today { padding: 0 10px; font-size: 0.8rem; letter-spacing: 1.2px; }
 
+  /* Every visit opens on this month, so Today and the next arrow start out
+     disabled, and globals.css's `button:disabled` grey turned them into two
+     pale slabs at the top of a dark page. Kept on the page's own tile, with
+     the dimmed label saying they are spent. */
+  .archive-step:disabled,
+  .archive-today:disabled { background: rgba(14, 20, 103, 0.35); }
+
   .archive-pitch { padding: 24px 6px; }
 
   .archive-pitch h2 { font-size: clamp(1.3rem, 6.4vw, 1.6rem); }

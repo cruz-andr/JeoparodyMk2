@@ -138,7 +138,7 @@ export default function SignatureCanvas({
       ctx.font = signatureFont();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(name, width / 2, height / 2);
+      ctx.fillText(name, width / 2, height / 2, width - 20);
 
       setHasContent(true);
 
