@@ -2019,6 +2019,17 @@ test('leaveRoom says who holds the pick when the leaver had it', () => {
   assert.equal(gm.leaveRoom(bystander, code).nextPickerId, null, 'not the picker: nothing changes');
 });
 
+test('leaveRoom from a socket not seated in the room changes nothing, its own seat elsewhere included', () => {
+  const { gm, code, sockets } = mkGame({ count: 2 });
+  const stranger = mkSocket();
+  // Seated at another table, under the same manager.
+  const other = gm.createRoom('multiplayer', stranger);
+  gm.joinRoom(stranger, other.code, 'Stranger');
+  assert.equal(gm.leaveRoom(stranger, code), null);
+  assert.equal(gm.rooms.get(code).players.size, sockets.length);
+  assert.equal(gm.sessionRooms.get(stranger.sessionId), other.code, 'still seated where they are');
+});
+
 test('the host of a hosted game gets back the rounds they wrote; a player does not', () => {
   const gm = new GameStateManager();
   const host = mkSocket('the-host');

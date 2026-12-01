@@ -124,6 +124,14 @@ class SocketClient {
     }
   }
 
+  /* Presence: sent if connected and dropped quietly if not, rather than
+     warned about or buffered to arrive stale after a reconnect. Not socket.io's
+     volatile, which also drops a message whenever the transport is mid-write,
+     and the one dropped could be the last place the picker settled on. */
+  emitQuiet(event, data) {
+    if (this.socket?.connected) this.socket.emit(event, data);
+  }
+
   // Listen to an event
   on(event, callback) {
     if (!this.socket) {
@@ -228,6 +236,21 @@ class SocketClient {
         } else {
           reject(new Error(response.error || 'Reconnection failed'));
         }
+      });
+    });
+  }
+
+  /* Who is in the room right now, from the server. Resolves with the list,
+     or null when the server cannot say (not seated there, not connected, or
+     no answer within a few seconds), so a caller never waits for ever. */
+  requestRoster(roomCode) {
+    return new Promise((resolve) => {
+      if (!this.socket?.connected) {
+        resolve(null);
+        return;
+      }
+      this.socket.timeout(5000).emit('room:roster', { roomCode }, (err, response) => {
+        resolve(!err && response?.success ? response.players : null);
       });
     });
   }

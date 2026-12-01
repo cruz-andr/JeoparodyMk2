@@ -187,11 +187,14 @@ export class GameStateManager {
     return result;
   }
 
+  /* Null for a room the socket is not seated in: nothing changes, the
+     socket's own seat elsewhere included, and the caller tells nobody. */
   leaveRoom(socket, roomCode) {
     const room = this.rooms.get(roomCode);
-    if (!room) return;
+    if (!room) return null;
 
     const playerId = socket.sessionId;
+    if (!room.players.has(playerId)) return null;
     room.players.delete(playerId);
     this.playerRooms.delete(socket.id);
     this.sessionRooms.delete(socket.sessionId);
@@ -227,15 +230,18 @@ export class GameStateManager {
     return next;
   }
 
+  /* Returns whether anything changed hands: false for a room the socket is
+     not seated in, so the room is not told about a stranger. The flag is
+     kept a plain true or false, whatever the client sent, because it goes
+     out to every screen in the room. */
   setPlayerReady(socket, roomCode, ready) {
     const room = this.rooms.get(roomCode);
-    if (!room) return;
+    if (!room) return false;
 
-    const playerId = socket.sessionId;
-    const player = room.players.get(playerId);
-    if (player) {
-      player.isReady = ready;
-    }
+    const player = room.players.get(socket.sessionId);
+    if (!player) return false;
+    player.isReady = Boolean(ready);
+    return true;
   }
 
   updateRoomSettings(socket, roomCode, settings) {
@@ -1374,25 +1380,33 @@ export class GameStateManager {
   }
 
   // Disconnection
+  /* Returns true when the player was marked away, so the room can be told. */
   handleDisconnect(socket) {
     // Remove from matchmaking queue
     this.leaveMatchmakingQueue(socket);
 
     // Handle room disconnection - mark as disconnected but keep in room for reconnection
+    let away = false;
     const roomCode = this.sessionRooms.get(socket.sessionId);
     if (roomCode) {
       const room = this.rooms.get(roomCode);
       if (room) {
         const playerId = socket.sessionId;
         const player = room.players.get(playerId);
-        if (player) {
+        /* Only the socket the player is sitting on now. A phone that comes
+           back on a new connection before the server has given up on the old
+           one is already reconnected when the old one finally times out, and
+           marking them away then showed a player who was right there as gone. */
+        if (player && player.socketId === socket.id) {
           player.isConnected = false;
+          away = true;
           // Keep sessionRooms mapping so player can reconnect
           // Only remove playerRooms (socket.id mapping)
         }
       }
       this.playerRooms.delete(socket.id);
     }
+    return away;
   }
 
   // Reconnect a player to their room

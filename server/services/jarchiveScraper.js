@@ -1,6 +1,8 @@
 import * as cheerio from 'cheerio';
-import { buildDailyChallenge } from './dailyBuilder.js';
-import { getCluePictures } from './cluePictures.js';
+import { buildBoard, buildDailyChallenge, sixerRows } from './dailyBuilder.js';
+import { settleRound, settleSixer } from './pictureSwaps.js';
+import { getCluePictures, SEEN_HERE } from './cluePictures.js';
+import { info as logInfo } from '../utils/log.js';
 
 const JARCHIVE_BASE = 'https://www.j-archive.com';
 
@@ -97,7 +99,9 @@ export function readClue($, $cell) {
     .trim();
   // The presenter's own link went with the stage direction.
   const kept = links.filter((l) => l.words && !(stage && stage.includes(l.words.replace(/[.\s]+$/, ''))));
-  if (!kept.length) return { text, media: null };
+  /* "Seen here" with no link: the archive lost the link along with the
+     picture, and the clue still sends the player to look at one. */
+  if (!kept.length) return { text, media: SEEN_HERE.test(text) ? { kind: 'image', link: '' } : null };
   return {
     text,
     media: { kind: kept[0].kind, link: kept.map((l) => l.words).join(' | ') },
@@ -300,7 +304,13 @@ export function candidateGameIds(seed, attempts = CANDIDATE_ATTEMPTS) {
    of boards left in memory forever is a leak with a calendar attached. Oldest
    out first, which for this access pattern is close enough to least used. */
 const CACHE_LIMIT = 24;
-const dailyCache = new Map(); // date -> challenge
+/* A build that met a hiccup over its pictures (the model or Wikipedia not
+   answering; services/pictureSwaps.js) is served, but built again once this
+   has passed, by when the model has had its rest (cluePictures.js REST_MS).
+   Kept for good, it left "Seen here is Rufus the hawk" pointing at nothing
+   for the whole day after one 429. */
+export const RECHECK_MS = 2 * 60 * 1000;
+const dailyCache = new Map(); // date -> { challenge, recheckAt }
 const dailyInFlight = new Map(); // date -> promise
 
 // Exposed for tests; there is no reason to call this in normal operation.
@@ -309,14 +319,32 @@ export function _clearDailyCache() {
   dailyInFlight.clear();
 }
 
-function remember(dateString, challenge) {
-  dailyCache.set(dateString, challenge);
+function remember(dateString, challenge, now) {
+  dailyCache.delete(dateString);
+  dailyCache.set(dateString, {
+    challenge,
+    recheckAt: challenge.settled === false ? now + RECHECK_MS : Infinity,
+  });
   while (dailyCache.size > CACHE_LIMIT) {
     dailyCache.delete(dailyCache.keys().next().value);
   }
 }
 
-async function buildChallengeFor(fetchGame, dateString) {
+/**
+ * Rounds a column can be swapped in from, should a clue in one point at a
+ * picture there is none of (services/pictureSwaps.js): the same round of the
+ * day's later candidate games, in their fixed order, so every build of a day
+ * swaps in the same column. Each is fetched only if it is reached.
+ */
+export function spareRounds({ seed, after, round, fetchGame = fetchGameById, values, limit = 3 }) {
+  const ids = candidateGameIds(seed);
+  const from = ids.indexOf(after) + 1;
+  return ids.slice(from, from + limit).map((id) => async () => (
+    buildBoard((await fetchGame(id))?.clues?.filter((c) => c.round === round) ?? [], values ? { values } : {})
+  ));
+}
+
+async function buildChallengeFor(fetchGame, dateString, pictures) {
   const seed = getDailySeed(dateString);
   const problems = [];
 
@@ -329,8 +357,24 @@ async function buildChallengeFor(fetchGame, dateString) {
         gameId,
       });
 
-      if (challenge) return challenge;
-      problems.push(`${gameId}: incomplete rounds`);
+      if (!challenge) {
+        problems.push(`${gameId}: incomplete rounds`);
+        continue;
+      }
+      /* Stand-in pictures for its picture clues (services/cluePictures.js),
+         and none that point at nothing (services/pictureSwaps.js). */
+      const board = await settleRound(challenge.board, {
+        pictures,
+        spares: spareRounds({ seed, after: gameId, round: 'jeopardy', fetchGame }),
+        log: (msg) => logInfo({ msg, date: dateString }),
+      });
+      const sixer = await settleSixer(challenge, gameData.clues.filter((c) => c.round === 'double_jeopardy'), {
+        pictures, seed, rows: sixerRows(dateString),
+      });
+      /* Not final: built again later on the server, and not kept by the
+         browser (src/services/api/jeopardyService.js). */
+      if (board.unsettled || sixer.unsettled) challenge.settled = false;
+      return challenge;
     } catch (error) {
       problems.push(`${gameId}: ${error.message}`);
     }
@@ -347,28 +391,38 @@ async function buildChallengeFor(fetchGame, dateString) {
  * Callers above this have already decided the day is one they are willing to
  * serve; this will happily build any date it is handed.
  */
-export async function getDailyChallenge({ fetchGame = fetchGameById, date, pictures = getCluePictures() } = {}) {
+export async function getDailyChallenge({
+  fetchGame = fetchGameById, date, pictures = getCluePictures(), now = Date.now,
+} = {}) {
   const dateString = date ?? getTodayDateString();
+  const held = dailyCache.get(dateString);
 
-  if (dailyCache.has(dateString)) return dailyCache.get(dateString);
+  if (held && now() < held.recheckAt) return held.challenge;
 
   // Share one build across everyone who asks while it is still running, so a
   // burst of visitors does not become a burst of scrapes.
-  if (dailyInFlight.has(dateString)) return dailyInFlight.get(dateString);
+  if (!dailyInFlight.has(dateString)) {
+    const promise = buildChallengeFor(fetchGame, dateString, pictures)
+      .then((challenge) => {
+        remember(dateString, challenge, now());
+        return challenge;
+      })
+      .finally(() => {
+        // A failure must not be cached: the next request should try again.
+        if (dailyInFlight.get(dateString) === promise) dailyInFlight.delete(dateString);
+      });
+    dailyInFlight.set(dateString, promise);
+  }
+  const building = dailyInFlight.get(dateString);
 
-  const promise = buildChallengeFor(fetchGame, dateString)
-    .then(async (challenge) => {
-      // Stand-in pictures for its picture clues (services/cluePictures.js).
-      await pictures.attach(challenge.board.questions);
-      await pictures.attach(challenge.sixer.questions, { clueOf: (q) => q.clue, responseOf: (q) => q.answer });
-      remember(dateString, challenge);
-      return challenge;
-    })
-    .finally(() => {
-      // A failure must not be cached: the next request should try again.
-      if (dailyInFlight.get(dateString) === promise) dailyInFlight.delete(dateString);
+  /* A build that was not final is still the day's until a better one is
+     done: whoever asks meanwhile gets it at once rather than waiting on the
+     model, and if the new build fails outright it is kept for another while. */
+  if (held) {
+    building.catch(() => {
+      if (dailyCache.get(dateString) === held) held.recheckAt = now() + RECHECK_MS;
     });
-
-  dailyInFlight.set(dateString, promise);
-  return promise;
+    return held.challenge;
+  }
+  return building;
 }

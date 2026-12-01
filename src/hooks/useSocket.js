@@ -12,6 +12,7 @@ const socketApi = {
   leaveRoom: socketClient.leaveRoom.bind(socketClient),
   reconnectToRoom: socketClient.reconnectToRoom.bind(socketClient),
   setReady: socketClient.setReady.bind(socketClient),
+  requestRoster: socketClient.requestRoster.bind(socketClient),
 
   // Game actions
   startGame: socketClient.startGame.bind(socketClient),
@@ -160,7 +161,7 @@ export function useSocket() {
 export function useRoom(roomCode) {
   const socket = useSocket();
   const { subscribe, isConnected } = socket;
-  const { addPlayer, removePlayer } = useRoomStore();
+  const { addPlayer, removePlayer, setPlayers } = useRoomStore();
   const [roomState, setRoomState] = useState(null);
 
   useEffect(() => {
@@ -194,13 +195,42 @@ export function useRoom(roomCode) {
       setRoomState(data);
     });
 
+    /* The whole list, sent by the server after every change to who is in the
+       room. The single events above only ever add or take away one person, so
+       a screen that missed one stayed wrong until it was reloaded: a friend
+       who joined while this page was still loading never appeared. The list
+       puts it right on the next change, whatever was missed. */
+    const sameRoom = (code) => String(code ?? '').toUpperCase() === String(roomCode).toUpperCase();
+    const unsubRoster = subscribe('room:players', (data) => {
+      if (Array.isArray(data?.players) && sameRoom(data.roomCode)) setPlayers(data.players);
+    });
+
+    /* And the list as it stands now, asked for once we are listening: anyone
+       who arrived before then was announced to nobody on this screen. Asked
+       again when a phone comes back to the page, since a locked screen can
+       sleep through an arrival. */
+    let live = true;
+    const catchUp = () => {
+      socketApi.requestRoster(roomCode).then((list) => {
+        if (live && list) setPlayers(list);
+      });
+    };
+    catchUp();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') catchUp();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+
     return () => {
+      live = false;
+      document.removeEventListener('visibilitychange', onVisible);
       unsubPlayerJoined();
       unsubPlayerLeft();
       unsubPlayerReady();
       unsubGameStarted();
+      unsubRoster();
     };
-  }, [isConnected, roomCode, subscribe, addPlayer, removePlayer]);
+  }, [isConnected, roomCode, subscribe, addPlayer, removePlayer, setPlayers]);
 
   return {
     ...socket,

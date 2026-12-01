@@ -214,6 +214,64 @@ async function run() {
     assert.ok(await notEmitted(host, 'game:question-selected'));
   });
 
+  await test('the picker\'s pointer reaches the rest of the room, not the picker', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(host, guest);
+
+    const seen = once(guest, 'game:picker-pointer');
+    const echoed = notEmitted(host, 'game:picker-pointer');
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.deepEqual(await seen, { playerId: hostId, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await echoed, 'the picker is not sent their own pointer');
+  });
+
+  await test('a player without the pick cannot point, and nobody can once a clue is up', async (open) => {
+    const { host, guest, roomCode } = await startGame();
+    open.push(host, guest);
+
+    guest.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await notEmitted(host, 'game:picker-pointer'), 'not the picker');
+
+    const opened = once(guest, 'game:question-selected');
+    host.emit('game:select-question', { roomCode, categoryIndex: 0, pointIndex: 0 });
+    await opened;
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await notEmitted(guest, 'game:picker-pointer'), 'a clue is up');
+  });
+
+  await test('a picker who drops has their pointer cleared on the other screens', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(guest);
+
+    const pointed = once(guest, 'game:picker-pointer');
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 1 });
+    await pointed;
+    const gone = once(guest, 'game:picker-pointer');
+    host.disconnect();
+    assert.deepEqual(await gone, { playerId: hostId, categoryIndex: null, pointIndex: null });
+  });
+
+  await test('an old connection of the picker timing out late leaves the pointer they are moving now', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(guest);
+
+    // Back on a new connection while the server still holds the old one.
+    const back = await connect(hostId);
+    open.push(back);
+    const ack = await emitAck(back, 'room:reconnect', { roomCode });
+    assert.equal(ack.success, true);
+
+    const pointed = once(guest, 'game:picker-pointer');
+    back.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 1 });
+    assert.deepEqual(await pointed, { playerId: hostId, categoryIndex: 1, pointIndex: 1 });
+
+    const kept = notEmitted(guest, 'game:picker-pointer');
+    const stillHere = notEmitted(guest, 'room:players');
+    host.disconnect();
+    assert.equal(await kept, true, 'the old connection does not clear the pointer');
+    assert.equal(await stillHere, true, 'nor show the picker as away');
+  });
+
   await test('a non-host cannot replace the board mid-game', async (open) => {
     const { host, guest, roomCode } = await startGame();
     open.push(host, guest);
@@ -672,6 +730,126 @@ async function run() {
   });
 
   // --- Phase 4: players coming and going ---------------------------------
+
+  /* The next room:players a socket is sent that says what is asked. A room
+     sends one after every change, the asker's own arrival included, so the
+     next one to come is not always the one a step is waiting on. */
+  const rosterWhere = (socket, ok, timeout = 3000) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      socket.off('room:players', look);
+      reject(new Error('timed out waiting for room:players'));
+    }, timeout);
+    function look(msg) {
+      if (!ok(msg)) return;
+      clearTimeout(timer);
+      socket.off('room:players', look);
+      resolve(msg);
+    }
+    socket.on('room:players', look);
+  });
+  const names = (msg) => msg.players.map((p) => p.displayName).sort().join(',');
+  const named = (list) => (msg) => names(msg) === list;
+
+  await test("every player in a lobby is sent the room's whole list on each arrival, ready, leave and kick", async (open) => {
+    const ids = { host: `h-${Math.random()}`, one: `a-${Math.random()}`, two: `b-${Math.random()}` };
+    const host = await connect(ids.host);
+    const one = await connect(ids.one);
+    const two = await connect(ids.two);
+    open.push(host, one, two);
+    const { roomCode } = await emitAck(host, 'room:create', { type: 'multiplayer', settings: {} });
+    await emitAck(host, 'room:join', { roomCode, displayName: 'Host' });
+    await emitAck(one, 'room:join', { roomCode, displayName: 'One' });
+
+    // The first friend hears the second arrive as the full list, not a diff.
+    let heard = rosterWhere(one, named('Host,One,Two'));
+    await emitAck(two, 'room:join', { roomCode, displayName: 'Two' });
+    const msg = await heard;
+    assert.equal(msg.roomCode, roomCode);
+    assert.ok(msg.players.every((p) => p.userId === undefined && p.correct === undefined), 'nothing private is in it');
+
+    heard = rosterWhere(one, (m) => m.players.find((p) => p.id === ids.two)?.isReady === true);
+    two.emit('room:ready', { roomCode, ready: true });
+    await heard;
+
+    heard = rosterWhere(one, named('Host,One'));
+    two.emit('room:leave', { roomCode });
+    await heard;
+
+    // Back again, then removed by the host: gone from the list, and out of
+    // the room's channel, so they hear nothing more from it.
+    const back = await connect(ids.two);
+    open.push(back);
+    heard = rosterWhere(one, named('Host,One,Two'));
+    await emitAck(back, 'room:join', { roomCode, displayName: 'Two' });
+    await heard;
+    heard = rosterWhere(one, named('Host,One'));
+    host.emit('host:kick-player', { roomCode, playerId: ids.two });
+    await heard;
+    const deaf = notEmitted(back, 'room:settings-updated', 400);
+    const told = once(one, 'room:settings-updated');
+    host.emit('room:update-settings', { roomCode, settings: { questionTimeLimit: 15000 } });
+    await told;
+    assert.equal(await deaf, true, 'a removed player hears no more from the room');
+  });
+
+  await test('a screen that starts listening late asks for the list, and only a seated player is told it', async (open) => {
+    const host = await connect(`h-${Math.random()}`);
+    const one = await connect(`a-${Math.random()}`);
+    const stranger = await connect(`s-${Math.random()}`);
+    open.push(host, one, stranger);
+    const { roomCode } = await emitAck(host, 'room:create', { type: 'multiplayer', settings: {} });
+    await emitAck(host, 'room:join', { roomCode, displayName: 'Host' });
+    await emitAck(one, 'room:join', { roomCode, displayName: 'One' });
+
+    const roster = await emitAck(one, 'room:roster', { roomCode: roomCode.toLowerCase() });
+    assert.equal(roster.success, true);
+    assert.deepEqual(roster.players.map((p) => p.displayName).sort(), ['Host', 'One']);
+    const refused = await emitAck(stranger, 'room:roster', { roomCode });
+    assert.equal(refused.success, false);
+    assert.equal(refused.players, undefined);
+
+    // Nor can a stranger who knows the code have the room sent anything.
+    const quiet = notEmitted(one, 'room:players', 400);
+    const unready = notEmitted(one, 'room:player-ready', 400);
+    stranger.emit('room:ready', { roomCode, ready: true });
+    assert.equal(await quiet, true, 'a stranger saying ready sends the room no list');
+    assert.equal(await unready, true, 'nor a ready');
+
+    // A seated player's ready goes out as a plain true or false.
+    const heard = rosterWhere(host, (m) => m.players.some((p) => p.displayName === 'One' && p.isReady === true));
+    one.emit('room:ready', { roomCode, ready: 'x'.repeat(50) });
+    await heard;
+  });
+
+  await test('a dropped connection shows as away, and an old connection timing out late does not', async (open) => {
+    const oneId = `a-${Math.random()}`;
+    const host = await connect(`h-${Math.random()}`);
+    const one = await connect(oneId);
+    open.push(host);
+    const { roomCode } = await emitAck(host, 'room:create', { type: 'multiplayer', settings: {} });
+    await emitAck(host, 'room:join', { roomCode, displayName: 'Host' });
+    let heard = rosterWhere(host, named('Host,One'));
+    await emitAck(one, 'room:join', { roomCode, displayName: 'One' });
+    await heard;
+
+    const oneIs = (connected) => (m) => m.players.find((p) => p.id === oneId)?.isConnected === connected;
+    heard = rosterWhere(host, oneIs(false));
+    one.disconnect();
+    await heard;
+
+    heard = rosterWhere(host, oneIs(true));
+    const back = await connect(oneId);
+    open.push(back);
+    const ack = await emitAck(back, 'room:reconnect', { roomCode });
+    assert.equal(ack.success, true);
+    await heard;
+
+    /* A phone that came back on a new connection before the server gave up
+       on the old one: the old one going now must not mark them away. */
+    const ghost = { id: 'an-old-socket', sessionId: oneId };
+    assert.equal(gameManager.handleDisconnect(ghost), false);
+    assert.equal(gameManager.rooms.get(roomCode).players.get(oneId).isConnected, true);
+  });
 
   await test('the host leaving a hosted game ends it for the players, rather than stranding them', async (open) => {
     const { host, guest, roomCode, hostId } = await startHostGame();

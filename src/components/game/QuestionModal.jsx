@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Timer from '../common/Timer';
 import ClueScreen from './ClueScreen';
@@ -81,6 +81,15 @@ export default function QuestionModal({
     return () => clearTimeout(fallback);
   }, [question, clip, clipWaitMs]);
 
+  /* And at the top of the clue layer. The Sixer keeps this open from one clue
+     to the next, and a clue scrolled down to reach Pass on a short screen
+     left the next one opening scrolled, its category and value under the
+     header. */
+  const overlayRef = useRef(null);
+  useEffect(() => {
+    if (overlayRef.current) overlayRef.current.scrollTop = 0;
+  }, [question]);
+
   const handleTimeUp = () => {
     if (onTimeUp) {
       onTimeUp();
@@ -133,6 +142,7 @@ export default function QuestionModal({
 
   return (
     <motion.div
+      ref={overlayRef}
       className={`question-modal-overlay ${typed ? 'typed' : ''}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

@@ -18,11 +18,23 @@
  *      Wikimedia Commons its author and licence, which are shown with it.
  *
  * Decided once per clue and remembered (the clue_pictures table), so a board
- * costs this only the first time anybody is dealt it. A clue with no picture
- * found plays as text, as it did before. Video and audio clues are not asked
- * about: a still photo does not stand in for a clip, and the clues read whole
- * without one. Off without GROQ_API_KEY, under NODE_ENV=test, and with
- * CLUE_PICTURES=off.
+ * costs this only the first time anybody is dealt it.
+ *
+ * Some clues cannot be read without their picture: "Seen here is Rufus the
+ * hawk, assigned to pigeon control at this British sporting event". For
+ * those (pointsAtPicture) the lookup tries harder: the model names a few
+ * articles, best first, a title Wikipedia spells with other capitals is found
+ * by a search, and if still nothing has a free photo the model is asked once
+ * more, told what failed. A clue like that which ends with no picture is
+ * reported back as missing, and the boards swap it out rather than tell a
+ * player to look at nothing (services/pictureSwaps.js). Any other picture
+ * clue with no picture found plays as text, as it did before.
+ *
+ * Audio clues are not asked about, and nor is a video clue unless its words
+ * point at something to be seen: a still photo does not stand in for a clip,
+ * and most clip clues read whole without one. Off without GROQ_API_KEY, under
+ * NODE_ENV=test, and with CLUE_PICTURES=off; what was decided before is still
+ * used then.
  */
 import { createHash } from 'node:crypto';
 import { getDatabase } from '../config/database.js';
@@ -37,45 +49,92 @@ const PICTURE_WIDTH = 800;
 
 // ---------------------------------------------------------------- the model
 
-export function picturePrompt({ category, clue, link, response }) {
-  return `A Jeopardy! clue was shown on the show with a picture that is no longer available. Pick the English Wikipedia article whose main photo would best stand in for that picture.
+/*
+ * Whether a clue's own words send the player to its picture: "seen here",
+ * "shown here", "pictured", "check out", "this image", "on the monitor".
+ * Such a clue cannot be read whole without one. A picture clue that only
+ * links "this sporty car" to a photo reads fine as words, and is not one.
+ */
+/* "Seen here", "shown on the monitor": said only of something on screen. */
+export const SEEN_HERE = /\b(?:seen|shown|pictured|depicted|displayed|featured|photographed)\s+(?:here|on (?:the|our) (?:monitor|screen|video wall))\b/i;
+
+const LOOKS = [
+  SEEN_HERE,
+  /(?:^|[.!?;:]\s+|\(\s*)here(?:'s|\u2019s|\s+(?:is|are|we see|you see))\b/i,
+  /\bpictured\b/i,
+  /\b(?:this|these|our) (?:image|photo|photograph|snapshot)s?\b/i,
+  /\b(?:check out|take a look at|you see here|we see here)\b/i,
+  /\bon the (?:monitor|screen|video wall)\b/i,
+  /\bthe clue crew\b/i,
+];
+
+/** Whether a picture clue's words send the player to the picture. */
+export function pointsAtPicture(text) {
+  const words = String(text ?? '');
+  return LOOKS.some((re) => re.test(words));
+}
+
+export function picturePrompt({ category, clue, link, response, tried = [] }) {
+  const already = tried.length
+    ? `\nAlready tried, with no article or no free photo: ${tried.slice(0, 6).map((t) => `"${String(t).slice(0, 100)}"`).join(', ')}. Do not name these again.\n`
+    : '';
+  return `A Jeopardy! clue was shown on the show with a picture that is no longer available. Name the English Wikipedia articles whose main photo would best stand in for that picture.
 
 Category: ${String(category ?? '').slice(0, 80)}
 Clue: ${String(clue ?? '').slice(0, 400)}
 The words in the clue that linked to the picture: ${String(link ?? '').slice(0, 120)}
 Correct response: ${String(response ?? '').slice(0, 120)}
+${already}
+Step 1. What did the picture show? Read the whole clue, not only the linked words.
+- "response": the picture showed the correct response itself, and recognising it is the clue ("This man", "she", "this bird", "It's the type of performer seen here", "this plant").
+- "other": the picture showed something else the clue names or describes (a building, a sculpture, an object, an animal, a person mentioned in the clue). "Seen here is Rufus the hawk, assigned to pigeon control at this British sporting event" showed Rufus the hawk, not the event. "Seen here, Jean Smart's Charlene left ... this show" showed Jean Smart, not the show.
 
-Step 1. What did the picture show?
-- "response": the clue points at the picture to ask what it is ("This man", "she", "this bird", "seen here", "this plant"). The picture showed the correct response itself, and recognising it is the clue. That is fine to show.
-- "other": the picture showed something else the clue names or describes (a building, a sculpture, an object, a person mentioned in the clue).
+Step 2. Name up to three articles, best first.
+- First the article about exactly that thing: a particular person, place, building, artwork, object or animal ("Rufus the Hawk", "Jean Smart").
+- Then, in case that one has no photo, articles about the same kind of thing that would look the same in a photo: its species or breed, its make and model, the actor who played the part ("Harris's hawk").
+- Never a broad topic standing in for one particular thing (not "Bird", not "Footwear" for one pair of shoes, not "Portrait" for one painting).
+- Give each title exactly as Wikipedia spells it, capitals included. If no article fits, give an empty list.
 
-Step 2. Pick the article about exactly that thing: a particular person, place, building, artwork, object, animal breed or plant. Never a broad topic standing in for one particular thing (not "Footwear" for one pair of shoes, not "Portrait" for one painting). If no article is about that particular thing, the article is null.
-
-Step 3. "spoils" is true only if:
-- the photo would probably show the correct response written out (a title on a book cover or poster, a sign, a label, a flag or logo spelling it), or
-- the picture was "other" but the article you picked is about the correct response itself, or something that names it.
+Step 3. For each article, "spoils" is true only if:
+- its photo would probably show the correct response written out (a title on a book cover or poster, a sign, a label, a flag or logo spelling it), or
+- the picture was "other" but the article is about the correct response itself, or something that names it.
 A photo of the correct response for a "response" clue does not spoil it.
 
 Reply with ONLY a JSON object, no other text:
-{"shows": "response" or "other", "article": "<exact English Wikipedia article title>" or null, "spoils": true or false}`;
+{"shows": "response" or "other", "articles": [{"title": "<exact English Wikipedia article title>", "spoils": true or false}]}`;
 }
 
-/** The plan out of the model's reply, or null if it is not one. */
+/** The plan out of the model's reply, or null if it is not one:
+    { shows, articles: [{ title, spoils }], article, spoils }, the last two
+    being the first article's, for a reply in the older one-article shape. */
 export function planFrom(reply) {
   const text = String(reply ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/```(?:json)?/g, '');
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) return null;
   try {
     const parsed = JSON.parse(match[0]);
-    const article = typeof parsed.article === 'string' && parsed.article.trim() ? parsed.article.trim().slice(0, 200) : null;
-    return { article, spoils: parsed.spoils === true, shows: parsed.shows === 'other' ? 'other' : 'response' };
+    const titled = (t) => (typeof t === 'string' && t.trim() ? t.trim().slice(0, 200) : null);
+    const listed = Array.isArray(parsed.articles)
+      ? parsed.articles.map((a) => (typeof a === 'string'
+        ? { title: titled(a), spoils: false }
+        : { title: titled(a?.title), spoils: a?.spoils === true }))
+      : [{ title: titled(parsed.article), spoils: parsed.spoils === true }];
+    const articles = listed.filter((a) => a.title).slice(0, 3);
+    return {
+      article: articles[0]?.title ?? null,
+      spoils: articles[0]?.spoils ?? parsed.spoils === true,
+      shows: parsed.shows === 'other' ? 'other' : 'response',
+      articles,
+    };
   } catch {
     return null;
   }
 }
 
-/* The words that pointed at the picture to ask what it is: "This", "here". */
-const POINTING = /^(this|these|that|those|here|it|she|he|they|him|her|seen here|shown here)$/i;
+/* The words that pointed at the picture to ask what it is: "This", "here",
+   and the archive's usual link, "this bird", "these flowers". A phrase that
+   names something else ("needle pen", "Arizona teachers") is not one. */
+const POINTING = /^(?:(?:this|these|that|those)(?:\s+[\w'\u2019-]+){0,3}|here|it|she|he|they|him|her|(?:seen|shown|pictured) here)$/i;
 const wordsOf = (text) => String(text ?? '').toLowerCase().replace(/\([^)]*\)/g, ' ').match(/[a-z0-9]+/g) ?? [];
 const STOP = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'on', 'for']);
 
@@ -87,18 +146,28 @@ export function aboutTheResponse(article, response) {
   return said.some((r) => title.some((t) => t === r || (t.length >= 4 && r.length >= 4 && (r.startsWith(t) || t.startsWith(r)))));
 }
 
-/**
- * The model's pick, checked. It is told not to stand the correct response in
- * for a picture of something else, and mostly does not; when it does anyway
- * ("Inch" for the Le Pouce sculpture, "Tattoo" for Edison's needle pen), that
- * is caught here rather than shown. A picture of the response is only kept
- * where the clue pointed at the picture to ask what it is.
- */
-export function keepPlan(plan, item) {
-  if (!plan?.article || plan.spoils) return false;
-  if (!aboutTheResponse(plan.article, item.response)) return true;
+/* One article of a plan, checked. It is told not to stand the correct
+   response in for a picture of something else, and mostly does not; when it
+   does anyway ("Inch" for the Le Pouce sculpture, "Tattoo" for Edison's
+   needle pen), that is caught here rather than shown. A picture of the
+   response is only kept where the clue pointed at the picture to ask what it
+   is. */
+function keepArticle({ title, spoils }, shows, item) {
+  if (!title || spoils) return false;
+  if (!aboutTheResponse(title, item.response)) return true;
   const pointed = String(item.link ?? '').split('|').some((w) => POINTING.test(w.trim()));
-  return pointed && plan.shows === 'response';
+  return pointed && shows === 'response';
+}
+
+/** The plan's first pick, checked (see keepArticle). */
+export function keepPlan(plan, item) {
+  return Boolean(plan) && keepArticle({ title: plan.article, spoils: plan.spoils }, plan.shows, item);
+}
+
+/** Every article of a plan worth looking up, best first. */
+export function articlesToTry(plan, item) {
+  const listed = plan?.articles ?? (plan?.article ? [{ title: plan.article, spoils: plan.spoils }] : []);
+  return listed.filter((a) => keepArticle(a, plan.shows, item)).map((a) => a.title);
 }
 
 export async function askGroqForPicture(item, { apiKey, model = MODEL, timeoutMs = PLAN_MS, fetch: get = fetch }) {
@@ -143,31 +212,68 @@ async function wikiQuery(host, params, { fetch: get, timeoutMs }) {
   for (const [k, v] of Object.entries({ action: 'query', format: 'json', ...params })) url.searchParams.set(k, v);
   const res = await get(url, { headers: WIKI_HEADERS, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`wikipedia ${res.status}`);
-  return res.json();
+  /* A refusal (maxlag, a rate limit) can come back as a 200 with an error in
+     it. That is a failure, not "no picture": a clue decided to have none is
+     swapped off its board for good. */
+  const data = await res.json();
+  if (data?.error) throw new Error(`wikipedia: ${data.error.code ?? 'error'}`);
+  return data;
+}
+
+/* A title as words to compare: no case, accents, punctuation or "the". So
+   "Rufus the hawk" is "Rufus the Hawk", and "Rufus (hawk)" is too. */
+const titleWords = (title) => (String(title ?? '')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().match(/[a-z0-9]+/g) ?? [])
+  .filter((w) => !STOP.has(w)).sort().join(' ');
+
+/** Whether a page Wikipedia found is the article that was asked for. */
+export function sameArticle(asked, found) {
+  const want = titleWords(asked);
+  if (!want) return false;
+  return want === titleWords(found) || want === titleWords(String(found ?? '').replace(/\s*\([^)]*\)\s*$/, ''));
+}
+
+/* The article's page, by its exact title, or failing that by a search: the
+   model names "Rufus the hawk" and Wikipedia's article is "Rufus the Hawk",
+   which an exact lookup calls missing. Only a page whose title is the same
+   words is taken, so a search never wanders off to some other article. */
+async function findPage(article, { fetch: get, timeoutMs }) {
+  const asked = { prop: 'pageimages', piprop: 'name', pilicense: 'free', redirects: '1' };
+  const exact = Object.values((await wikiQuery('en.wikipedia.org', { ...asked, titles: article }, { fetch: get, timeoutMs }))?.query?.pages ?? {})[0];
+  if (exact && exact.missing === undefined && exact.invalid === undefined) return exact;
+  const found = Object.values((await wikiQuery('en.wikipedia.org', {
+    ...asked, generator: 'search', gsrsearch: article, gsrlimit: '5', gsrnamespace: '0',
+  }, { fetch: get, timeoutMs }))?.query?.pages ?? {})
+    .sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+  return found.find((p) => sameArticle(article, p.title)) ?? null;
 }
 
 /**
  * An article's lead photo, freely licensed, with what showing it requires:
- * { url, credit: { author, license, source } }, or null when it has none.
+ * { url, width, height, credit: { author, license, source } }, or null when
+ * it has none. The size is the picture's as served, so a clue screen can hold
+ * its room before it arrives.
  */
 export async function wikipediaPicture(article, { fetch: get = fetch, timeoutMs = WIKI_MS } = {}) {
-  const page = Object.values((await wikiQuery('en.wikipedia.org', {
-    titles: article, redirects: '1', prop: 'pageimages', piprop: 'name', pilicense: 'free',
-  }, { fetch: get, timeoutMs }))?.query?.pages ?? {})[0];
+  const page = await findPage(article, { fetch: get, timeoutMs });
   const file = page?.pageimage;
-  if (!file || page.missing !== undefined) return null;
+  if (!file) return null;
 
   // Free files nearly all live on Commons; a few are on Wikipedia itself.
   for (const host of ['commons.wikimedia.org', 'en.wikipedia.org']) {
     const info = Object.values((await wikiQuery(host, {
-      titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: String(PICTURE_WIDTH),
+      titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: String(PICTURE_WIDTH),
     }, { fetch: get, timeoutMs }))?.query?.pages ?? {})[0]?.imageinfo?.[0];
     if (!info) continue;
     const meta = info.extmetadata ?? {};
     const license = stripTags(meta.LicenseShortName?.value);
     if (!license) return null;
+    const width = Number(info.thumbwidth || info.width) || 0;
+    const height = Number(info.thumbheight || info.height) || 0;
     return {
       url: info.thumburl || info.url,
+      ...(width && height ? { width, height } : {}),
       credit: {
         author: authorOf(meta.Artist?.value),
         license,
@@ -213,29 +319,94 @@ const keyOf = (item) => createHash('sha256')
   .update([item.category, item.clue, item.response].map((s) => String(s ?? '').trim().toLowerCase()).join('\u0000'))
   .digest('hex');
 
+/* What is remembered for a clue with no picture to be had. The first version
+   of this remembered a bare null, after asking for one article and reading
+   "Seen here is Rufus the hawk" as a picture of the response; a null is asked
+   about again, once, by this one. */
+const NONE = { none: 2 };
+/* How long the model is left alone after failing twice running. */
+const REST_MS = 60000;
+
 /**
- * plan(item) -> { article, spoils } (throws on failure);
- * picture(article) -> { url, credit } | null (throws on failure).
+ * plan(item) -> { shows, articles: [{ title, spoils }] } (throws on failure);
+ *   item.tried lists the articles already tried, on a second asking;
+ * picture(article) -> { url, width?, height?, credit } | null (throws on failure).
  */
-export function createCluePictures({ plan = null, picture = wikipediaPicture, store = cluePictureStore(), log = () => {}, concurrency = 2 } = {}) {
-  /* One clue's picture, or null. A decision (a picture, or none to be had) is
-     remembered; a failure is not, so the clue is asked about again later. */
-  async function resolve(item) {
-    if (item.kind !== 'image') return null;
+export function createCluePictures({
+  plan = null, picture = wikipediaPicture, store = cluePictureStore(), log = () => {}, concurrency = 2,
+  retryDelayMs = 1500, now = Date.now,
+} = {}) {
+  /* The model once more after a pause, when it failed: Groq answers a burst
+     with 429s, and a picture missed while a board is built stays missed for
+     everyone dealt that board. */
+  let restingUntil = 0;
+  async function ask(item) {
+    /* Failed twice running: it is down, not busy. The rest of the board is
+       left undecided for a minute rather than each clue waiting out its own
+       two timeouts in front of whoever asked for the board. */
+    if (now() < restingUntil) throw new Error('the model failed a moment ago; not asked');
+    try {
+      return await plan(item);
+    } catch (err) {
+      log(`clue pictures: ${err?.message ?? err}, asking again`);
+      await new Promise((r) => setTimeout(r, retryDelayMs));
+      try {
+        return await plan(item);
+      } catch (again) {
+        restingUntil = now() + REST_MS;
+        throw again;
+      }
+    }
+  }
+
+  /* One asking: the first of the model's articles with a free photo, or null.
+     Every title it named goes on `tried`, for the next asking to avoid. */
+  async function oneRound(item, tried) {
+    const decided = await ask(tried.length ? { ...item, tried: [...tried] } : item);
+    const named = (decided?.articles ?? []).map((a) => a.title);
+    for (const title of articlesToTry(decided, item)) {
+      if (tried.some((t) => sameArticle(t, title))) continue;
+      tried.push(title);
+      const found = await picture(title);
+      if (found) return found;
+    }
+    for (const title of named) if (!tried.some((t) => sameArticle(t, title))) tried.push(title);
+    return null;
+  }
+
+  /* One clue's picture, and whether that is decided: { picture, decided,
+     failed }. A decision (a picture, or none to be had) is remembered; a
+     failure is not, so the clue is asked about again later. `failed` tells a
+     failure (the model or Wikipedia did not answer) from a clue nobody asks
+     about (audio, or the model is off), which will not be decided later. */
+  async function decide(item) {
+    const undecided = { picture: null, decided: false, failed: false };
+    const needs = pointsAtPicture(item.clue);
+    if (item.kind === 'audio' || (item.kind === 'video' && !needs)) return undecided;
     const key = keyOf(item);
     // Decided before, with or without the model to hand now.
     const known = store.get(key);
-    if (known !== undefined) return known;
-    if (!plan) return null;
+    if (known?.url) return { picture: known, decided: true };
+    if (known?.none) return { picture: null, decided: true };
+    if (!plan) return undecided;
     try {
-      const decided = await plan(item);
-      const found = keepPlan(decided, item) ? await picture(decided.article) : null;
-      store.set(key, found);
-      return found;
+      const tried = [];
+      /* A clue that cannot be read without its picture is worth a second
+         asking, told what came to nothing. Asked the same thing twice, the
+         model says the same thing twice. */
+      let found = await oneRound(item, tried);
+      if (!found && needs && tried.length) found = await oneRound(item, tried);
+      store.set(key, found ?? NONE);
+      return { picture: found, decided: true };
     } catch (err) {
       log(`clue pictures: ${err?.message ?? err}`);
-      return null;
+      return { ...undecided, failed: true };
     }
+  }
+
+  /** One clue's picture, or null. */
+  async function resolve(item) {
+    return (await decide(item)).picture;
   }
 
   /**
@@ -244,14 +415,25 @@ export function createCluePictures({ plan = null, picture = wikipediaPicture, st
    * draws a picture from. The marker the scraper left (sourceMedia) is taken
    * off either way. clueOf and responseOf read a question of either shape:
    * the board's (answer is the clue) or the Sixer's (clue is the clue).
+   *
+   * Returns { missing, unsettled }. `missing` are the questions whose words
+   * send the player to a picture (pointsAtPicture) that, it is decided, there
+   * is none of. The caller swaps those out (services/pictureSwaps.js). A clue
+   * that is only undecided is not among them, so a board never changes on a
+   * hiccup. `unsettled` are the questions whose lookup failed this time (the
+   * model or Wikipedia did not answer): asked about again, they may yet get a
+   * picture or be decided to have none, so whatever was built from them is
+   * not to be kept as final.
    */
   async function attach(questions, { clueOf = (q) => q.answer, responseOf = (q) => q.question } = {}) {
     const todo = (questions ?? []).filter((q) => q?.sourceMedia);
+    const missing = [];
+    const unsettled = [];
     let next = 0;
     async function worker() {
       while (next < todo.length) {
         const q = todo[next++];
-        const found = await resolve({
+        const { picture: found, decided, failed } = await decide({
           kind: q.sourceMedia.kind, link: q.sourceMedia.link,
           category: q.category, clue: clueOf(q), response: responseOf(q),
         });
@@ -260,12 +442,24 @@ export function createCluePictures({ plan = null, picture = wikipediaPicture, st
           q.mediaData = found.url;
           q.altText = 'The picture for this clue';
           q.mediaCredit = found.credit;
+          if (found.width && found.height) {
+            q.mediaWidth = found.width;
+            q.mediaHeight = found.height;
+          }
+        } else if (decided && pointsAtPicture(clueOf(q))) {
+          missing.push(q);
+        } else if (failed) {
+          unsettled.push(q);
         }
       }
     }
     await Promise.all(Array.from({ length: Math.min(concurrency, todo.length) }, worker));
     for (const q of todo) delete q.sourceMedia;
-    return questions;
+    // In the order given, whichever worker got there first.
+    const inOrder = (a, b) => questions.indexOf(a) - questions.indexOf(b);
+    missing.sort(inOrder);
+    unsettled.sort(inOrder);
+    return { missing, unsettled };
   }
 
   return { attach, resolve, enabled: Boolean(plan) };

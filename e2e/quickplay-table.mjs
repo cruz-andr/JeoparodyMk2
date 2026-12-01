@@ -79,10 +79,18 @@ try {
   await a.until("location.pathname.startsWith('/game/')", { timeout: 10000 });
   await a.until("!!document.querySelector('.lobby-quickplay') || !!document.querySelector('.category-header')", { timeout: 15000 });
   const lobbyShown = await a.evaluate("!!document.querySelector('.lobby-quickplay')");
-  if (lobbyShown) {
+  /* Read in one go: the board can be dealt between two reads, and a lobby
+     gone by the second read is not a lobby with the wrong things in it. */
+  const dealing = await a.evaluate(`(() => {
+    const lobby = document.querySelector('.lobby-quickplay');
+    return lobby && {
+      headline: document.querySelector('.lobby-headline')?.textContent ?? '',
+      buttons: [...document.querySelectorAll('.lobby .st-btn')].map((b) => b.textContent.trim()),
+    };
+  })()`);
+  if (lobbyShown && dealing) {
     check('the wait for the board says what is happening, with nothing to press but Leave',
-      (await a.evaluate("document.querySelector('.lobby-headline')?.textContent ?? ''")).includes('board')
-      && (await a.evaluate("document.querySelectorAll('.lobby .st-btn').length")) === 0);
+      dealing.headline.includes('board') && dealing.buttons.length === 0, JSON.stringify(dealing));
     check('and no room code, because there is nobody to read one to',
       (await a.evaluate("document.querySelectorAll('.lobby .st-code').length")) === 0);
     await a.shot('quickplay-dealing.png');

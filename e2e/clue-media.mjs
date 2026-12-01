@@ -19,8 +19,10 @@ const A = (p, o = {}) => fetch(`${API}/api/boards${p}`, {
   ...o, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...o.headers },
 }).then((r) => r.json());
 
-// One blue pixel; the layout is what is being checked, not the picture.
-const PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+/* Four blue pixels by three; the layout is what is being checked, not the
+   picture. The frame takes a picture's own shape, so this is shaped like the
+   photos clues carry rather than a square. */
+const PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEElEQVR4nGOQ96+CIwacHADP8wrhKMQZxgAAAABJRU5ErkJggg==';
 const POINTS = [200, 400, 600, 800, 1000];
 const NAMES = ['RIVERS', 'PEAKS', 'LAKES', 'DESERTS', 'ISLANDS', 'CAPES'];
 const board = {
