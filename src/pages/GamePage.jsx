@@ -12,6 +12,7 @@ import GameBoard from '../components/game/GameBoard';
 import BoardWheel from '../components/game/BoardWheel';
 import { BoardHeader, Money, WheelHeader, WheelPodium, PodiumScore } from '../components/game/BoardChrome';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { usePickerPresence } from '../hooks/usePickerPresence';
 import DailyDoubleModal from '../components/game/DailyDoubleModal';
 import { TypedAnswerForm, TypedVerdict } from '../components/game/TypedAnswer';
 import { CLOSE_NOTE } from '../utils/typedClue';
@@ -238,6 +239,20 @@ export default function GamePage() {
   }, [cancelReveal]);
 
   const isHostMode = roomType === 'host';
+
+  /* Where the player with the board is pointing: theirs to report, everyone
+     else's to see (hooks/usePickerPresence.js). In a hosted room the board
+     is the host's. */
+  const { pointer: pickerPointer, point: pointAtBoard } = usePickerPresence({
+    roomCode,
+    subscribe,
+    isConnected,
+    holderId: isHostMode ? (players.find((p) => p.isHost)?.id ?? null) : currentPickerId,
+    myId: currentPlayerId,
+    active: phase === 'playing' && !currentQuestion,
+    players,
+    revealed: revealedQuestions,
+  });
   // Read inside the socket effect, which deliberately does not re-subscribe on
   // every render.
   const isHostModeRef = useRef(isHostMode);
@@ -1507,6 +1522,7 @@ export default function GamePage() {
         dailyDoubleOwnerId={dailyDoubleOwnerId}
         showAnswer={showAnswer}
         onQuestionSelect={handleQuestionSelect}
+        onPoint={pointAtBoard}
         onLeave={handleEndHostedGame}
       />
     );
@@ -1726,6 +1742,8 @@ export default function GamePage() {
                 }))}
                 pointValues={currentRound === 1 ? [200, 400, 600, 800, 1000] : [400, 800, 1200, 1600, 2000]}
                 onSelect={handleQuestionSelect}
+                pointer={pickerPointer}
+                onPoint={pointAtBoard}
               />
               {/* A podium each, as on the show, with whoever has the pick lit. */}
               <WheelPodium meta={<span>{boardTitle}</span>}>
@@ -1752,6 +1770,8 @@ export default function GamePage() {
             suggestions={suggestions}
             players={players}
             suggestMode={!isMyTurn && !isHostMode}
+            pointer={pickerPointer}
+            onPoint={pointAtBoard}
           />
           )}
 

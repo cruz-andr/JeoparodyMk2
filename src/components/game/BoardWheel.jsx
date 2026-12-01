@@ -44,6 +44,12 @@ const MAX_SETTLE_MS = 1100;
 const SETTLE_BASE_MS = 380; // the cost of moving at all
 const SETTLE_PER_ROW_MS = 150; // and of each category crossed
 const VELOCITY_WINDOW_MS = 90; // only the end of the drag decides the throw
+/* Following the player with the board. A viewer who has touched the wheel
+   this recently is choosing for themselves and is not turned away from it;
+   and a pointer has to rest this long before the wheel goes after it, so a
+   mouse sweeping a desktop board does not spin every phone in the room. */
+const FOLLOW_IDLE_MS = 2500;
+const FOLLOW_SETTLE_MS = 300;
 
 /* Tilt, scale and fade read off four stops by distance from centre. The old
    version switched between three fixed tiers, so a row changed size in one
@@ -71,6 +77,13 @@ export default function BoardWheel({
   answers = [],
   pointValues = [],
   onSelect,
+  /* Where the player with the board is pointing, for everyone else:
+     { categoryIndex, pointIndex (null for a whole category), name, color }.
+     The wheel turns to keep it in view, unless the viewer is using it. */
+  pointer = null,
+  /* Given to the player with the board: told the category the wheel has
+     turned to, and the tile under a finger as it presses. */
+  onPoint,
 }) {
   useHeldDocument();
   const [settled, setSettled] = useState(0);
@@ -87,6 +100,7 @@ export default function BoardWheel({
   const drag = useRef(null); // { startY, startOffset, samples }
   const moved = useRef(false);
   const pending = useRef(null); // what to run once the wheel stops
+  const lastOwnMove = useRef(-Infinity); // when this viewer last touched the wheel
 
   const count = categories.length;
   const rowCount = pointValues.length;
@@ -202,6 +216,12 @@ export default function BoardWheel({
     glide.current = null; // catching a moving wheel stops it, as it should
     pending.current = null;
     moved.current = false;
+    lastOwnMove.current = performance.now();
+    /* The tile under the finger, for the room to see before it is let go. */
+    const tile = e.target?.closest?.('.wheel-tile');
+    if (onPoint && tile && !tile.disabled) {
+      onPoint(Number(tile.dataset.category), Number(tile.dataset.point));
+    }
     const y = e.touches[0]?.clientY ?? 0;
     drag.current = {
       startY: y,
@@ -296,6 +316,7 @@ export default function BoardWheel({
    * deliberate rather than lucky.
    */
   const handleTile = (slot, pointIndex) => {
+    lastOwnMove.current = performance.now();
     if (moved.current) return; // this click is the tail of a swipe
     if (drag.current) return;
     const categoryIndex = wrap(slot);
@@ -321,6 +342,7 @@ export default function BoardWheel({
     if (step === undefined && jump === undefined) return;
 
     e.preventDefault();
+    lastOwnMove.current = performance.now();
     // Focus lives on the container while arrowing. A tile that scrolls out to
     // a context row becomes disabled, and the browser would drop focus to the
     // body, after which no further arrow key reaches the wheel at all.
@@ -329,6 +351,39 @@ export default function BoardWheel({
       step !== undefined ? Math.round(offset.current) + step : nearestSlot(jump)
     );
   };
+
+  /* The player with the board: the room sees the category their wheel is on,
+     as it turns, and from the moment the pick is theirs. */
+  const centred = wrap(settled);
+  useEffect(() => {
+    if (onPoint && count > 0) onPoint(centred, null);
+  }, [centred, onPoint, count]);
+
+  /* Everyone else: when the picker's category is off the three playable rows,
+     the wheel turns to it, once it has rested a moment and once this viewer
+     has left the wheel alone for a couple of seconds. A viewer who turns away
+     from it is brought back the same way, which is why where this wheel is
+     (settled) is asked about as well as where the picker is. */
+  const followCategory = pointer?.categoryIndex ?? null;
+  useEffect(() => {
+    if (followCategory === null || count === 0) return undefined;
+    let timer = null;
+    const follow = () => {
+      timer = null;
+      const idleFor = drag.current ? 0 : performance.now() - lastOwnMove.current;
+      if (idleFor < FOLLOW_IDLE_MS) {
+        timer = setTimeout(follow, FOLLOW_IDLE_MS - idleFor);
+        return;
+      }
+      const here = Math.round(offset.current);
+      const ahead = wrap(followCategory - here);
+      const target = here + (ahead > count / 2 ? ahead - count : ahead);
+      if (Math.abs(target - here) <= PLAYABLE_RADIUS) return; // already in view
+      glideTo(target);
+    };
+    timer = setTimeout(follow, FOLLOW_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [followCategory, settled, count, wrap, glideTo]);
 
   if (count === 0) return null;
 
@@ -357,6 +412,8 @@ export default function BoardWheel({
           const name = categories[categoryIndex];
           const distance = Math.abs(slot - settled);
           const playable = distance <= PLAYABLE_RADIUS;
+          const pointedHere = pointer?.categoryIndex === categoryIndex;
+          const wholeBand = pointedHere && pointer.pointIndex === null;
 
           return (
             <div
@@ -367,8 +424,12 @@ export default function BoardWheel({
               }}
               className={`wheel-band d${Math.min(distance, 2)} ${
                 playable ? 'playable' : 'context'
-              }`}
-              style={{ top: `${slot * SLOT}px`, '--name-len': Math.max(String(name ?? '').length, 1) }}
+              }${wholeBand ? ' is-pointed' : ''}`}
+              style={{
+                top: `${slot * SLOT}px`,
+                '--name-len': Math.max(String(name ?? '').length, 1),
+                ...(pointedHere ? { '--picker-color': pointer.color } : {}),
+              }}
             >
               <button
                 type="button"
@@ -377,6 +438,7 @@ export default function BoardWheel({
                 aria-label={`${name}, bring to centre`}
               >
                 {name}
+                {wholeBand && <span className="wheel-picker-tag" aria-hidden="true">{pointer.name}</span>}
               </button>
 
               <div className="wheel-row">
@@ -384,12 +446,15 @@ export default function BoardWheel({
                   const answer = answerAt(categoryIndex, pointIndex);
                   const done = Boolean(answer?.revealed);
                   const mark = answerMark(answer);
+                  const pointed = !done && pointedHere && pointer.pointIndex === pointIndex;
 
                   return (
                     <button
                       type="button"
                       key={pointIndex}
-                      className={`wheel-tile ${done ? 'done' : ''}`}
+                      className={`wheel-tile ${done ? 'done' : ''}${pointed ? ' is-pointed' : ''}`}
+                      data-category={categoryIndex}
+                      data-point={pointIndex}
                       onClick={() => handleTile(slot, pointIndex)}
                       disabled={done || !playable}
                       aria-label={
@@ -411,6 +476,7 @@ export default function BoardWheel({
                       ) : (
                         <span className="wheel-value">${points}</span>
                       )}
+                      {pointed && <span className="wheel-picker-tag on-tile" aria-hidden="true">{pointer.name}</span>}
                     </button>
                   );
                 })}

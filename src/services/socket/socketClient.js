@@ -124,6 +124,14 @@ class SocketClient {
     }
   }
 
+  /* Presence: sent if connected and dropped quietly if not, rather than
+     warned about or buffered to arrive stale after a reconnect. Not socket.io's
+     volatile, which also drops a message whenever the transport is mid-write,
+     and the one dropped could be the last place the picker settled on. */
+  emitQuiet(event, data) {
+    if (this.socket?.connected) this.socket.emit(event, data);
+  }
+
   // Listen to an event
   on(event, callback) {
     if (!this.socket) {
