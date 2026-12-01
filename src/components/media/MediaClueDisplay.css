@@ -8,19 +8,74 @@
   margin: 0 auto 16px;
 }
 
-.media-clue-image {
+/* The frame takes the picture's own shape (--picture-ratio, set from its size)
+   and is as wide as the column lets it be without growing past
+   --picture-max-h, so the corners and the shadow sit on the picture itself.
+   A tall photo is drawn tall and narrow, a wide one wide and short. */
+.media-picture {
+  --picture-max-h: 400px;
+  position: relative;
+  flex: none;
+  width: min(100%, calc(var(--picture-max-h) * var(--picture-ratio, 1.3333)));
+  aspect-ratio: var(--picture-ratio, 1.3333);
   max-width: 100%;
-  max-height: 400px;
-  object-fit: contain;
   border-radius: 8px;
+  overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.media-credit {
-  margin: -6px 0 0;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.45);
+.media-picture .media-clue-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* Waiting on the picture: its room is already held, and pulses gently. */
+.media-picture[data-state='loading'] .media-clue-image { opacity: 0; }
+
+.media-picture[data-state='loading']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: media-picture-wait 1.4s ease-in-out infinite;
+}
+
+@keyframes media-picture-wait {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-picture[data-state='loading']::after { animation: none; }
+  .media-picture .media-clue-image { transition: none; }
+}
+
+.media-picture-lost {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
   text-align: center;
+}
+
+/* The credit a free picture's licence asks for, under it, never wider than
+   the column: a long name breaks rather than pushing the page sideways. */
+.media-credit {
+  margin: -4px 0 0;
+  max-width: 100%;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .media-credit a { color: inherit; text-decoration: underline; }
@@ -70,8 +125,8 @@
 }
 
 @media (max-width: 768px) {
-  .media-clue-image {
-    max-height: 250px;
+  .media-picture {
+    --picture-max-h: 250px;
   }
 }
 

@@ -8,26 +8,37 @@
  *   random()       a random episode, the way quickplay deals one, or the house
  *                  board when the archive cannot be reached.
  */
-import { fetchGameById, getDailyChallenge } from './jarchiveScraper.js';
+import { fetchGameById, getDailyChallenge, getDailySeed, spareRounds } from './jarchiveScraper.js';
 import { toDateString } from '../shared/archiveWindow.js';
 import { buildBoard, DOUBLE_ROW_VALUES } from './dailyBuilder.js';
 import { createBoardSource, toGrid } from '../socket/quickplay.js';
 import { episodeRoomBoard } from './roomBoards.js';
 import { getCluePictures } from './cluePictures.js';
+import { settleRound } from './pictureSwaps.js';
 
-/* An episode's rounds, as far as it has them. The Jeopardy round always
-   builds for a day in the archive (it is that day's Board), but some aired
-   Double Jeopardy rounds are missing clues J-Archive never recorded, and the
-   day still plays: one round and the Final, as a community board does. */
-function gameFromDay(episode) {
+/* A day's rounds, as far as it has them. Round one is that day's Board
+   itself, copied, so the room plays exactly what the Board does (including a
+   column swapped in for a clue whose picture is gone). Some aired Double
+   Jeopardy rounds are missing clues J-Archive never recorded, and the day
+   still plays: one round and the Final, as a community board does. */
+async function gameFromDay(challenge, episode, { pictures, fetchGame, log }) {
+  const first = JSON.parse(JSON.stringify(challenge.board));
   const clues = episode?.clues ?? [];
-  const first = buildBoard(clues.filter((c) => c.round === 'jeopardy'));
-  if (!first) return null;
   const second = buildBoard(clues.filter((c) => c.round === 'double_jeopardy'), { values: DOUBLE_ROW_VALUES });
+  if (second) {
+    // Stand-in pictures (services/cluePictures.js), and none pointing at nothing.
+    await settleRound(second, {
+      pictures,
+      spares: spareRounds({
+        seed: getDailySeed(challenge.date), after: challenge.gameId, round: 'double_jeopardy', fetchGame, values: DOUBLE_ROW_VALUES,
+      }),
+      log,
+    });
+  }
   return {
     round1: { categories: first.categories, questions: toGrid(first) },
     round2: second ? { categories: second.categories, questions: toGrid(second) } : null,
-    final: episode.final
+    final: episode?.final
       ? { category: episode.final.category, answer: episode.final.clue, question: episode.final.answer }
       : null,
   };
@@ -57,11 +68,8 @@ export function createEpisodeBoards({
 
   return {
     async forDate(date) {
-      const { gameId } = await getDailyChallenge({ date, fetchGame });
-      const game = gameFromDay(await fetchGame(gameId));
-      if (!game) throw new Error(`episode ${gameId} has no Jeopardy round`);
-      // Round one is that day's Board, so its pictures are usually remembered already.
-      await pictures.attach([...game.round1.questions.flat(), ...(game.round2?.questions.flat() ?? [])]);
+      const challenge = await getDailyChallenge({ date, fetchGame, pictures });
+      const game = await gameFromDay(challenge, await fetchGame(challenge.gameId), { pictures, fetchGame, log });
       return episodeRoomBoard(game, { title: pickedDayTitle(date) });
     },
 

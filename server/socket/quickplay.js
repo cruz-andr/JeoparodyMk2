@@ -21,6 +21,7 @@ import { fetchGameById } from '../services/jarchiveScraper.js';
 import { buildBoard, DOUBLE_ROW_VALUES } from '../services/dailyBuilder.js';
 import { FALLBACK_GAME } from '../data/quickplayBoards.js';
 import { getCluePictures } from '../services/cluePictures.js';
+import { settleRound } from '../services/pictureSwaps.js';
 import {
   knows, guesses, buzzDelayMs, rebuzzDelayMs, answerDelayMs, skipDelayMs, answersCorrectly,
   pickCell, pickDelayMs, dailyDoubleWager, finalWager, wrongFinalAnswer, between,
@@ -57,15 +58,16 @@ export function toGrid(board, rows = 5) {
   return grid;
 }
 
-/**
- * A full game out of one scraped episode: both rounds and the final, or null
- * when the episode is short a round.
- */
-export function gameFromEpisode(episode) {
+/* An episode's two rounds in buildBoard's flat shape, or null when it is
+   short one. */
+function roundsOf(episode) {
   const clues = episode?.clues ?? [];
   const first = buildBoard(clues.filter((c) => c.round === 'jeopardy'));
   const second = buildBoard(clues.filter((c) => c.round === 'double_jeopardy'), { values: DOUBLE_ROW_VALUES });
-  if (!first || !second) return null;
+  return first && second ? { first, second } : null;
+}
+
+function gameFromRounds(episode, { first, second }) {
   return {
     source: `j-archive:${episode.gameId}`,
     airDate: episode.airDate ?? null,
@@ -75,6 +77,15 @@ export function gameFromEpisode(episode) {
       ? { category: episode.final.category, answer: episode.final.clue, question: episode.final.answer }
       : null,
   };
+}
+
+/**
+ * A full game out of one scraped episode: both rounds and the final, or null
+ * when the episode is short a round.
+ */
+export function gameFromEpisode(episode) {
+  const rounds = roundsOf(episode);
+  return rounds ? gameFromRounds(episode, rounds) : null;
 }
 
 /* Deep enough copy that one table revealing a clue does not reveal it for the
@@ -98,11 +109,21 @@ export function createBoardSource({
     for (let i = 0; i < attempts; i++) {
       const id = 1000 + Math.floor(random() * 8000);
       try {
-        const game = gameFromEpisode(await fetchGame(id));
-        if (game) {
-          // Stand-in pictures for its picture clues (services/cluePictures.js).
-          await pictures.attach([...game.round1.questions.flat(), ...game.round2.questions.flat()]);
-          return game;
+        const episode = await fetchGame(id);
+        const rounds = roundsOf(episode);
+        if (rounds) {
+          /* Stand-in pictures for its picture clues (services/cluePictures.js),
+             and none that point at nothing: a column like that is swapped for
+             one from another episode (services/pictureSwaps.js), fetched
+             only if it comes to that. */
+          let other = null;
+          const another = () => {
+            other ??= fetchGame(1000 + Math.floor(random() * 8000)).then(roundsOf);
+            return other;
+          };
+          await settleRound(rounds.first, { pictures, spares: [async () => (await another())?.first], log });
+          await settleRound(rounds.second, { pictures, spares: [async () => (await another())?.second], log });
+          return gameFromRounds(episode, rounds);
         }
         log(`quickplay: episode ${id} is short a round`);
       } catch (err) {

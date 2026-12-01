@@ -1,6 +1,8 @@
 import * as cheerio from 'cheerio';
-import { buildDailyChallenge } from './dailyBuilder.js';
-import { getCluePictures } from './cluePictures.js';
+import { buildBoard, buildDailyChallenge, sixerRows } from './dailyBuilder.js';
+import { settleRound, settleSixer } from './pictureSwaps.js';
+import { getCluePictures, SEEN_HERE } from './cluePictures.js';
+import { info as logInfo } from '../utils/log.js';
 
 const JARCHIVE_BASE = 'https://www.j-archive.com';
 
@@ -97,7 +99,9 @@ export function readClue($, $cell) {
     .trim();
   // The presenter's own link went with the stage direction.
   const kept = links.filter((l) => l.words && !(stage && stage.includes(l.words.replace(/[.\s]+$/, ''))));
-  if (!kept.length) return { text, media: null };
+  /* "Seen here" with no link: the archive lost the link along with the
+     picture, and the clue still sends the player to look at one. */
+  if (!kept.length) return { text, media: SEEN_HERE.test(text) ? { kind: 'image', link: '' } : null };
   return {
     text,
     media: { kind: kept[0].kind, link: kept.map((l) => l.words).join(' | ') },
@@ -316,7 +320,21 @@ function remember(dateString, challenge) {
   }
 }
 
-async function buildChallengeFor(fetchGame, dateString) {
+/**
+ * Rounds a column can be swapped in from, should a clue in one point at a
+ * picture there is none of (services/pictureSwaps.js): the same round of the
+ * day's later candidate games, in their fixed order, so every build of a day
+ * swaps in the same column. Each is fetched only if it is reached.
+ */
+export function spareRounds({ seed, after, round, fetchGame = fetchGameById, values, limit = 3 }) {
+  const ids = candidateGameIds(seed);
+  const from = ids.indexOf(after) + 1;
+  return ids.slice(from, from + limit).map((id) => async () => (
+    buildBoard((await fetchGame(id))?.clues?.filter((c) => c.round === round) ?? [], values ? { values } : {})
+  ));
+}
+
+async function buildChallengeFor(fetchGame, dateString, pictures) {
   const seed = getDailySeed(dateString);
   const problems = [];
 
@@ -329,8 +347,21 @@ async function buildChallengeFor(fetchGame, dateString) {
         gameId,
       });
 
-      if (challenge) return challenge;
-      problems.push(`${gameId}: incomplete rounds`);
+      if (!challenge) {
+        problems.push(`${gameId}: incomplete rounds`);
+        continue;
+      }
+      /* Stand-in pictures for its picture clues (services/cluePictures.js),
+         and none that point at nothing (services/pictureSwaps.js). */
+      await settleRound(challenge.board, {
+        pictures,
+        spares: spareRounds({ seed, after: gameId, round: 'jeopardy', fetchGame }),
+        log: (msg) => logInfo({ msg, date: dateString }),
+      });
+      await settleSixer(challenge, gameData.clues.filter((c) => c.round === 'double_jeopardy'), {
+        pictures, seed, rows: sixerRows(dateString),
+      });
+      return challenge;
     } catch (error) {
       problems.push(`${gameId}: ${error.message}`);
     }
@@ -356,11 +387,8 @@ export async function getDailyChallenge({ fetchGame = fetchGameById, date, pictu
   // burst of visitors does not become a burst of scrapes.
   if (dailyInFlight.has(dateString)) return dailyInFlight.get(dateString);
 
-  const promise = buildChallengeFor(fetchGame, dateString)
-    .then(async (challenge) => {
-      // Stand-in pictures for its picture clues (services/cluePictures.js).
-      await pictures.attach(challenge.board.questions);
-      await pictures.attach(challenge.sixer.questions, { clueOf: (q) => q.clue, responseOf: (q) => q.answer });
+  const promise = buildChallengeFor(fetchGame, dateString, pictures)
+    .then((challenge) => {
       remember(dateString, challenge);
       return challenge;
     })
