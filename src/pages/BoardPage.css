@@ -180,7 +180,8 @@ button.board-link-copy { padding: 11px 15px; font-size: 0.74rem; }
 
 
 /* ---- the cover ---- */
-.board-share-second { margin-top: 30px; }
+/* .board-share h2 outweighs a plain .board-share-second, so it is named in full. */
+.board-share h2.board-share-second, .board-share-second { margin-top: 30px; }
 
 .board-cover {
   display: flex;
@@ -537,11 +538,45 @@ button.bp-more-way:disabled { opacity: 0.45; cursor: default; }
   /* On a phone the poster sits above the words rather than behind them. */
   .bp-hero { display: block; min-height: 0; }
   .bp-hero-art { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; }
+  /* The words ride up over the foot of the poster, and a cover is often a
+     title card with words of its own there. Nearly solid under the kicker,
+     so the two never read as one jumble. */
   .bp-hero-art::after {
-    background: linear-gradient(0deg, #050a24 0%, rgba(5, 10, 36, 0) 45%);
+    background: linear-gradient(0deg, #050a24 0%, rgba(5, 10, 36, 0.9) 16%, rgba(5, 10, 36, 0) 50%);
   }
   .bp-hero-text { padding: 0 16px 22px; margin-top: -28px; }
   .bp-title { max-width: none; }
   button.bp-play { width: 100%; justify-content: center; }
   .bp-ep-num { font-size: 1.4rem; }
+
+  /* A title with one very long word breaks it rather than running off the
+     side of the screen, where the page cut it off mid letter. */
+  .bp-title { overflow-wrap: break-word; }
+  .board-by { font-size: 0.78rem; }
+
+  /* The hero already ends in its own padding; the body's top padding on top
+     of it left a hole between the way in and the categories. */
+  .boards-body.board-main { padding-top: 8px; }
+
+  /* The other ways in are words, and a thumb needs more than their 30px. */
+  button.bp-more-way { padding: 12px 0; }
+
+  /* A category name wraps on a phone: two thirds of one was all it showed. */
+  .bp-ep-name { white-space: normal; overflow-wrap: break-word; line-height: 1.15; }
+  .bp-ep-holds { font-size: 0.75rem; }
+
+  /* The cover takes the column, and what to do with it goes under it. */
+  .board-cover-shot { width: 100%; }
+  .board-cover-band { font-size: 0.75rem; }
+  .board-cover-do { min-width: 0; }
+
+  /* The label on its own line, the link and Copy side by side under it. */
+  .board-link-label { flex-basis: 100%; font-size: 0.75rem; }
+  .board-link-field { min-width: 0; padding: 12px; font-size: 1rem; }
+  button.board-link-copy { min-height: 44px; font-size: 0.78rem; }
+
+  button.board-report-open { padding: 12px 0; font-size: 0.75rem; }
+  .board-report-why { font-size: 0.75rem; }
+  /* Inline in a sentence: the reach grows, the line does not. */
+  button.bb-foot-link { padding: 12px 0; margin: -12px 0; }
 }

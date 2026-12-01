@@ -131,6 +131,14 @@
   padding: 12px 22px;
 }
 
+/* The shared hover turns every button gold; the grey label has to follow it
+   or it all but vanishes. */
+@media (hover: hover) and (pointer: fine) {
+  .typed-override:hover:not(:disabled) {
+    color: var(--jeopardy-black);
+  }
+}
+
 .typed-continue {
   min-width: 180px;
   padding: 12px 30px;
@@ -141,5 +149,9 @@
 @media (max-width: 768px) {
   .typed-input { font-size: 1.05rem; }
   .typed-submit,
-  .typed-continue { width: 100%; }
+  .typed-continue { width: 100%; max-width: 520px; }
+  /* A full thumb's height on a touch screen. */
+  .typed-submit,
+  .typed-continue,
+  .typed-override { min-height: 48px; }
 }

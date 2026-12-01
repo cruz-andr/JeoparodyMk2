@@ -230,3 +230,11 @@ button.wa-drive-play:disabled { opacity: 0.45; cursor: default; }
 @media (max-width: 960px) {
   .wa-body { grid-template-columns: 1fr; gap: 18px; }
 }
+
+/* Phones: Join and the word buttons a thumb's height, the progress line at
+   the 12px floor. */
+@media (max-width: 768px) {
+  .wa-ask-do .btn-primary,
+  button.wa-word { min-height: 44px; }
+  .wa-progress { font-size: 0.75rem; }
+}

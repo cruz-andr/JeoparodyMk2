@@ -7,8 +7,18 @@
   background: linear-gradient(135deg, #0a1a4a 0%, #0E1467 50%, #1a2a6a 100%);
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* Centred by the child's auto margins rather than align-items, so a wager
+     form taller than a phone on its side (or above its keyboard) scrolls
+     from its top instead of losing its title and its button off both ends. */
+  align-items: flex-start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: var(--z-modal);
+}
+
+.daily-double-reveal,
+.wager-container {
+  margin: auto;
 }
 
 .daily-double-reveal {
@@ -154,4 +164,69 @@
 .daily-double-skip:hover {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* On a touch screen every wager button is a full thumb's height. */
+@media (max-width: 768px), (pointer: coarse) {
+  .quick-wagers button,
+  .daily-double-skip {
+    min-height: 44px;
+  }
+
+  .daily-double-skip {
+    padding: 0.4rem 1.4rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* A small phone: the confirm button keeps to one line. */
+@media (max-width: 480px) {
+  .wager-container {
+    padding: 20px 16px;
+  }
+
+  .wager-input-group label {
+    font-size: 1.15rem;
+  }
+
+  .confirm-wager-btn {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+  }
+}
+
+/* A phone on its side: the form is drawn tighter to fit the short screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wager-container {
+    padding: 14px 20px;
+    max-width: 560px;
+  }
+
+  .wager-title {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .wager-info {
+    margin-bottom: 12px;
+  }
+
+  .wager-info p {
+    font-size: 1rem;
+    margin: 4px 0;
+  }
+
+  .wager-input-group {
+    margin-bottom: 12px;
+  }
+
+  .quick-wagers {
+    margin-bottom: 14px;
+  }
+
+  .confirm-wager-btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+  }
 }

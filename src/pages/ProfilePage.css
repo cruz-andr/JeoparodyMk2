@@ -280,10 +280,29 @@
   .profile-head { flex-direction: column; align-items: stretch; gap: 16px; }
   .profile-card img,
   .profile-nodrawing { width: 100%; }
-  .profile-who h1 { font-size: 1.4rem; }
+  /* Scales down on the narrowest phones so a 20 character username and the
+     pencil share one line rather than breaking the name. */
+  .profile-who h1 { font-size: clamp(1.15rem, 6.2vw, 1.4rem); }
   .profile-record { grid-template-columns: repeat(2, 1fr); }
   .profile-record-three { grid-template-columns: repeat(3, 1fr); }
   .profile-body { padding: 24px 16px 64px; }
+  .profile-stat span { font-size: 0.76rem; }
+  .profile-who { min-width: 0; }
+  .profile-who h1 { overflow-wrap: anywhere; }
+  /* 44px to the thumb; the negative margin keeps the pencil where it was. */
+  .profile-edit {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -5px -5px -5px 3px;
+  }
+}
+
+/* Three across ran a six figure score out of its tile and the page sideways
+   on a phone. Two across like the record above, the third the full width. */
+@media (max-width: 480px) {
+  .profile-record-three { grid-template-columns: repeat(2, 1fr); }
+  .profile-record-three .profile-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Its own width, so the focus ring hugs the words instead of spanning a third

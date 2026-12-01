@@ -275,3 +275,38 @@ div.board-play-page {
   width: auto;
   vertical-align: middle;
 }
+
+@media (max-width: 768px) {
+  .wheel-state { font-size: 0.75rem; }
+  .wheel-podium-meta { font-size: 0.75rem; }
+  .wheel-podium-name { font-size: 0.75rem; letter-spacing: 1px; }
+}
+/* A name drawn by hand fits its podium instead of being cut at both ends. */
+.wheel-podium-name img { max-width: 100%; height: auto; max-height: 18px; margin-inline: auto; }
+
+/* A phone on its side has about 375px of height, and the header and podium
+   took 170 of it: the wheel showed one category with its name under the
+   fade. Both go thin, and a room's podium puts each name beside its score. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .wheel-header { height: 48px; }
+  .wheel-podium { padding-bottom: 8px; }
+  .wheel-podium-meta { padding-bottom: 4px; }
+  .wheel-podium-score {
+    min-height: 44px;
+    font-size: 1.6rem;
+  }
+  .wheel-podium-score.has-name {
+    flex-direction: row;
+    gap: 10px;
+    padding: 4px 10px;
+    font-size: 1.25rem;
+  }
+  .wheel-podium-score.has-name .wheel-podium-name { flex: 0 1 auto; min-width: 0; }
+}
+
+/* A phone's header with nothing on the right (watch together, before a
+   score): the title centred between the way back and an empty slot of the
+   same width, not pushed right by the chevron. */
+@media (max-width: 680px) {
+  .board-header-score:empty { min-width: 44px; }
+}

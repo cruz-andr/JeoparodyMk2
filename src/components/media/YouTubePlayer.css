@@ -55,6 +55,7 @@
 }
 
 .yt-audio-icon {
+  display: inline-flex;
   font-size: 2rem;
   color: var(--jeopardy-gold, #D69F4C);
 }
@@ -167,4 +168,20 @@
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* A thumb, not a cursor: the same button, tall enough to hit. A phone on
+   its side is wider than 640px, so its height counts too. */
+@media (max-width: 640px), (max-height: 500px) {
+  .yt-unmute { min-height: 44px; padding: 10px 16px; }
+}
+
+/* A phone on its side is about 375px tall, and a clip the full width of it
+   ran off the bottom of the screen, taking the clue and the answer box with
+   it. Capped by the height instead, it keeps 16:9 and leaves them room. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .yt-fill {
+    max-width: calc(50vh * 16 / 9);
+    margin-inline: auto;
+  }
 }

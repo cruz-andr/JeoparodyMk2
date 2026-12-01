@@ -83,8 +83,18 @@ export function TypedAnswerForm({ onSubmit, note = null, hint = null, awaiting =
  * incorrect or passed.
  */
 export function TypedVerdict({ tone, label, said = null, truth = null, children = null }) {
+  /* On a phone the verdict can land below the fold: the box it replaces was
+     scrolled to with the keyboard up, and the keyboard going down moves it.
+     Bring the end of it, Continue, into view; a verdict already on screen
+     does not move. */
+  const card = useRef(null);
+  useEffect(() => {
+    card.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, []);
+
   return (
     <motion.div
+      ref={card}
       className="typed-result"
       /* The verdict replaces the input in place; without this it is
          announced to nobody. */

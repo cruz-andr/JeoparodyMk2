@@ -186,3 +186,25 @@ button.bb-card:focus-visible {
   /* Most of the screen, so the next card peeks in and says there is more. */
   .bb-rail-track { grid-auto-columns: 78%; gap: 10px; }
 }
+
+@media (max-width: 640px) {
+  /* Readable at arm's length. These were 9.6px and 10.9px. */
+  .bb-rail .bb-band { font-size: 0.75rem; }
+  .bb-card-meta { font-size: 0.75rem; }
+  .bb-card-sig { height: 18px; }
+
+  /* A long title gets a second line instead of an ellipsis after three
+     words, and the byline stays on the card's foot so a row of cards lines
+     up whatever their titles. */
+  .bb-card-body { flex: 1; }
+  .bb-card-title,
+  .bb-rail .bb-card-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .bb-card-meta { margin-top: auto; }
+}

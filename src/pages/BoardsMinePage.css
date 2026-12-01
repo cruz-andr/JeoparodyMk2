@@ -153,14 +153,53 @@
 .boards-confirm button:not(.is-danger) { color: var(--jeopardy-gold-light); }
 
 @media (max-width: 640px) {
-  .boards-body { padding: 20px 16px 80px; }
-
+  /* The 16px gutter is in BoardsChrome.css, for every Community Boards page. */
   .boards-row { gap: 12px; padding: 13px 4px; }
-  .boards-row-name { font-size: 0.98rem; }
+  /* Two lines before it gives up, so a long title still says what it is. */
+  .boards-row-name {
+    font-size: 0.98rem;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .boards-count,
+  .boards-new { font-size: 0.78rem; }
+  .boards-empty .btn-primary { min-height: 44px; }
+
+  /* Thumb sized, without moving the words. */
+  .boards-new { min-height: 44px; padding: 4px 2px; }
+  .boards-delete,
+  .boards-confirm button {
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
 
   /* The chevron and a Delete button on the same row is two targets a thumb
      will confuse. The chevron goes; the row is still the way in. */
   .boards-row-go { display: none; }
 
-  .boards-confirm { font-size: 0.72rem; }
+  /* Asking "Delete for good?" beside the row squeezed the title to a letter
+     a line and ran over the note. On a phone it asks on a line of its own,
+     under the board it is about. */
+  .boards-item { flex-wrap: wrap; }
+  .boards-confirm {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: -8px;
+    padding-bottom: 6px;
+    font-size: 0.78rem;
+  }
+}
+
+/* Too narrow for the facts on one line, they stack, rather than starting the
+   second line with a dangling separator. */
+@media (max-width: 420px) {
+  .boards-row-note { flex-direction: column; }
+  .boards-row-note span + span::before { content: none; }
 }

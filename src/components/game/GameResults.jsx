@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import './GameResults.css';
 import AdSlot from '../common/AdSlot';
+import Icon from '../common/Icon';
 
 export default function GameResults({
   score,
@@ -15,12 +16,12 @@ export default function GameResults({
     : 0;
 
   const getMessage = () => {
-    if (score >= 20000) return { text: 'LEGENDARY!', emoji: '🏆' };
-    if (score >= 15000) return { text: 'Outstanding!', emoji: '🌟' };
-    if (score >= 10000) return { text: 'Excellent!', emoji: '🎉' };
-    if (score >= 5000) return { text: 'Great Job!', emoji: '👏' };
-    if (score >= 0) return { text: 'Good Effort!', emoji: '👍' };
-    return { text: 'Better Luck Next Time!', emoji: '💪' };
+    if (score >= 20000) return { text: 'LEGENDARY!' };
+    if (score >= 15000) return { text: 'Outstanding!' };
+    if (score >= 10000) return { text: 'Excellent!' };
+    if (score >= 5000) return { text: 'Great Job!' };
+    if (score >= 0) return { text: 'Good Effort!' };
+    return { text: 'Better Luck Next Time!' };
   };
 
   const message = getMessage();
@@ -38,7 +39,7 @@ export default function GameResults({
         animate={{ scale: 1 }}
         transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
       >
-        <span className="result-emoji">{message.emoji}</span>
+        <span className="result-emoji"><Icon name="trophy" size={56} /></span>
         <h2>{message.text}</h2>
       </motion.div>
 
@@ -51,7 +52,7 @@ export default function GameResults({
         >
           <span className="score-label">Final Score</span>
           <span className={`score-value ${score >= 0 ? 'positive' : 'negative'}`}>
-            ${score.toLocaleString()}
+            {score < 0 ? '-' : ''}${Math.abs(score).toLocaleString()}
           </span>
         </motion.div>
 

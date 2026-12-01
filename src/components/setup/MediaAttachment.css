@@ -206,3 +206,41 @@
   font-size: 0.75rem;
   color: #fca5a5;
 }
+
+/* globals.css gives every input width: 100%, which stretched the checkbox
+   across the row and left its label stranded at the far end. */
+.media-checkbox input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* Phones: thumb-sized controls, 16px in the fields so iOS does not zoom on
+   focus, and nothing under the 12px floor. */
+@media (max-width: 768px) {
+  .media-type-btn,
+  .media-preview-btn,
+  .media-remove-btn {
+    min-height: 44px;
+  }
+
+  .media-input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .media-checkbox {
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+
+  .media-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .media-drop-hint,
+  .media-time-field label {
+    font-size: 0.75rem;
+  }
+}

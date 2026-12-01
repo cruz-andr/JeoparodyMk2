@@ -2,8 +2,10 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  /* 100%, not 100vw/100vh: on a phone 100vh is the height with the browser's
+     bars hidden, so the bottom of the modal sat under them. */
+  width: 100%;
+  height: 100%;
   background: rgba(0, 0, 0, 0.9);
   display: flex;
   align-items: center;
@@ -19,7 +21,9 @@
   width: 100%;
   max-width: 600px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 0 60px rgba(214, 159, 76, 0.3);
 }
 
@@ -330,5 +334,155 @@
 
   .fj-judgment-buttons button {
     width: 100%;
+  }
+}
+
+/* On a phone the clock leaves the screen's corner, where it sat on the gold
+   header and covered the title, and takes the top of the phase instead. */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px) {
+  .fj-timer {
+    position: static;
+    order: -1;
+  }
+
+  .fj-timer .timer-medium {
+    width: 64px;
+    height: 64px;
+  }
+
+  .fj-timer .timer-medium .timer-seconds {
+    font-size: 1.5rem;
+  }
+
+  .fj-timer .timer-label {
+    display: none;
+  }
+
+  .fj-header {
+    padding: var(--spacing-md);
+  }
+
+  .fj-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .fj-quick-wagers button,
+  .fj-submit-btn,
+  .fj-judgment-buttons button {
+    min-height: 44px;
+  }
+
+  .fj-category-name,
+  .fj-category-display,
+  .fj-answer-box p {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .fj-phase {
+    gap: var(--spacing-md);
+  }
+
+  .fj-clue-card {
+    padding: var(--spacing-md);
+  }
+
+  .fj-result-badge {
+    font-size: 1.8rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  .fj-score-change {
+    font-size: 1.6rem;
+  }
+
+  .fj-final-score span {
+    font-size: 2.25rem;
+  }
+
+  .fj-wager-input {
+    font-size: 1.6rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+/* A phone on its side: a third of a laptop's height, so the gaps come in. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .final-jeopardy-overlay {
+    padding: var(--spacing-sm);
+  }
+
+  .final-jeopardy-modal {
+    max-width: 640px;
+    max-height: calc(100% - 4px);
+  }
+
+  .fj-header {
+    padding: var(--spacing-sm);
+  }
+
+  .fj-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .fj-phase {
+    position: relative;
+    min-height: 0;
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  /* No height to spare for a row of its own: the clock takes the phase's
+     corner, below the gold header, and the category keeps clear of it. */
+  .fj-timer {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+  }
+
+  .fj-phase:has(.fj-timer) .fj-category-display {
+    padding-inline: 76px;
+  }
+
+  .fj-phase h3 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .fj-score-info,
+  .fj-max-wager {
+    margin: 0;
+  }
+
+  .fj-category-name {
+    font-size: 1.6rem;
+  }
+
+  .fj-clue-card {
+    padding: var(--spacing-md);
+  }
+
+  .fj-clue-text {
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+
+  .fj-wager-input {
+    font-size: 1.5rem;
+    padding: var(--spacing-sm);
+  }
+
+  .fj-result-badge {
+    font-size: 1.6rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  .fj-score-change {
+    font-size: 1.5rem;
+  }
+
+  .fj-final-score span {
+    font-size: 2rem;
   }
 }

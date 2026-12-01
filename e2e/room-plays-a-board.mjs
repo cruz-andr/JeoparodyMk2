@@ -67,6 +67,9 @@ const g = await launch({ width: 1280, height: 800, dpr: 1 });
 try {
   await signIn(h, host);
   await signIn(g, guest);
+  /* No Daily Doubles in this room. They land at random, and one on the clip
+     clue put the host's wager screen where the buzzer check looks. */
+  await h.onNewDocument(`localStorage.setItem('jeopardy-settings-storage', JSON.stringify({ state: { enableDailyDouble: false }, version: 0 }));`);
 
   // ---------- from the board's page ----------
   await h.goto(`${APP}/boards/${slug}`);

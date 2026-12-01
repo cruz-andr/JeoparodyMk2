@@ -1668,7 +1668,7 @@ export default function GamePage() {
                   <div key={player.id} className={`standing-row ${index === 0 ? 'leader' : ''}`}>
                     <span className="standing-rank">#{index + 1}</span>
                     <span className="standing-name">{renderPlayerName(player)}</span>
-                    <span className="standing-score">${(player.score || 0).toLocaleString()}</span>
+                    <span className="standing-score"><Money value={player.score || 0} /></span>
                   </div>
                 ))}
             </div>
@@ -1914,7 +1914,7 @@ export default function GamePage() {
                           <button type="button" className="skip-link" onClick={handleSkipQuestion}>Pass</button>
                         </>
                       ) : (
-                        <p className="skip-status">Skipped — waiting for others...</p>
+                        <p className="skip-status">Skipped. Waiting for others...</p>
                       )}
                     </div>
                   )}
@@ -2298,7 +2298,7 @@ export default function GamePage() {
                 <div key={player.id} className={`standing-row ${index === 0 ? 'winner' : ''}`}>
                   <span className="standing-rank">#{index + 1}</span>
                   <span className="standing-name">{renderPlayerName(player)}</span>
-                  <span className="standing-score">${(player.score || 0).toLocaleString()}</span>
+                  <span className="standing-score"><Money value={player.score || 0} /></span>
                 </div>
               ))}
           </div>

@@ -57,7 +57,7 @@
 
   .app-tab-label {
     font-family: var(--font-board), sans-serif;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.5px;
     text-transform: uppercase;
   }

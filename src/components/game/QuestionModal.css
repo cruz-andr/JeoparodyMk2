@@ -255,3 +255,38 @@
     overflow-y: auto;
   }
 }
+
+/* On a phone the clock gets a row of its own above the category, so a long
+   category never runs under it. has-clock holds that row from the moment the
+   clue opens. */
+@media (max-width: 768px) and (orientation: portrait), (max-width: 480px) {
+  .question-modal.has-clock { padding-top: 84px; }
+  .question-modal .question-timer { top: 12px; right: auto; left: 50%; transform: translateX(-50%); }
+}
+/* A phone on its side: the clock keeps its corner and the header keeps clear of it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .question-modal { padding-top: 16px; }
+  .question-modal.has-clock .question-header { padding-inline: 72px; }
+  .question-modal .question-timer { top: 12px; right: 12px; }
+}
+
+/* A phone's screen is short, so the gaps a laptop can spare come in, and a
+   long clue still leaves the answer box within a short scroll. */
+@media (max-width: 768px) {
+  .question-modal .question-header { margin-bottom: 24px; }
+  .question-modal .question-content { margin-bottom: 28px; }
+}
+
+/* A 4 inch phone: the clue gives up a little size, by height, so a long one
+   is not eleven lines before the box. */
+@media (max-width: 480px) {
+  .question-modal .clue-text { font-size: clamp(1.2rem, 3.6vh, 1.4rem); }
+}
+
+/* On its side a phone has a laptop's width and a third of its height: the
+   clue is sized by the height so the box is not pushed off the bottom. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .question-modal .question-header { margin-bottom: 16px; }
+  .question-modal .question-content { margin-bottom: 18px; }
+  .question-modal .clue-text { font-size: clamp(1.05rem, 5.4vh, 1.4rem); max-width: 42ch; }
+}

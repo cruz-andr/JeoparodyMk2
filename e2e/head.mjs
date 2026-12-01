@@ -66,14 +66,16 @@ try {
   check('a real description', (head.description ?? '').length > 40, String(head.description));
   check('theme-color is the navy ground', head.themeColor === '#0B0D1F', String(head.themeColor));
   check('twitter card is the large one', head.card === 'summary_large_image', String(head.card));
-  check('the icon is no longer the Vite logo', head.icon === '/favicon.svg', String(head.icon));
+  /* The first icon is a PNG a multiple of 48px square, the kind Google shows
+     beside a search result; the SVG one follows it. */
+  check('the icon is no longer the Vite logo', head.icon === '/icon-192.png', String(head.icon));
 
   /* The files the head names must actually be served, or the tab shows a
      broken icon and the share card is blank. A missing file does not 404
      here: the SPA rewrite answers with index.html and a 200, which is how
      the automatic /favicon.ico probe used to get a page instead of an icon.
      So the content type is checked, not just the status. */
-  for (const path of ['/manifest.json', '/og.png', '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']) {
+  for (const path of ['/manifest.json', '/og.png', '/icon-192.png', '/icon-96.png', '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']) {
     const got = await b.evaluate(`fetch(${JSON.stringify(path)})
       .then((r) => ({ status: r.status, type: r.headers.get('content-type') || '' }))
       .catch(() => ({ status: 0, type: '' }))`);

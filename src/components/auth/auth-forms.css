@@ -186,3 +186,43 @@
 
 .auth-match.ok { color: var(--color-success); }
 .auth-match.bad { color: var(--color-error); }
+
+/* Phones. Labels, the divider and the small print come up to a readable size,
+   and the little controls get a thumb sized hit area without moving the words:
+   Show fills the right end of the field, and the inline links grow padding
+   that a negative margin hands back to the line. */
+@media (max-width: 900px) {
+  .auth-field-label { font-size: 0.8rem; }
+  .auth-or { font-size: 0.78rem; }
+  .auth-legal { font-size: 0.8rem; }
+
+  .auth-reveal {
+    top: 0;
+    right: 0;
+    bottom: 14px;
+    min-width: 64px;
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+
+  .auth-foot a {
+    display: inline-block;
+    padding: 14px 4px;
+    margin: -14px -4px;
+  }
+
+  /* Less, so it does not reach up into the link above it. */
+  .auth-legal a {
+    display: inline-block;
+    padding: 8px 4px;
+    margin: -8px -4px;
+  }
+}
+
+/* No Google sign in on this server: the button renders nothing, and an "or"
+   with nothing before it reads as a mistake. */
+.auth-sub + .auth-or,
+.auth-form > h1 + .auth-or { display: none; }
+
+/* The pad's Clear and Undo line sat on the primary button below it. */
+.signature-canvas-container + .auth-submit { margin-top: 18px; }

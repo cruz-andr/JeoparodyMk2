@@ -500,6 +500,20 @@
   color: var(--jeopardy-gold);
 }
 
+.sixer-summary-part { white-space: nowrap; }
+
+/* The kicker is one line wherever it fits. On a small phone the spacing
+   tightens so even September fits; on the very narrowest Complete takes a
+   line of its own and the dot before it goes, so no line ends on a dot. */
+@media (max-width: 360px) {
+  .sixer-summary-head { letter-spacing: 0.12em; }
+}
+
+@media (max-width: 300px) {
+  .sixer-summary-sep-last { display: none; }
+  .sixer-summary-last { display: block; }
+}
+
 .sixer-summary .results-score .score-number { color: var(--jeopardy-gold); }
 
 /* The curve, drawn the way the daily dive draws it but in the game's own
@@ -529,6 +543,13 @@
   letter-spacing: 0.12em;
 }
 .sixer-curve-label { fill: rgba(214, 159, 76, 0.7); }
+/* See SixerCurve: these are drawing units, under half a pixel each on the
+   smallest phone, where 28 of them still come out at twelve pixels. */
+.sixer-curve.phone .sixer-curve-label,
+.sixer-curve.phone .sixer-curve-you-label {
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
 /* The player in white: it is the one thing on the chart that is not gold. */
 .sixer-curve-you { stroke: #fff; stroke-width: 2.5; }
 .sixer-curve-dot { fill: #fff; stroke: var(--jeopardy-blue); stroke-width: 2; }
@@ -697,6 +718,32 @@ button.clue-line-main:focus-visible { outline: 2px solid var(--jeopardy-gold); o
 .clue-line-said-note { font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); }
 
 @media (max-width: 480px) {
-  button.clue-line-main { grid-template-columns: 18px 22px 1fr auto; column-gap: 6px; }
+  /* With the hover and pressed states too: those carry the full rule above,
+     so a tapped row, which a phone leaves hovered, jumped back to the wide
+     columns and its whole line shifted right. */
+  button.clue-line-main,
+  button.clue-line-main:hover:not(:disabled),
+  button.clue-line-main:active { grid-template-columns: 18px 22px 1fr auto; column-gap: 6px; }
   .sixer-standing { font-size: 0.8rem; letter-spacing: 0.1em; }
+}
+
+/* Twelve pixels is the floor for anything a player has to read, a phone held
+   sideways included. */
+@media (max-width: 480px), (max-height: 480px) {
+  .clue-line-category,
+  .clue-line-said-label { font-size: 0.75rem; letter-spacing: 0.12em; }
+}
+
+/* A phone has no hover, only a hover left behind by the last tap. */
+@media (hover: none) {
+  button.clue-line-main:hover:not(:disabled) { background: transparent; }
+}
+
+/* The summary is set 600px wide, and inside a page that centres its column
+   that fixed width became the column's own minimum: on a phone the whole page
+   laid out at 600px and the browser either scrolled it sideways or zoomed it
+   out. The column takes the phone's width instead. */
+@media (max-width: 640px) {
+  .daily-results,
+  .sixer-summary { width: 100%; }
 }

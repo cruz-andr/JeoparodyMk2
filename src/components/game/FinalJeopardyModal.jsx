@@ -305,7 +305,7 @@ export default function FinalJeopardyModal({
 
               <div className="fj-score-change">
                 <span className={result.pointsChange >= 0 ? 'positive' : 'negative'}>
-                  {result.pointsChange >= 0 ? '+' : ''}${result.pointsChange.toLocaleString()}
+                  {result.pointsChange >= 0 ? '+' : '-'}${Math.abs(result.pointsChange).toLocaleString()}
                 </span>
               </div>
 
@@ -323,7 +323,7 @@ export default function FinalJeopardyModal({
               <div className="fj-final-score">
                 <h3>Final Score</h3>
                 <span className={result.newScore >= 0 ? 'positive' : 'negative'}>
-                  ${result.newScore.toLocaleString()}
+                  {result.newScore < 0 ? '-' : ''}${Math.abs(result.newScore).toLocaleString()}
                 </span>
               </div>
 

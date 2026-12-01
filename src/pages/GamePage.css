@@ -1209,3 +1209,65 @@ button.lobby-board-random.rolling svg { animation: lobby-die-roll 0.8s linear in
     gap: 8px;
   }
 }
+
+/* The room and quickplay clue clock: its own row above the category on a
+   phone, reserved whether or not the clock is showing so the category does
+   not jump when it goes away on a buzz. */
+@media (max-width: 768px) and (orientation: portrait), (max-width: 480px) {
+  .mp-question-content { padding-top: 84px; }
+  .mp-question-content .question-timer { top: 12px; right: auto; left: 50%; transform: translateX(-50%); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .mp-question-content .question-header { padding-inline: 72px; }
+  .mp-question-content .question-timer { top: 12px; right: 12px; }
+  /* About 375px of height: the clue, the box and Submit on one screen
+     rather than the button below the fold. */
+  .mp-question-overlay { padding-top: 8px; }
+  .mp-question-content { padding-block: 16px; }
+  .mp-question-content .question-header { margin-bottom: 16px; }
+  .mp-question-content .question-content { margin-bottom: 20px; }
+  .mp-question-content .clue-text { font-size: 1.4rem; }
+}
+
+/* A name inside a sentence stays inside it: "Femi's turn to pick". */
+.turn-indicator-subtle .player-name,
+.buzzer-winner-text .player-name { display: inline; }
+
+/* The lobby's calendar on a phone: the weekday letters at the 12px floor and
+   the month arrows a thumb's size. */
+@media (max-width: 768px) {
+  .day-picker-head { font-size: 0.75rem; }
+  button.day-picker-step { min-width: 44px; min-height: 44px; }
+  /* The calendar spans the same column as Play this day under it. */
+  .day-picker { max-width: none; }
+}
+
+/* Round end and game over on a phone. The round's card sat inside 48px of
+   padding on each side of its own 48px, so at 320 the page scrolled sideways;
+   and a drawn name, fixed at 140px, pushed the score out of its row. The name
+   now takes what the rank and the score leave, and shrinks to fit it. */
+@media (max-width: 600px) {
+  .round-end-phase { padding: 16px 0; min-height: 0; }
+  .round-end-content { padding: 24px 14px; }
+  .round-end-content h2,
+  .game-finished h2 { font-size: 1.9rem; margin-bottom: 20px; }
+  .game-finished { padding: 16px 0; gap: 20px; }
+  .final-standings { padding: 14px 10px; }
+
+  .standing-row { gap: 10px; padding: 10px 12px; }
+  .standing-rank { flex: 0 0 auto; width: auto; min-width: 30px; font-size: 1.05rem; }
+  .standing-name {
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .standing-row .standing-name .player-signature {
+    display: block;
+    max-width: 100%;
+    height: 30px;
+  }
+  .standing-score { flex: 0 0 auto; font-size: 1.1rem; }
+  .finished-actions .btn-primary { min-height: 44px; }
+}

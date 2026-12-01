@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { scoreCurve } from '../../stores/dailyLogic';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 /* Where a player landed among everyone who played the same six: the day's
    scores as a curve from $0 to the most it paid, and a mark at theirs, drawn
@@ -14,6 +15,10 @@ const RIGHT = W - 26;
 const BASE = 150;
 const PEAK = 22;
 const TICKS = 8;
+/* The drawing scales to the column, so on a phone its 12 unit labels came out
+   about six pixels tall. There it gets half the ticks and labels over twice the
+   size, which is what fits under the curve at a size that can be read. */
+const PHONE_TICKS = 4;
 
 const money = (n) => `$${Math.round(n).toLocaleString()}`;
 const short = (n) => (n >= 1000 ? `$${(n / 1000).toFixed(n % 1000 ? 1 : 0)}k` : `$${n}`);
@@ -34,6 +39,9 @@ function smooth(points) {
 }
 
 export default function SixerCurve({ stats, top: dayTop, score }) {
+  const phone = useMediaQuery('(max-width: 480px)');
+  const tickCount = phone ? PHONE_TICKS : TICKS;
+  const labelY = BASE + (phone ? 32 : 20);
   /* Wide enough for every score in the spread, so the estimate's reach past
      this run's clues is drawn rather than cut off. */
   const top = Math.max(dayTop, ...(stats?.scores ?? []).map((s) => s.score));
@@ -53,13 +61,13 @@ export default function SixerCurve({ stats, top: dayTop, score }) {
 
   /* Even ticks along the axis. The label nearest the player gives way to
      YOU, as it does on the axis this is modelled on. */
-  const ticks = Array.from({ length: TICKS + 1 }, (_, t) => (top * t) / TICKS);
+  const ticks = Array.from({ length: tickCount + 1 }, (_, t) => (top * t) / tickCount);
   const yielding = ticks.reduce((best, t, n) => (Math.abs(xOf(t) - you) < Math.abs(xOf(ticks[best]) - you) ? n : best), 0);
-  const crowded = Math.abs(xOf(ticks[yielding]) - you) < (RIGHT - LEFT) / TICKS / 2;
+  const crowded = Math.abs(xOf(ticks[yielding]) - you) < (RIGHT - LEFT) / tickCount / 2;
 
   return (
     <svg
-      className="sixer-curve"
+      className={`sixer-curve${phone ? ' phone' : ''}`}
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={`Score distribution of today's players, with yours at ${money(score)}`}
@@ -86,7 +94,7 @@ export default function SixerCurve({ stats, top: dayTop, score }) {
         <g key={t}>
           <line className="sixer-curve-tick" x1={xOf(t)} x2={xOf(t)} y1={BASE} y2={BASE + 4} />
           {!(crowded && n === yielding) && (
-            <text className="sixer-curve-label" x={xOf(t)} y={BASE + 20} textAnchor="middle">
+            <text className="sixer-curve-label" x={xOf(t)} y={labelY} textAnchor="middle">
               {short(t)}
             </text>
           )}
@@ -96,7 +104,7 @@ export default function SixerCurve({ stats, top: dayTop, score }) {
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.3 }}>
         <line className="sixer-curve-you" x1={you} x2={you} y1={BASE} y2={here} />
         <circle className="sixer-curve-dot" cx={you} cy={here} r="5" />
-        <text className="sixer-curve-you-label" x={you} y={BASE + 20} textAnchor="middle">YOU</text>
+        <text className="sixer-curve-you-label" x={you} y={labelY} textAnchor="middle">YOU</text>
       </motion.g>
     </svg>
   );

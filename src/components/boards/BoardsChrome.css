@@ -62,3 +62,12 @@
   font-size: 0.95rem;
 }
 
+
+/* On a phone every Community Boards screen keeps the 16px gutter the board
+   page's hero already uses, so the title over the poster and the list under
+   it start on one line. This was set by the My Boards stylesheet alone, so a
+   page's gutter depended on whether that chunk happened to be loaded. */
+@media (max-width: 640px) {
+  .boards-top { padding: 12px 16px; }
+  .boards-body { padding: 20px 16px 80px; }
+}

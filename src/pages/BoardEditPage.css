@@ -156,6 +156,13 @@ button.board-cleared-undo {
   .board-edit-title { order: 3; flex-basis: 100%; }
   button.board-edit-undo { order: 2; margin-left: auto; }
   button.board-edit-done { order: 2; }
-  .board-edit-title input { font-size: 1.25rem; }
-  .board-edit-count { padding-bottom: 0; }
+  .board-edit-title input { font-size: 1.25rem; padding: 8px 0 9px; }
+  .board-edit-count { padding-bottom: 0; font-size: 0.78rem; }
+
+  /* Readable, and big enough to hit. These were 10.6px to 11.5px and 33px. */
+  .board-save,
+  .board-edit-label { font-size: 0.75rem; }
+  button.board-edit-undo { min-height: 44px; font-size: 0.78rem; }
+  button.board-edit-done { min-height: 44px; }
+  button.board-cleared-undo { padding: 12px 6px; margin: -12px 0; font-size: 0.78rem; }
 }

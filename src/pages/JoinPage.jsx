@@ -93,7 +93,6 @@ export default function JoinPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <span className="join-icon">🚪</span>
         <h1>Join Room</h1>
         <p className="join-subtitle">Enter a 6-character room code to join a game</p>
 

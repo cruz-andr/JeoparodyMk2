@@ -173,7 +173,13 @@ export default function DailyResults({
       {format === 'sixer' ? (
         <div className="sixer-summary">
           <p className="sixer-summary-head">
-            The Sixer <span aria-hidden="true">&middot;</span> {formatDisplayDate(todayDate)} <span aria-hidden="true">&middot;</span> Complete
+            {/* Each part whole, so a narrow screen breaks between them and never
+                inside the date; the last dot goes when Complete drops a line. */}
+            <span className="sixer-summary-part">The Sixer</span>{' '}
+            <span aria-hidden="true">&middot;</span>{' '}
+            <span className="sixer-summary-part">{formatDisplayDate(todayDate)}</span>{' '}
+            <span className="sixer-summary-sep-last" aria-hidden="true">&middot;</span>{' '}
+            <span className="sixer-summary-part sixer-summary-last">Complete</span>
           </p>
           {/* What was won, on its own: the day's total said nothing a player
               needed, and halved the size of the number they did. */}
