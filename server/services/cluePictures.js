@@ -374,11 +374,13 @@ export function createCluePictures({
     return null;
   }
 
-  /* One clue's picture, and whether that is decided: { picture, decided }.
-     A decision (a picture, or none to be had) is remembered; a failure is
-     not, so the clue is asked about again later. */
+  /* One clue's picture, and whether that is decided: { picture, decided,
+     failed }. A decision (a picture, or none to be had) is remembered; a
+     failure is not, so the clue is asked about again later. `failed` tells a
+     failure (the model or Wikipedia did not answer) from a clue nobody asks
+     about (audio, or the model is off), which will not be decided later. */
   async function decide(item) {
-    const undecided = { picture: null, decided: false };
+    const undecided = { picture: null, decided: false, failed: false };
     const needs = pointsAtPicture(item.clue);
     if (item.kind === 'audio' || (item.kind === 'video' && !needs)) return undecided;
     const key = keyOf(item);
@@ -398,7 +400,7 @@ export function createCluePictures({
       return { picture: found, decided: true };
     } catch (err) {
       log(`clue pictures: ${err?.message ?? err}`);
-      return undecided;
+      return { ...undecided, failed: true };
     }
   }
 
@@ -414,20 +416,24 @@ export function createCluePictures({
    * off either way. clueOf and responseOf read a question of either shape:
    * the board's (answer is the clue) or the Sixer's (clue is the clue).
    *
-   * Returns { missing }: the questions whose words send the player to a
-   * picture (pointsAtPicture) that, it is decided, there is none of. The
-   * caller swaps those out (services/pictureSwaps.js). A clue that is only
-   * undecided (the model is off or failed) is not among them, so a board
-   * never changes on a hiccup.
+   * Returns { missing, unsettled }. `missing` are the questions whose words
+   * send the player to a picture (pointsAtPicture) that, it is decided, there
+   * is none of. The caller swaps those out (services/pictureSwaps.js). A clue
+   * that is only undecided is not among them, so a board never changes on a
+   * hiccup. `unsettled` are the questions whose lookup failed this time (the
+   * model or Wikipedia did not answer): asked about again, they may yet get a
+   * picture or be decided to have none, so whatever was built from them is
+   * not to be kept as final.
    */
   async function attach(questions, { clueOf = (q) => q.answer, responseOf = (q) => q.question } = {}) {
     const todo = (questions ?? []).filter((q) => q?.sourceMedia);
     const missing = [];
+    const unsettled = [];
     let next = 0;
     async function worker() {
       while (next < todo.length) {
         const q = todo[next++];
-        const { picture: found, decided } = await decide({
+        const { picture: found, decided, failed } = await decide({
           kind: q.sourceMedia.kind, link: q.sourceMedia.link,
           category: q.category, clue: clueOf(q), response: responseOf(q),
         });
@@ -442,14 +448,18 @@ export function createCluePictures({
           }
         } else if (decided && pointsAtPicture(clueOf(q))) {
           missing.push(q);
+        } else if (failed) {
+          unsettled.push(q);
         }
       }
     }
     await Promise.all(Array.from({ length: Math.min(concurrency, todo.length) }, worker));
     for (const q of todo) delete q.sourceMedia;
     // In the order given, whichever worker got there first.
-    missing.sort((a, b) => questions.indexOf(a) - questions.indexOf(b));
-    return { missing };
+    const inOrder = (a, b) => questions.indexOf(a) - questions.indexOf(b);
+    missing.sort(inOrder);
+    unsettled.sort(inOrder);
+    return { missing, unsettled };
   }
 
   return { attach, resolve, enabled: Boolean(plan) };

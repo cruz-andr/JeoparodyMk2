@@ -25,17 +25,19 @@ async function gameFromDay(challenge, episode, { pictures, fetchGame, log }) {
   const first = JSON.parse(JSON.stringify(challenge.board));
   const clues = episode?.clues ?? [];
   const second = buildBoard(clues.filter((c) => c.round === 'double_jeopardy'), { values: DOUBLE_ROW_VALUES });
+  let unsettled = 0;
   if (second) {
     // Stand-in pictures (services/cluePictures.js), and none pointing at nothing.
-    await settleRound(second, {
+    ({ unsettled } = await settleRound(second, {
       pictures,
       spares: spareRounds({
         seed: getDailySeed(challenge.date), after: challenge.gameId, round: 'double_jeopardy', fetchGame, values: DOUBLE_ROW_VALUES,
       }),
       log,
-    });
+    }));
   }
   return {
+    settled: challenge.settled !== false && !unsettled,
     round1: { categories: first.categories, questions: toGrid(first) },
     round2: second ? { categories: second.categories, questions: toGrid(second) } : null,
     final: episode?.final
@@ -61,16 +63,33 @@ const airedTitle = (airDate) => (airDate
   })} Board`
   : 'A random Board');
 
+/* A day's game, once settled, is the same for every room that picks the day,
+   so it is built once (like the day's Board, jarchiveScraper.js) rather than
+   scraping the episode and its spares again for each room. Held against the
+   Board it was built from, so a Board built again (one that was not final)
+   builds this again too. Bounded the same way, oldest out first. */
+const DAY_GAMES_LIMIT = 24;
+
 export function createEpisodeBoards({
   fetchGame = fetchGameById, mode = 'archive', random = Math.random, log = () => {}, pictures = getCluePictures(),
 } = {}) {
   const source = createBoardSource({ mode, fetchGame, random, log, pictures });
+  const dayGames = new Map(); // date -> { challenge, game }
 
   return {
     async forDate(date) {
       const challenge = await getDailyChallenge({ date, fetchGame, pictures });
-      const game = await gameFromDay(challenge, await fetchGame(challenge.gameId), { pictures, fetchGame, log });
-      return episodeRoomBoard(game, { title: pickedDayTitle(date) });
+      let game = dayGames.get(date)?.challenge === challenge ? dayGames.get(date).game : null;
+      if (!game) {
+        game = await gameFromDay(challenge, await fetchGame(challenge.gameId), { pictures, fetchGame, log });
+        dayGames.delete(date);
+        if (game.settled) {
+          dayGames.set(date, { challenge, game });
+          while (dayGames.size > DAY_GAMES_LIMIT) dayGames.delete(dayGames.keys().next().value);
+        }
+      }
+      // A copy: the room's board is its own to play on.
+      return episodeRoomBoard(structuredClone(game), { title: pickedDayTitle(date) });
     },
 
     async random() {

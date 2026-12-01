@@ -164,10 +164,12 @@ await test('a decision is remembered, a failure is not', async () => {
     plan: async () => { calls++; if (fail) throw new Error('slow'); return { article: 'A', spoils: false }; },
     picture: async () => PIC, store, retryDelayMs: 0, now: () => clock,
   });
-  const { missing } = await pictures.attach([{ ...RAIN }]);
+  const rain = { ...RAIN };
+  const { missing, unsettled } = await pictures.attach([rain]);
   assert.equal(calls, 2, 'asked once more straight after a failure');
   assert.equal(store.m.size, 0, 'a failure is not remembered');
   assert.deepEqual(missing, [], 'and an undecided clue is not missing its picture, only waiting on it');
+  assert.deepEqual(unsettled, [rain], 'it is reported as unsettled, so what was built from it is not kept as final');
   // Failed twice running, it is left alone for a minute: the next clue does not wait on it.
   fail = false;
   await pictures.attach([{ ...RAIN, answer: 'Check out another thing' }]);
@@ -456,9 +458,15 @@ await test('Wikipedia: a refusal sent as a 200 is a failure, not "no picture"', 
     plan: async () => ({ shows: 'other', articles: [{ title: 'Rufus the Hawk', spoils: false }] }),
     picture: (t) => wikipediaPicture(t, { fetch: stub }), store, retryDelayMs: 0,
   });
-  const { missing } = await pictures.attach([{ ...RUFUS }]);
+  const { missing, unsettled } = await pictures.attach([{ ...RUFUS }]);
   assert.deepEqual(missing, []);
+  assert.equal(unsettled.length, 1);
   assert.equal(store.m.size, 0);
+});
+
+await test('a clue nobody asks about (the model is off, or audio) is not unsettled: asking later changes nothing', async () => {
+  const off = createCluePictures({ plan: null, store: memoryStore() });
+  assert.deepEqual(await off.attach([{ ...RUFUS }]), { missing: [], unsettled: [] });
 });
 
 console.log(`\n${passed} passed, ${failures.length} failed\n`);

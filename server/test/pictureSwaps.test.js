@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { createCluePictures } from '../services/cluePictures.js';
 import { settleRound, settleSixer } from '../services/pictureSwaps.js';
 import { buildBoard, buildSixer, sixerRows, DOUBLE_ROW_VALUES } from '../services/dailyBuilder.js';
-import { getDailyChallenge, _clearDailyCache, candidateGameIds, getDailySeed } from '../services/jarchiveScraper.js';
+import { getDailyChallenge, _clearDailyCache, candidateGameIds, getDailySeed, RECHECK_MS } from '../services/jarchiveScraper.js';
 import { createEpisodeBoards } from '../services/episodeBoards.js';
 import { createBoardSource } from '../socket/quickplay.js';
 
@@ -84,7 +84,7 @@ await test('a column with a lost picture is swapped whole for a column from a sp
     pictures: fakePictures(),
     spares: [async () => { fetched++; return spare; }, async () => { fetched++; throw new Error('never reached'); }],
   });
-  assert.deepEqual(result, { swapped: 1, unswapped: 0 });
+  assert.deepEqual(result, { swapped: 1, unswapped: 0, unsettled: 0 });
   assert.equal(fetched, 1, 'a spare is fetched only as far as needed');
   // Its first column has a lost picture too, so the next one is taken.
   assert.equal(round.categories[3], 'G2 J1');
@@ -99,7 +99,7 @@ await test('a round with nothing lost fetches no spare, and a found picture stay
   const round = jeopardyOf(episode(1, { rufus: ['jeopardy', 3, 2] }));
   let fetched = 0;
   const result = await settleRound(round, { pictures: fakePictures(), spares: [async () => { fetched++; return null; }] });
-  assert.deepEqual(result, { swapped: 0, unswapped: 0 });
+  assert.deepEqual(result, { swapped: 0, unswapped: 0, unsettled: 0 });
   assert.equal(fetched, 0);
   const rufus = round.questions[3 * 5 + 2];
   assert.equal(rufus.question, 'Wimbledon');
@@ -110,7 +110,7 @@ await test('a round with nothing lost fetches no spare, and a found picture stay
 await test('with no spare to be had the clue plays as text rather than the round going', async () => {
   const round = jeopardyOf(episode(1, { lost: [['jeopardy', 3, 2]] }));
   const result = await settleRound(round, { pictures: fakePictures(), spares: [async () => { throw new Error('archive down'); }] });
-  assert.deepEqual(result, { swapped: 0, unswapped: 1 });
+  assert.deepEqual(result, { swapped: 0, unswapped: 1, unsettled: 1 }, 'the archive being down is a hiccup, so not final');
   assert.equal(round.questions.length, 30);
 });
 
@@ -119,8 +119,32 @@ await test('an undecided clue (the model is off) is never swapped', async () => 
   let fetched = 0;
   const off = createCluePictures({ plan: null, store: memoryStore() });
   const result = await settleRound(round, { pictures: off, spares: [async () => { fetched++; return null; }] });
-  assert.deepEqual(result, { swapped: 0, unswapped: 0 });
+  assert.deepEqual(result, { swapped: 0, unswapped: 0, unsettled: 0 });
   assert.equal(fetched, 0);
+});
+
+await test('a spare column whose own picture clue met a hiccup is passed over, and the round is not final', async () => {
+  const lost = () => jeopardyOf(episode(1, { lost: [['jeopardy', 2, 2]] }));
+  const spare = () => jeopardyOf(episode(2, { lost: [['jeopardy', 0, 1]] }));
+  const build = async (wikipediaUp) => {
+    const round = lost();
+    const pictures = createCluePictures({
+      plan: async (item) => ({ shows: 'other', articles: [{ title: /thing 1\./.test(item.clue) ? 'Main' : 'Spare', spoils: false }] }),
+      // The main board's clue has no picture; Wikipedia hiccups on the spare's.
+      picture: async (title) => { if (title === 'Spare' && !wikipediaUp) throw new Error('wikipedia 503'); return null; },
+      store: memoryStore(),
+      retryDelayMs: 0,
+    });
+    const result = await settleRound(round, { pictures, spares: [async () => spare()] });
+    return { result, round };
+  };
+  const hiccup = await build(false);
+  assert.equal(hiccup.round.categories[2], 'G2 J1', 'not G2 J0, whose "seen here" clue is undecided');
+  assert.ok(!column(hiccup.round, 2).some((q) => /Seen here/.test(q.answer)), 'no swap brings in a fresh clue pointing at nothing');
+  assert.ok(hiccup.result.unsettled > 0, 'and the build says it is not final');
+  const steady = await build(true);
+  assert.equal(steady.round.categories[2], 'G2 J1');
+  assert.equal(steady.result.unsettled, 0);
 });
 
 // ------------------------------------------------------------ the Sixer
@@ -146,6 +170,20 @@ await test('the Sixer takes the next clue in the same category in place of a los
   assert.ok(swapped.clue.startsWith('Game 1 DJ clue'), 'with a clue of its own from the same episode');
   const others = (qs) => qs.filter((q) => q.category !== third.category).map((q) => q.clue);
   assert.deepEqual(others(after), others(plain.questions), 'the other five are unchanged');
+});
+
+await test('a Sixer clue whose lookup failed is kept as it is, and the Sixer says it is not final', async () => {
+  const dj = episode(1).clues.filter((c) => c.round === 'double_jeopardy');
+  const rows = sixerRows('2026-12-01');
+  const plain = buildSixer(dj, 7, rows);
+  const pick = dj.find((c) => c.clue === plain.questions[2].clue);
+  pick.clue = `Seen here is ${pick.clue}`;
+  pick.media = { kind: 'image', link: 'here' };
+  const challenge = { sixer: buildSixer(dj, 7, rows) };
+  const down = createCluePictures({ plan: async () => { throw new Error('groq 429'); }, store: memoryStore(), retryDelayMs: 0 });
+  const { unsettled } = await settleSixer(challenge, dj, { pictures: down, seed: 7, rows });
+  assert.equal(unsettled, 1);
+  assert.equal(challenge.sixer.questions[2].clue, pick.clue, 'not set aside on a hiccup');
 });
 
 // ------------------------------------------------------------ the daily boards
@@ -206,6 +244,68 @@ await test('a room on that day plays the Board as the Board has it, and its seco
   assert.equal(room.rounds[1].categories[1], `G${ids[1]} DJ0`);
   assert.deepEqual(room.rounds[1].questions[1].map((q) => q.points), DOUBLE_ROW_VALUES);
   assert.ok(!room.rounds.flatMap((r) => r.questions.flat()).some((q) => /lost thing/.test(q.answer)));
+  _clearDailyCache();
+});
+
+await test('a Board built while the model failed is not kept: a later request builds it again, as every later build has it', async () => {
+  const games = { [ids[0]]: episode(ids[0], { rufus: ['jeopardy', 3, 2] }), [ids[1]]: episode(ids[1]) };
+  let modelUp = false;
+  let clock = 0;
+  const store = memoryStore();
+  const pictures = createCluePictures({
+    plan: async () => {
+      if (!modelUp) throw new Error('groq 429: rate limited');
+      return { shows: 'other', articles: [{ title: 'Rufus the Hawk', spoils: false }] };
+    },
+    picture: async (title) => (title === 'Rufus the Hawk' ? PIC : null),
+    store, retryDelayMs: 0, now: () => clock,
+  });
+  const { fetchGame } = archive(games);
+  const ask = () => getDailyChallenge({ date: DATE, fetchGame, pictures, now: () => clock });
+  _clearDailyCache();
+  const first = await ask();
+  const rufusOf = (c) => c.board.questions.find((q) => q.question === 'Wimbledon');
+  assert.equal(first.settled, false, 'it says it is not final');
+  assert.equal(rufusOf(first).mediaType, undefined);
+  assert.equal(await ask(), first, 'served from memory meanwhile');
+
+  modelUp = true;
+  clock += RECHECK_MS + 1;
+  assert.equal(await ask(), first, 'the request that finds it due still gets an answer at once');
+  let later = first;
+  for (let i = 0; i < 100 && later === first; i++) {
+    await new Promise((r) => setTimeout(r, 2));
+    later = await ask();
+  }
+  assert.notEqual(later, first, 'and the build after it is the day\'s');
+  assert.equal(later.settled, undefined);
+  assert.equal(rufusOf(later).mediaData, PIC.url, 'Rufus has his picture');
+  clock += RECHECK_MS * 100;
+  assert.equal(await ask(), later, 'a final build is kept');
+
+  // Every build from here (a restart) comes out the same.
+  _clearDailyCache();
+  assert.deepEqual(await ask(), later);
+  _clearDailyCache();
+});
+
+await test('a room on a day reuses the day\'s settled game rather than scraping the episode and its spares again', async () => {
+  const games = {
+    [ids[0]]: episode(ids[0], { lost: [['double_jeopardy', 1, 3]] }),
+    [ids[1]]: episode(ids[1]),
+  };
+  const pictures = fakePictures();
+  const { fetchGame, fetched } = archive(games);
+  _clearDailyCache();
+  const boards = createEpisodeBoards({ fetchGame, pictures });
+  const one = await boards.forDate(DATE);
+  const before = fetched.length;
+  const two = await boards.forDate(DATE);
+  assert.equal(fetched.length, before, 'nothing fetched the second time');
+  assert.deepEqual(two, one);
+  two.rounds[0].questions[0][0].revealed = true;
+  assert.equal(one.rounds[0].questions[0][0].revealed, false, 'each room gets its own copy');
+  assert.equal((await boards.forDate(DATE)).rounds[0].questions[0][0].revealed, false);
   _clearDailyCache();
 });
 

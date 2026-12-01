@@ -49,9 +49,12 @@ export function getCachedChallenge() {
 }
 
 // Cache the challenge for today. A challenge missing either format is never
-// cached: an incomplete one would then be served for the rest of the day.
+// cached: an incomplete one would then be served for the rest of the day. Nor
+// is one the server says is not final (`settled: false`: a picture lookup
+// failed while it was built, and the server builds it again shortly), or a
+// clue left pointing at a missing picture would stay that way all day.
 export function cacheChallenge(challenge) {
-  if (!isCompleteChallenge(challenge)) return;
+  if (!isCompleteChallenge(challenge) || challenge.settled === false) return;
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(challenge));
   } catch {
@@ -151,6 +154,7 @@ export async function getChallengeForDate(date) {
     throw new Error('That day came back incomplete. Try again shortly.');
   }
 
-  archiveCache.set(date, challenge);
+  // Not kept when not final, for the same reason as cacheChallenge.
+  if (challenge.settled !== false) archiveCache.set(date, challenge);
   return challenge;
 }

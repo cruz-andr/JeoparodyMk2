@@ -23,6 +23,14 @@
  * a hiccup. The decisions are remembered, and the spares are tried in a fixed
  * order, so the daily boards, which everyone on a date shares, come out the
  * same on every build.
+ *
+ * A hiccup (the model or Wikipedia not answering, a spare episode that would
+ * not load) is counted as `unsettled` instead. A build with any is served,
+ * but not kept as the day's: services/jarchiveScraper.js builds it again a
+ * little later, when the clue may be decided after all, and that build is the
+ * one every later build matches. A spare column with an unsettled clue is
+ * passed over, as one with a missing picture is, so no swap brings in a fresh
+ * clue pointing at nothing.
  */
 import { BOARD_ROWS, buildSixer } from './dailyBuilder.js';
 
@@ -33,12 +41,14 @@ const columnOf = (round, c, rows) => round.questions.slice(c * rows, (c + 1) * r
  * { categories, questions } with the questions flat and category-major.
  * `spares` are functions, each giving another round of the same kind (or
  * null), tried in order only as far as needed. Returns how many columns were
- * swapped, and how many could not be and play as text.
+ * swapped, how many could not be and play as text, and how many hiccups the
+ * build met (unsettled, above), any of which makes it not final.
  */
 export async function settleRound(round, { pictures, spares = [], rows = BOARD_ROWS, log = () => {} } = {}) {
-  const { missing } = await pictures.attach(round.questions);
+  const { missing, unsettled: own } = await pictures.attach(round.questions);
+  let unsettled = own.length;
   const short = [...new Set(missing.map((q) => Math.floor(round.questions.indexOf(q) / rows)))].sort((a, b) => a - b);
-  if (!short.length) return { swapped: 0, unswapped: 0 };
+  if (!short.length) return { swapped: 0, unswapped: 0, unsettled };
 
   const names = new Set(round.categories);
   let swapped = 0;
@@ -48,6 +58,7 @@ export async function settleRound(round, { pictures, spares = [], rows = BOARD_R
     try {
       other = await spare();
     } catch (err) {
+      unsettled += 1;
       log(`picture swaps: a spare round: ${err?.message ?? err}`);
     }
     if (!other?.categories?.length) continue;
@@ -56,8 +67,9 @@ export async function settleRound(round, { pictures, spares = [], rows = BOARD_R
       const column = columnOf(other, c, rows);
       if (column.length < rows) continue;
       // Its own picture clues settled first; a column with one missing is no better.
-      const { missing: alsoMissing } = await pictures.attach(column);
-      if (alsoMissing.length) continue;
+      const { missing: alsoMissing, unsettled: alsoUnsettled } = await pictures.attach(column);
+      unsettled += alsoUnsettled.length;
+      if (alsoMissing.length || alsoUnsettled.length) continue;
       const at = short.shift();
       const was = round.categories[at];
       round.categories[at] = other.categories[c];
@@ -72,7 +84,7 @@ export async function settleRound(round, { pictures, spares = [], rows = BOARD_R
     }
   }
   if (short.length) log(`picture swaps: no spare column for ${short.map((c) => round.categories[c]).join(', ')}; played as text`);
-  return { swapped, unswapped: short.length };
+  return { swapped, unswapped: short.length, unsettled };
 }
 
 /**
@@ -80,16 +92,22 @@ export async function settleRound(round, { pictures, spares = [], rows = BOARD_R
  * with no picture is set aside and the Sixer built again without it, which
  * takes the next clue in that category and leaves the other five as they
  * were. Gives up (keeping what it has) if the round runs out of clues.
+ * Returns { unsettled }: how many of the Sixer's clues met a hiccup, any of
+ * which makes the build not final.
  */
 export async function settleSixer(challenge, roundClues, { pictures, seed, rows }) {
   const sixerShape = { clueOf: (q) => q.clue, responseOf: (q) => q.answer };
   const setAside = new Set();
+  let unsettled = 0;
   for (let i = 0; i <= roundClues.length; i++) {
-    const { missing } = await pictures.attach(challenge.sixer.questions, sixerShape);
-    if (!missing.length) return;
-    for (const q of missing) setAside.add(q.clue);
+    const found = await pictures.attach(challenge.sixer.questions, sixerShape);
+    // Each building is a whole new six, so only the last one's hiccups count.
+    unsettled = found.unsettled.length;
+    if (!found.missing.length) break;
+    for (const q of found.missing) setAside.add(q.clue);
     const again = buildSixer(roundClues.filter((c) => !setAside.has(c.clue)), seed, rows);
-    if (!again) return;
+    if (!again) break;
     challenge.sixer = again;
   }
+  return { unsettled };
 }
