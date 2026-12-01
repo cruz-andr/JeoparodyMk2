@@ -39,7 +39,9 @@ export function usePickerPresence({
   }, [isConnected, roomCode, subscribe]);
 
   const sender = useMemo(() => createPointerSender({
-    send: (categoryIndex, pointIndex) => socketClient.emitQuiet('game:point', { roomCode, categoryIndex, pointIndex }),
+    send: (categoryIndex, pointIndex, spin) => socketClient.emitQuiet('game:point', {
+      roomCode, categoryIndex, pointIndex, ...(typeof spin === 'number' ? { spin } : {}),
+    }),
   }), [roomCode]);
 
   const canPoint = Boolean(myId) && holderId === myId && active;
@@ -50,7 +52,10 @@ export function usePickerPresence({
   }, [canPoint, sender]);
   useEffect(() => () => sender.reset(), [sender]);
 
-  const point = useCallback((categoryIndex, pointIndex) => sender.point(categoryIndex, pointIndex), [sender]);
+  const point = useCallback(
+    (categoryIndex, pointIndex, spin) => sender.point(categoryIndex, pointIndex, spin),
+    [sender]
+  );
 
   /* Held steady between renders, so a board that moves to follow it moves
      when it changes and not on every render. */

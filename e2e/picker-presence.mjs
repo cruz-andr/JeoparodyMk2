@@ -154,7 +154,7 @@ try {
   await P.hover(cell(far, 2));
   await V.until(`!!document.querySelector('.wheel-tile.is-pointed[data-category="${far}"][data-point="2"]')`, { timeout: 5000 });
   await V.until(`(() => { const c = Number(document.querySelector('.wheel-band.d0 .wheel-tile')?.dataset.category);
-    return Math.min(Math.abs(c - ${far}), 6 - Math.abs(c - ${far})) <= 1; })()`, { timeout: 5000 });
+    return c === ${far}; })()`, { timeout: 5000 });
   check('a phone watching turns its wheel to the picker\'s tile', true, `from category ${before} to ${await centred(V)}`);
   const onPhone = await drawn(V);
   check('and rings it, with the picker\'s name', onPhone.wheel === `${far}-2` && onPhone.tag === pickerName, JSON.stringify(onPhone));
@@ -174,7 +174,7 @@ try {
   await sleep(900);
   check('and is left there while they are using it', (await centred(V)) === turnedTo, `${turnedTo} -> ${await centred(V)}`);
   await V.until(`(() => { const c = Number(document.querySelector('.wheel-band.d0 .wheel-tile')?.dataset.category);
-    const d = Math.abs(c - ${far}) % 6; return Math.min(d, 6 - d) <= 1; })()`, { timeout: 6000 });
+    return c === ${far}; })()`, { timeout: 6000 });
   check('then turned back to the picker once they have left it alone a moment', true);
 
   // ---------- the picker on a phone ----------
@@ -203,6 +203,42 @@ try {
   await V.until(`!!document.querySelector('${cell(nowOn, 3)}.is-pointed')`, { timeout: 5000 });
   check('a finger on a tile shows the room that tile', true);
   await P.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+
+  // ---------- two phones: the watcher's wheel turns with the picker's ----------
+  await V.resize(PHONE);
+  await V.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await V.until("!!document.querySelector('.wheel .wheel-tile')", { timeout: 8000 });
+  const pickerAt = await centred(P);
+  await V.until(`document.querySelector('.wheel-band.d0 .wheel-tile')?.dataset.category === '${pickerAt}'`, { timeout: 6000 });
+  check('a phone watching a phone settles on exactly the picker\'s category', true, pickerAt);
+  /* Where a wheel is, in categories, read off its track. */
+  const wheelAt = (b) => b.evaluate(`(() => { const m = /translate3d\\(0px, (-?[\\d.]+)px/.exec(document.querySelector('.wheel-track')?.style.transform ?? '');
+    return m ? -Number(m[1]) / 150 : null; })()`);
+  const startAt = await wheelAt(V);
+  /* The picker drags slowly and keeps their finger down; the watcher is
+     sampled all the while, before anything is let go. */
+  const y0 = await P.evaluate("document.querySelector('.wheel-band.d0 .wheel-name').getBoundingClientRect().top + 10");
+  await P.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: y0 }] });
+  const during = [];
+  for (let i = 1; i <= 12; i++) {
+    await P.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y: y0 - 25 * i }] });
+    await sleep(100);
+    during.push(await wheelAt(V));
+  }
+  const moves = new Set(during.map((v) => v?.toFixed(2))).size;
+  const travelled = Math.max(...during.map((v) => Math.abs(v - startAt)));
+  check('while the picker is still dragging, the watcher\'s wheel turns with it', moves >= 4 && travelled >= 1.5,
+    `${moves} positions, ${travelled.toFixed(2)} categories: ${during.map((v) => v?.toFixed(2)).join(' ')}`);
+  await P.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await sleep(1200);
+  const pickerLanded = await centred(P);
+  await V.until(`document.querySelector('.wheel-band.d0 .wheel-tile')?.dataset.category === '${pickerLanded}'`, { timeout: 5000 });
+  const settledGap = Math.abs((await wheelAt(V)) - Math.round(await wheelAt(V)));
+  check('and comes to rest on the same category, square', settledGap < 0.01, `${pickerAt} -> ${pickerLanded}, off by ${settledGap}`);
+  await V.shot('presence-phone-follows-phone.png');
+  await V.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  await V.resize(DESK);
+  await V.until(`!!document.querySelector('${cell(0, 0)}')`, { timeout: 8000 });
 
   // ---------- picking clears it ----------
   await P.resize(DESK);

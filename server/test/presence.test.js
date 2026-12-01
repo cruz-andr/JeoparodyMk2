@@ -100,6 +100,18 @@ test('the pointer goes to everyone else and the room is left alone', () => {
   assert.equal(JSON.stringify(room.gameState), before, 'the game is untouched');
 });
 
+test('a turning phone wheel may say where it is, and nothing else rides along', () => {
+  const room = mkRoom();
+  const cats = room.gameState.questions.length;
+  assert.deepEqual(pointerFor(room, 'alice', 2, null, 2.4567), { playerId: 'alice', categoryIndex: 2, pointIndex: null, spin: 2.46 });
+  assert.deepEqual(pointerFor(room, 'alice', 0, null, 0), { playerId: 'alice', categoryIndex: 0, pointIndex: null, spin: 0 });
+  for (const bad of [-0.5, cats, cats + 3, NaN, Infinity, '1.5', { x: 1 }, null, undefined]) {
+    assert.deepEqual(pointerFor(room, 'alice', 2, null, bad), { playerId: 'alice', categoryIndex: 2, pointIndex: null }, `spin ${String(bad)} is dropped`);
+  }
+  assert.deepEqual(pointerFor(room, 'alice', 1, 0, 1.5), { playerId: 'alice', categoryIndex: 1, pointIndex: 0 }, 'a tile carries no spin');
+  assert.equal(pointerFor(room, 'bob', 2, null, 2.5), null, 'and only the picker may spin');
+});
+
 test('a socket may burst a little and is then held to a trickle', () => {
   const budget = createPointBudget();
   let allowed = 0;

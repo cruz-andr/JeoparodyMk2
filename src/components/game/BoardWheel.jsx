@@ -50,6 +50,11 @@ const VELOCITY_WINDOW_MS = 90; // only the end of the drag decides the throw
    mouse sweeping a desktop board does not spin every phone in the room. */
 const FOLLOW_IDLE_MS = 2500;
 const FOLLOW_SETTLE_MS = 300;
+/* While the picker's own phone wheel is turning it says where it is about
+   ten times a second (spin), and every other wheel eases to each report in
+   this long, so it turns with theirs instead of waiting for it to stop. A
+   little longer than the gap between reports keeps it moving, not stepping. */
+const LIVE_FOLLOW_MS = 160;
 
 /* Tilt, scale and fade read off four stops by distance from centre. The old
    version switched between three fixed tiers, so a row changed size in one
@@ -78,11 +83,12 @@ export default function BoardWheel({
   pointValues = [],
   onSelect,
   /* Where the player with the board is pointing, for everyone else:
-     { categoryIndex, pointIndex (null for a whole category), name, color }.
-     The wheel turns to keep it in view, unless the viewer is using it. */
+     { categoryIndex, pointIndex (null for a whole category), spin, name, color }.
+     The wheel turns with it, unless the viewer is using it. */
   pointer = null,
   /* Given to the player with the board: told the category the wheel has
-     turned to, and the tile under a finger as it presses. */
+     turned to, where it is while it turns, and the tile under a finger as
+     it presses. */
   onPoint,
 }) {
   useHeldDocument();
@@ -152,6 +158,9 @@ export default function BoardWheel({
   }, [count]);
 
   const tick = useCallback(() => {
+    /* Turning by a swipe or a glide, not a finger resting on a tile (that one
+       is showing the room the tile, from onTouchStart). */
+    const turning = Boolean(glide.current || (drag.current && moved.current));
     const run = glide.current;
     if (run) {
       const t = Math.min(1, (performance.now() - run.start) / run.duration);
@@ -164,6 +173,7 @@ export default function BoardWheel({
 
     paint();
     syncSettled();
+    if (turning) report.current?.(true);
 
     if (glide.current || drag.current) {
       frame.current = requestAnimationFrame(tick);
@@ -171,6 +181,7 @@ export default function BoardWheel({
     }
     frame.current = null;
     rebase();
+    if (turning) report.current?.(false);
     const after = pending.current;
     pending.current = null;
     if (after) after();
@@ -207,6 +218,25 @@ export default function BoardWheel({
         ),
       };
       pending.current = after || null;
+      startLoop();
+    },
+    [paint, reduceMotion, startLoop, syncSettled]
+  );
+
+  /** Ease quickly to a fractional position: following a wheel that is still turning. */
+  const glideLive = useCallback(
+    (target) => {
+      const run = glide.current;
+      if (run && Math.abs(run.to - target) < 0.01) return; // already on its way there
+      if (!run && Math.abs(offset.current - target) < 0.002) return; // already there
+      if (reduceMotion) {
+        offset.current = target;
+        paint();
+        syncSettled();
+        return;
+      }
+      glide.current = { from: offset.current, to: target, start: performance.now(), duration: LIVE_FOLLOW_MS };
+      pending.current = null;
       startLoop();
     },
     [paint, reduceMotion, startLoop, syncSettled]
@@ -353,7 +383,22 @@ export default function BoardWheel({
   };
 
   /* The player with the board: the room sees the category their wheel is on,
-     as it turns, and from the moment the pick is theirs. */
+     as it turns, and from the moment the pick is theirs. While it is turning
+     it also says exactly where it is (spin, 0 up to the number of
+     categories), so the other phones turn with it; once it stops, the
+     category alone, which the other wheels settle on. */
+  const report = useRef(null);
+  report.current = (turning) => {
+    if (!onPoint || count === 0) return;
+    const categoryIndex = wrap(Math.round(offset.current));
+    if (!turning) {
+      onPoint(categoryIndex, null);
+      return;
+    }
+    let spin = Math.round((((offset.current % count) + count) % count) * 100) / 100;
+    if (spin >= count) spin = 0;
+    onPoint(categoryIndex, null, spin);
+  };
   const centred = wrap(settled);
   /* And stops seeing it when the wheel goes: a phone turned sideways swaps
      it for the flat board, which says nothing until it is pointed at, and
@@ -363,18 +408,30 @@ export default function BoardWheel({
     return () => onPoint(null, null);
   }, [onPoint]);
   useEffect(() => {
-    if (onPoint && count > 0) onPoint(centred, null);
+    if (!onPoint || count === 0) return;
+    // Mid-turn, the frame loop is already saying where it is, spin and all.
+    if (glide.current || (drag.current && moved.current)) return;
+    onPoint(centred, null);
   }, [centred, onPoint, count]);
 
-  /* Everyone else: when the picker's category is off the three playable rows,
-     the wheel turns to it, once it has rested a moment and once this viewer
-     has left the wheel alone for a couple of seconds. A viewer who turns away
-     from it is brought back the same way, which is why where this wheel is
-     (settled) is asked about as well as where the picker is. */
+  /* Everyone else: the wheel turns with the picker's. While their phone
+     wheel is turning it follows each report as it comes; when they rest on
+     a category (or point at one on a desktop board) it settles there, once
+     the pointer has rested a moment. A viewer who has touched their own
+     wheel in the last couple of seconds is left alone, then brought back,
+     which is why where this wheel is (settled) is asked about as well. */
   const followCategory = pointer?.categoryIndex ?? null;
+  const followSpin = typeof pointer?.spin === 'number' ? pointer.spin : null;
   useEffect(() => {
     if (followCategory === null || count === 0) return undefined;
     let timer = null;
+    /* The slot showing that position nearest this wheel, either way round. */
+    const nearest = (position) => {
+      const here = offset.current;
+      let ahead = (((position - here) % count) + count) % count;
+      if (ahead > count / 2) ahead -= count;
+      return here + ahead;
+    };
     const follow = () => {
       timer = null;
       const idleFor = drag.current ? 0 : performance.now() - lastOwnMove.current;
@@ -382,15 +439,19 @@ export default function BoardWheel({
         timer = setTimeout(follow, FOLLOW_IDLE_MS - idleFor);
         return;
       }
-      const here = Math.round(offset.current);
-      const ahead = wrap(followCategory - here);
-      const target = here + (ahead > count / 2 ? ahead - count : ahead);
-      if (Math.abs(target - here) <= PLAYABLE_RADIUS) return; // already in view
+      if (followSpin !== null) {
+        glideLive(nearest(followSpin));
+        return;
+      }
+      const target = Math.round(nearest(followCategory));
+      if (Math.abs(target - offset.current) < 0.002) return; // already there
+      if (glide.current && glide.current.to === target) return;
       glideTo(target);
     };
-    timer = setTimeout(follow, FOLLOW_SETTLE_MS);
+    if (followSpin !== null) follow();
+    else timer = setTimeout(follow, FOLLOW_SETTLE_MS);
     return () => clearTimeout(timer);
-  }, [followCategory, settled, count, wrap, glideTo]);
+  }, [followCategory, followSpin, settled, count, glideTo, glideLive]);
 
   if (count === 0) return null;
 

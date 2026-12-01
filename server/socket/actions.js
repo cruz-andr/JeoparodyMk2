@@ -321,8 +321,8 @@ export function createGameActions({
      * The rest of the room is shown it (presence.js); the room itself is not
      * touched. Returns what was relayed, or null if it was refused.
      */
-    pointAt(sessionId, roomCode, categoryIndex, pointIndex) {
-      const pointer = pointerFor(rooms.get(roomCode), sessionId, categoryIndex, pointIndex);
+    pointAt(sessionId, roomCode, categoryIndex, pointIndex, spin = null) {
+      const pointer = pointerFor(rooms.get(roomCode), sessionId, categoryIndex, pointIndex, spin);
       if (pointer) emitOthers(roomCode, sessionId, 'game:picker-pointer', pointer);
       return pointer;
     },

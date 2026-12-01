@@ -24,10 +24,12 @@ export function seatColor(players, playerId) {
   return SEAT_COLORS[index % SEAT_COLORS.length];
 }
 
-const same = (a, b) => a && b && a.categoryIndex === b.categoryIndex && a.pointIndex === b.pointIndex;
+const same = (a, b) => a && b && a.categoryIndex === b.categoryIndex && a.pointIndex === b.pointIndex
+  && a.spin === b.spin;
 
 /**
- * The outgoing side. point(c, r) says where the picker is now; it is sent
+ * The outgoing side. point(c, r, spin) says where the picker is now (spin is
+ * a phone wheel's position while it turns, see server/socket/presence.js); it is sent
  * only when it differs from what was last sent, and no more often than every
  * `gapMs`. A change inside the gap is held and sent when the gap is up, so
  * the last place the picker settled on is always the one the room sees.
@@ -50,14 +52,16 @@ export function createPointerSender({
     if (same(next, sent)) return;
     sent = next;
     sentAt = now();
-    send(next.categoryIndex, next.pointIndex);
+    send(next.categoryIndex, next.pointIndex, next.spin);
   }
 
   return {
-    point(categoryIndex = null, pointIndex = null) {
+    point(categoryIndex = null, pointIndex = null, spin = null) {
+      const none = categoryIndex === null || categoryIndex === undefined;
       const next = {
         categoryIndex: categoryIndex ?? null,
-        pointIndex: categoryIndex === null || categoryIndex === undefined ? null : pointIndex ?? null,
+        pointIndex: none ? null : pointIndex ?? null,
+        spin: none || (pointIndex ?? null) !== null || typeof spin !== 'number' ? null : Math.round(spin * 100) / 100,
       };
       held = next;
       if (timer !== null) return;
@@ -93,6 +97,7 @@ export function pointerView(pointer, { holderId, myId, active, players = [], rev
     playerId: pointer.playerId,
     categoryIndex,
     pointIndex,
+    spin: pointIndex === null && typeof pointer.spin === 'number' ? pointer.spin : null,
     name: player?.displayName || player?.name || 'Picking',
     color: seatColor(players, pointer.playerId),
   };

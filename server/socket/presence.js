@@ -26,8 +26,14 @@ const blank = (v) => v === null || v === undefined;
  * or in a hosted room the host. Not while a clue is up, which is when a pick
  * cannot happen either. `categoryIndex` alone (pointIndex null) is a whole
  * category, which is what a phone's wheel shows; both null clears it.
+ *
+ * `spin` is where a phone's wheel is while it is turning: a fractional
+ * category position, 0 up to the number of categories, so the other phones
+ * in the room can turn their wheels with it rather than jumping once it
+ * stops. Anything else in that place is dropped, not refused, so a pointer
+ * from an older page still goes through.
  */
-export function pointerFor(room, playerId, categoryIndex, pointIndex) {
+export function pointerFor(room, playerId, categoryIndex, pointIndex, spin = null) {
   const gs = room?.gameState;
   const board = gs?.questions;
   if (!Array.isArray(board) || board.length === 0) return null;
@@ -37,7 +43,12 @@ export function pointerFor(room, playerId, categoryIndex, pointIndex) {
 
   if (blank(categoryIndex)) return { playerId, categoryIndex: null, pointIndex: null };
   if (!isIndex(categoryIndex, board.length)) return null;
-  if (blank(pointIndex)) return { playerId, categoryIndex, pointIndex: null };
+  if (blank(pointIndex)) {
+    const turning = typeof spin === 'number' && Number.isFinite(spin) && spin >= 0 && spin < board.length;
+    return turning
+      ? { playerId, categoryIndex, pointIndex: null, spin: Math.round(spin * 100) / 100 }
+      : { playerId, categoryIndex, pointIndex: null };
+  }
   const column = board[categoryIndex];
   if (!Array.isArray(column) || !isIndex(pointIndex, column.length)) return null;
   if (column[pointIndex]?.revealed) return null;

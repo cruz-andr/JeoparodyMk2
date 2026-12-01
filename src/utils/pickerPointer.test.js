@@ -83,7 +83,7 @@ const base = { holderId: 'a', myId: 'b', active: true, players, revealed: new Se
 
 test('the holder\'s pointer is drawn on somebody else\'s screen, named and coloured', () => {
   assert.deepEqual(pointerView({ playerId: 'a', categoryIndex: 1, pointIndex: 3 }, base), {
-    playerId: 'a', categoryIndex: 1, pointIndex: 3, name: 'Ada', color: SEAT_COLORS[0],
+    playerId: 'a', categoryIndex: 1, pointIndex: 3, spin: null, name: 'Ada', color: SEAT_COLORS[0],
   });
   assert.equal(pointerView({ playerId: 'a', categoryIndex: 2, pointIndex: null }, base).pointIndex, null);
 });
@@ -96,6 +96,36 @@ test('nothing is drawn that is stale, cleared, played or your own', () => {
   assert.equal(pointerView({ ...p, categoryIndex: null }, base), null, 'cleared');
   assert.equal(pointerView(p, { ...base, revealed: new Set(['1-3']) }), null, 'played since');
   assert.equal(pointerView(null, base), null);
+});
+
+test('a turning wheel\'s position goes out as it turns, rounded, and stops with the category', () => {
+  const sent = [];
+  let t = 0;
+  const due = [];
+  const sender = createPointerSender({
+    send: (c, r, spin) => sent.push([c, r, spin]),
+    now: () => t,
+    schedule: (fn, ms) => { due.push({ at: t + ms, fn }); return due.length; },
+    cancel: () => {},
+  });
+  const advance = (ms) => { t += ms; for (const d of due.splice(0)) if (d.at <= t) d.fn(); else due.push(d); };
+  sender.point(0, null, 0.123);
+  for (let i = 1; i <= 20; i++) { sender.point(Math.round(i / 10), null, i / 10); advance(16); }
+  sender.point(2, null); // it stopped
+  advance(POINT_GAP_MS);
+  assert.deepEqual(sent[0], [0, null, 0.12], 'rounded to hundredths');
+  assert.ok(sent.length >= 3 && sent.length <= 6, `${sent.length} sent for 320ms of turning`);
+  assert.ok(sent.slice(1, -1).every(([, , spin]) => typeof spin === 'number'), 'each report while turning carries where it is');
+  assert.deepEqual(sent[sent.length - 1], [2, null, null], 'the last is the category it stopped on');
+});
+
+test('a spin is only kept for a whole category, and passed on to the screen', () => {
+  const { sender, sent } = mkSender();
+  sender.point(1, 2, 1.5);
+  assert.deepEqual(sent, [[1, 2]], 'a tile has no spin (the mock records two values)');
+  assert.equal(pointerView({ playerId: 'a', categoryIndex: 2, pointIndex: null, spin: 1.75 }, base).spin, 1.75);
+  assert.equal(pointerView({ playerId: 'a', categoryIndex: 2, pointIndex: 1, spin: 1.75 }, base).spin, null);
+  assert.equal(pointerView({ playerId: 'a', categoryIndex: 2, pointIndex: null }, base).spin, null);
 });
 
 test('each seat has its own colour', () => {

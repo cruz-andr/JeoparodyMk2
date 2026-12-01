@@ -769,9 +769,9 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     /* Where the player with the board is pointing, for the rest of the room
        to see. Checked and relayed, never kept (presence.js). */
     const pointBudget = createPointBudget();
-    on('game:point', ({ roomCode, categoryIndex = null, pointIndex = null }) => {
+    on('game:point', ({ roomCode, categoryIndex = null, pointIndex = null, spin = null }) => {
       if (!pointBudget.allow(Date.now())) return;
-      actions.pointAt(socket.sessionId, roomCode, categoryIndex, pointIndex);
+      actions.pointAt(socket.sessionId, roomCode, categoryIndex, pointIndex, spin);
     });
 
     // Non-picker suggests a question
