@@ -987,11 +987,15 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       const roomCode = gameManager.sessionRooms.get(socket.sessionId);
       const away = gameManager.handleDisconnect(socket);
       if (!roomCode) return;
-      // Everyone else sees them as away, and back when they return.
-      if (away) sendRoster(roomCode);
-      /* Whatever they were pointing at, they are not any more. Screens only
-         clear it if it was theirs. */
-      io.to(roomCode).emit('game:picker-pointer', { playerId: socket.sessionId, categoryIndex: null, pointIndex: null });
+      /* Everyone else sees them as away, and back when they return; and
+         whatever they were pointing at, they are not any more (screens only
+         clear it if it was theirs). Both only when this was the connection
+         they were on: an old one timing out after they came back on a new one
+         would otherwise wipe the pointer they are moving right now. */
+      if (away) {
+        sendRoster(roomCode);
+        io.to(roomCode).emit('game:picker-pointer', { playerId: socket.sessionId, categoryIndex: null, pointIndex: null });
+      }
       actions.playerDropped(roomCode, socket.sessionId);
       settleHostedAnswers(roomCode);
       director.onPlayerGone(roomCode);

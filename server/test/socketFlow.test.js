@@ -251,6 +251,27 @@ async function run() {
     assert.deepEqual(await gone, { playerId: hostId, categoryIndex: null, pointIndex: null });
   });
 
+  await test('an old connection of the picker timing out late leaves the pointer they are moving now', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(guest);
+
+    // Back on a new connection while the server still holds the old one.
+    const back = await connect(hostId);
+    open.push(back);
+    const ack = await emitAck(back, 'room:reconnect', { roomCode });
+    assert.equal(ack.success, true);
+
+    const pointed = once(guest, 'game:picker-pointer');
+    back.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 1 });
+    assert.deepEqual(await pointed, { playerId: hostId, categoryIndex: 1, pointIndex: 1 });
+
+    const kept = notEmitted(guest, 'game:picker-pointer');
+    const stillHere = notEmitted(guest, 'room:players');
+    host.disconnect();
+    assert.equal(await kept, true, 'the old connection does not clear the pointer');
+    assert.equal(await stillHere, true, 'nor show the picker as away');
+  });
+
   await test('a non-host cannot replace the board mid-game', async (open) => {
     const { host, guest, roomCode } = await startGame();
     open.push(host, guest);
