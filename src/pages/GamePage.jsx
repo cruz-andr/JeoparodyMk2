@@ -28,6 +28,12 @@ import MultipleChoiceSelector from '../components/player/MultipleChoiceSelector'
 import { mockBoard, isTestModeEnabled } from '../data/mockQuestions';
 import { resumeView } from '../utils/resumeGame';
 import Lobby from '../components/game/Lobby';
+import {
+  FinalStage, FinalStep, FinalTitleCard, FinalCategory, FinalWager, FinalClue,
+  FinalResponse, FinalWaiting, FinalRoll, FinalTruth, FinalActions,
+} from '../components/game/final/FinalParts';
+import { money } from '../components/game/final/money';
+import { clampFinalWager, finalWagerLimit, wagerEntry } from '../utils/wagers';
 import { AI_BOARDS } from '../config/features';
 import '../components/studio/studio.css';
 import './GamePage.css';
@@ -1420,6 +1426,30 @@ export default function GamePage() {
     return <span className={className}>{player?.displayName || player?.name}</span>;
   };
 
+  /* Final Jeopardy's podiums, revealed as the show does: from the lowest
+     score going in to the highest. Scores have already moved to where they
+     ended, so where each started is worked back from the wager. */
+  const fjMyScore = players.find(p => p.id === currentPlayerId)?.score || 0;
+  const fjMyLimit = finalWagerLimit(fjMyScore);
+  const fjRoll = (fjResults || [])
+    .map((result) => {
+      const player = players.find(p => p.id === result.playerId);
+      const wager = result.wager || 0;
+      return {
+        key: result.playerId,
+        name: player ? renderPlayerName(player) : result.playerName,
+        response: result.answer,
+        correct: Boolean(result.correct),
+        wager,
+        before: result.finalScore - (result.correct ? wager : -wager),
+        after: result.finalScore,
+      };
+    })
+    .sort((a, b) => a.before - b.before);
+  /* Four beats a podium, kept short enough that quickplay's whole reveal
+     plays well inside the 14 seconds before its standings. */
+  const fjBeat = Math.max(300, Math.min(750, Math.floor(8000 / Math.max(1, fjRoll.length * 4))));
+
   /* What the board's header and podium show: the board's name, where the
      game is (the room, and whose pick it is), and everyone's money. */
   const boardTitle = roomBoard?.title || (currentRound === 2 ? 'Double Jeoparody!' : 'Jeoparody!');
@@ -2101,189 +2131,117 @@ export default function GamePage() {
         </div>
       )}
 
-      {/* FINAL JEOPARDY PHASE */}
+      {/* FINAL JEOPARDY PHASE: the show's stage over the whole screen. The
+          clock sits in the bar beside the title, never on the category or
+          the clue, and only while there is something left to write. */}
       {phase === 'finalJeopardy' && finalJeopardyData && (
-        <div className="final-jeopardy-container">
-          {/* Category Reveal */}
-          {fjPhase === 'category' && (
-            <motion.div
-              className="fj-category-reveal"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', damping: 15 }}
-            >
-              <h2>FINAL JEOPARDY!</h2>
-              <p className="fj-category-label">Category:</p>
-              <h3 className="fj-category-name">{finalJeopardyData.category}</h3>
-            </motion.div>
+        <FinalStage
+          bar={fjPhase !== 'category'}
+          wide={fjPhase === 'reveal' || (fjPhase === 'clue' && Boolean(finalJeopardyData.media?.mediaType))}
+          className="final-jeopardy-container"
+          clock={!settings?.finalJeopardyTimeLimit ? null : (
+            fjPhase === 'wager' && !fjWagerSubmitted ? (
+              <span className="fj-timer">
+                <Timer key="fj-wager" duration={settings.finalJeopardyTimeLimit} onTimeUp={handleFJWagerTimeUp} autoStart size="small" />
+              </span>
+            ) : fjPhase === 'clue' && !fjAnswerSubmitted ? (
+              <span className="fj-timer">
+                <Timer key="fj-answer" duration={settings.finalJeopardyTimeLimit} onTimeUp={handleFJAnswerTimeUp} autoStart size="small" />
+              </span>
+            ) : null
           )}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {fjPhase === 'category' && (
+              <FinalStep key="category" className="fj-category-phase">
+                <FinalTitleCard category={finalJeopardyData.category} />
+              </FinalStep>
+            )}
 
-          {/* Wager Phase */}
-          {fjPhase === 'wager' && (
-            <motion.div
-              className="fj-wager-phase"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <h2>FINAL JEOPARDY</h2>
-              <p className="fj-category-display">Category: {finalJeopardyData.category}</p>
-
-              {!fjWagerSubmitted ? (
-                <div className="fj-wager-form">
-                  <p className="fj-your-score">
-                    Your Score: ${(players.find(p => p.id === currentPlayerId)?.score || 0).toLocaleString()}
-                  </p>
-                  <p className="fj-max-wager">
-                    Maximum Wager: ${Math.max(players.find(p => p.id === currentPlayerId)?.score || 0, 0).toLocaleString()}
-                  </p>
-
-                  {settings?.finalJeopardyTimeLimit && (
-                    <div className="fj-timer-container">
-                      <Timer
-                        key="fj-wager"
-                        duration={settings.finalJeopardyTimeLimit}
-                        onTimeUp={handleFJWagerTimeUp}
-                        autoStart={true}
-                        size="medium"
-                      />
-                    </div>
-                  )}
-
-                  <div className="fj-wager-input-group">
-                    <label>Your Wager: $</label>
-                    <input
-                      type="number"
-                      min={0}
-                      max={Math.max(players.find(p => p.id === currentPlayerId)?.score || 0, 0)}
-                      value={fjWager}
-                      onChange={(e) => setFjWager(parseInt(e.target.value) || 0)}
-                      className="fj-wager-input"
-                    />
+            {/* Written at the podium knowing only the category. */}
+            {fjPhase === 'wager' && (
+              <FinalStep key="wager" className="fj-wager-phase" split>
+                <FinalCategory category={finalJeopardyData.category} label="The category" />
+                {!fjWagerSubmitted ? (
+                  <FinalWager
+                    score={fjMyScore}
+                    limit={fjMyLimit}
+                    value={fjWager ? Number(fjWager).toLocaleString('en-US') : ''}
+                    onChange={(text) => setFjWager(clampFinalWager(wagerEntry(text), fjMyScore))}
+                    onSubmit={handleFJWagerSubmit}
+                    chips={fjMyLimit > 0 ? [
+                      { label: '25%', value: Math.floor(fjMyLimit * 0.25) },
+                      { label: 'Half', value: Math.floor(fjMyLimit * 0.5) },
+                      { label: '75%', value: Math.floor(fjMyLimit * 0.75) },
+                      { label: 'All in', value: fjMyLimit },
+                    ] : []}
+                    autoFocus={!isPhone}
+                    inputClassName="fj-wager-input"
+                    submitClassName="fj-submit-btn"
+                  />
+                ) : (
+                  <div className="room-final-side">
+                    <FinalWaiting title="Wager locked in" detail="Waiting for the other players to write theirs." />
+                    <p className="final-wager-note">Your wager <strong>{money(fjWager)}</strong></p>
                   </div>
+                )}
+              </FinalStep>
+            )}
 
-                  <button className="btn-primary btn-large" onClick={handleFJWagerSubmit}>
-                    Lock In Wager
-                  </button>
-                </div>
-              ) : (
-                <div className="fj-waiting">
-                  <p>Wager locked in: ${fjWager.toLocaleString()}</p>
-                  <p className="fj-waiting-text">Waiting for other players...</p>
-                </div>
-              )}
-            </motion.div>
-          )}
-
-          {/* Clue Phase - Answer the question */}
-          {fjPhase === 'clue' && (
-            <motion.div
-              className="fj-clue-phase"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <h2>FINAL JEOPARDY</h2>
-              <p className="fj-category-display">{finalJeopardyData.category}</p>
-              <div className="fj-clue-display">
-                <ClueScreen
-                  clue={finalJeopardyData.media}
-                  text={finalJeopardyData.clue}
-                  textClassName="fj-clue-words"
+            {/* The clue, and the podium screen to write on under it. */}
+            {fjPhase === 'clue' && (
+              <FinalStep key="clue" className="fj-clue-phase" split>
+                <FinalClue
+                  category={finalJeopardyData.category}
+                  clue={finalJeopardyData.clue}
+                  media={finalJeopardyData.media}
+                  compact={!fjAnswerSubmitted}
+                  screenClassName="fj-clue-card"
                 />
-              </div>
-
-              {!fjAnswerSubmitted ? (
-                <div className="fj-answer-form">
-                  {settings?.finalJeopardyTimeLimit && (
-                    <div className="fj-timer-container">
-                      <Timer
-                        key="fj-answer"
-                        duration={settings.finalJeopardyTimeLimit}
-                        onTimeUp={handleFJAnswerTimeUp}
-                        autoStart={true}
-                        size="medium"
-                      />
-                    </div>
-                  )}
-
-                  <div className="fj-answer-input-group">
-                    <label>What is...</label>
-                    <input
-                      type="text"
+                <div className="room-final-side">
+                  <p className="final-wager-note">Your wager <strong>{money(fjWager)}</strong></p>
+                  {!fjAnswerSubmitted ? (
+                    <FinalResponse
                       value={fjAnswer}
-                      onChange={(e) => setFjAnswer(e.target.value)}
-                      placeholder="Enter your answer"
-                      className="fj-answer-input"
+                      onChange={setFjAnswer}
+                      onSubmit={handleFJAnswerSubmit}
+                      autoFocus={!isPhone}
+                      inputClassName="fj-answer-input"
+                      submitClassName="fj-submit-btn"
                     />
-                  </div>
-
-                  <button className="btn-primary btn-large" onClick={handleFJAnswerSubmit}>
-                    Submit Answer
-                  </button>
+                  ) : (
+                    <FinalWaiting title="Response locked in" detail="Waiting for the other players to finish writing." />
+                  )}
                 </div>
-              ) : (
-                <div className="fj-waiting">
-                  <p>Answer submitted!</p>
-                  <p className="fj-waiting-text">Waiting for other players...</p>
-                </div>
-              )}
-            </motion.div>
-          )}
+              </FinalStep>
+            )}
 
-          {/* Reveal Phase - Show all results */}
-          {fjPhase === 'reveal' && fjResults && (
-            <motion.div
-              className="fj-reveal-phase"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <h2>FINAL JEOPARDY - RESULTS</h2>
-              <p className="fj-correct-answer">
-                Correct Answer: <span>{finalJeopardyData.answer}</span>
-              </p>
-
-              <div className="fj-results-list">
-                {fjResults.map((result, index) => {
-                  const player = players.find(p => p.id === result.playerId);
-                  return (
-                    <motion.div
-                      key={result.playerId}
-                      className={`fj-result-card ${result.correct ? 'correct' : 'incorrect'}`}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.5 }}
-                    >
-                      <div className="fj-result-name">{renderPlayerName(player)}</div>
-                      <div className="fj-result-answer">"{result.answer || '(no answer)'}"</div>
-                      <div className="fj-result-wager">
-                        Wagered: ${result.wager.toLocaleString()}
-                        <span className={result.correct ? 'gain' : 'loss'}>
-                          {result.correct ? ` +$${result.wager.toLocaleString()}` : ` -$${result.wager.toLocaleString()}`}
-                        </span>
-                      </div>
-                      <div className="fj-result-final">
-                        Final Score: ${result.finalScore.toLocaleString()}
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              {roomType === 'quickplay' ? (
-                <p className="waiting-text">The final standings are coming up.</p>
-              ) : (
-              <button
-                className="btn-primary btn-large"
-                onClick={() => {
-                  setPhase('finished');
-                  socketClient.emit('game:end', { roomCode });
-                }}
-              >
-                See Final Standings
-              </button>
-              )}
-            </motion.div>
-          )}
-        </div>
+            {/* Podium by podium, then the correct response on its own. */}
+            {fjPhase === 'reveal' && fjResults && (
+              <FinalStep key="reveal" className="fj-reveal-phase">
+                <FinalRoll entries={fjRoll} beat={fjBeat}>
+                  <FinalTruth response={finalJeopardyData.answer} className="is-card" />
+                  {roomType === 'quickplay' ? (
+                    <p className="final-wager-note">The final standings are coming up.</p>
+                  ) : (
+                    <FinalActions>
+                      <button
+                        type="button"
+                        className="final-go"
+                        onClick={() => {
+                          setPhase('finished');
+                          socketClient.emit('game:end', { roomCode });
+                        }}
+                      >
+                        See Final Standings
+                      </button>
+                    </FinalActions>
+                  )}
+                </FinalRoll>
+              </FinalStep>
+            )}
+          </AnimatePresence>
+        </FinalStage>
       )}
 
       {/* FINISHED PHASE */}

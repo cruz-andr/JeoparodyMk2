@@ -33,23 +33,6 @@
   max-width: 1240px;
 }
 
-.final-jeopardy-modal:has(.clue-screen.has-media),
-.final-jeopardy-container:has(.clue-screen.has-media) {
-  max-width: 1100px;
-}
-
-.fj-clue-card:has(.clue-screen.has-media),
-.fj-clue-phase:has(.clue-screen.has-media),
-.fj-clue-display:has(.clue-screen.has-media) {
-  max-width: none;
-}
-
-/* The room's Final sets its clue on the display itself; the words only need
-   to stop bringing a paragraph's margins with them. */
-.fj-clue-words {
-  margin: 0;
-}
-
 @media (max-width: 760px) {
   .clue-screen.has-media {
     grid-template-columns: minmax(0, 1fr);
