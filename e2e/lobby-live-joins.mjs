@@ -40,7 +40,9 @@ const press = (b, re) => b.evaluate(`[...document.querySelectorAll('button')].fi
 // How many seats in the lobby have somebody in them.
 const SEATED = "[...document.querySelectorAll('.lobby .st-roster .st-row')].filter((r) => r.querySelector('.st-status')?.textContent !== 'Empty').length";
 const seated = (b) => b.evaluate(SEATED);
-const lobbyText = (b) => b.evaluate("document.querySelector('.lobby')?.textContent ?? ''");
+/* The names seated in the lobby. A signed player's name is their drawn
+   signature, so it is read from the picture's alt, not the page's text. */
+const names = (b) => b.evaluate("[...document.querySelectorAll('.lobby .st-roster .st-plate:not(.is-open)')].map((p) => p.querySelector('img')?.alt ?? p.querySelector('.st-name')?.textContent ?? '')");
 const sees = (b, n) => b.until(`${SEATED} === ${n}`, { timeout: 8000 })
   .then(() => true, () => false);
 
@@ -93,6 +95,7 @@ try {
   check('the second friend sees all three', await sees(p2, 3), `${await seated(p2)} seated`);
   check('the host sees both friends', await sees(h, 3), `${await seated(h)} seated`);
   check('the first friend sees the second friend, without a reload', await sees(p1, 3), `${await seated(p1)} seated`);
+  check('by name', (await names(p1)).includes(`second${STAMP}`), (await names(p1)).join(', '));
   await p1.shot(`lobby-live-joins-${width}.png`);
 
   // ---------- ready shows on every screen ----------
@@ -105,7 +108,9 @@ try {
   await press(p2, '/^\\s*Leave the room/');
   check('the first friend sees the second leave', await sees(p1, 2), `${await seated(p1)} seated`);
   check('the host sees the second leave', await sees(h, 2), `${await seated(h)} seated`);
-  check('and the name is gone', !(await lobbyText(p1)).includes(`second${STAMP}`));
+  const after = await names(p1);
+  check('and the name is gone, the others still there',
+    !after.includes(`second${STAMP}`) && after.includes(`first${STAMP}`) && after.includes(`keeper${STAMP}`), after.join(', '));
 
   // ---------- back again, then the host removes them ----------
   await joinByCode(p2, code);

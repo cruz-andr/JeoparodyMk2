@@ -208,6 +208,11 @@ try {
   await P.resize(DESK);
   await P.send('Emulation.setTouchEmulationEnabled', { enabled: false });
   await P.until(`!!document.querySelector('${cell(0, 0)}')`, { timeout: 8000 });
+  /* The phone turned sideways: the wheel gives way to the flat board, which
+     is pointing at nothing yet, so the room stops seeing the wheel's place. */
+  const dropped = await V.until("!document.querySelector('.category-header.is-pointed, .question-cell.is-pointed')", { timeout: 5000 })
+    .then(() => true, () => false);
+  check('when the picker\'s wheel gives way to the flat board, the room stops seeing its place', dropped, JSON.stringify(await drawn(V)));
   await P.hover(cell(0, 0));
   await V.until(`!!document.querySelector('${cell(0, 0)}.is-pointed')`, { timeout: 5000 });
   await P.click(cell(0, 0));

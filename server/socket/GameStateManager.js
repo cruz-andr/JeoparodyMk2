@@ -178,11 +178,14 @@ export class GameStateManager {
     return result;
   }
 
+  /* Null for a room the socket is not seated in: nothing changes, the
+     socket's own seat elsewhere included, and the caller tells nobody. */
   leaveRoom(socket, roomCode) {
     const room = this.rooms.get(roomCode);
-    if (!room) return;
+    if (!room) return null;
 
     const playerId = socket.sessionId;
+    if (!room.players.has(playerId)) return null;
     room.players.delete(playerId);
     this.playerRooms.delete(socket.id);
     this.sessionRooms.delete(socket.sessionId);

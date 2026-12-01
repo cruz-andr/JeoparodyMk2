@@ -394,16 +394,21 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       }
     });
 
-    on('room:leave', ({ roomCode }) => {
+    on('room:leave', ({ roomCode } = {}) => {
+      /* Only a player seated in the room is anybody's news: a stranger who
+         knew the code could otherwise have every screen in it sent the whole
+         list again, as often as they liked (as room:ready below). */
+      const room = gameManager.rooms.get(roomCode);
+      socket.leave(roomCode);
+      if (!room?.players.has(socket.sessionId)) return;
+
       /* The host of a hosted game is the one running it, so their leaving
          ends it: archived, and the players sent to the standings, rather than
          left looking at a clue nobody is ever going to judge. */
-      const room = gameManager.rooms.get(roomCode);
       if (gameManager.isHostOf(room, socket.sessionId) && room.status === 'in_progress') {
         actions.endGame(roomCode);
       }
 
-      socket.leave(roomCode);
       const left = gameManager.leaveRoom(socket, roomCode);
 
       socket.to(roomCode).emit('room:player-left', {

@@ -355,6 +355,13 @@ export default function BoardWheel({
   /* The player with the board: the room sees the category their wheel is on,
      as it turns, and from the moment the pick is theirs. */
   const centred = wrap(settled);
+  /* And stops seeing it when the wheel goes: a phone turned sideways swaps
+     it for the flat board, which says nothing until it is pointed at, and
+     the room was left watching a category the picker had left. */
+  useEffect(() => {
+    if (!onPoint) return undefined;
+    return () => onPoint(null, null);
+  }, [onPoint]);
   useEffect(() => {
     if (onPoint && count > 0) onPoint(centred, null);
   }, [centred, onPoint, count]);
