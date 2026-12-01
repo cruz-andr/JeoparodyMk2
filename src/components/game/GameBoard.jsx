@@ -7,6 +7,8 @@ import './GameBoard.css';
    reading something, and the board does not scroll out from under them to
    follow the picker. */
 const FOLLOW_IDLE_MS = 2500;
+/* And the picker has to rest on a tile this long before the page goes to it. */
+const FOLLOW_SETTLE_MS = 300;
 
 /* The picker's name on the tile they are pointing at. */
 function PickerTag({ name }) {
@@ -37,29 +39,39 @@ export default function GameBoard({
 
   /* On a screen too small for the whole board, keep the picker's tile in
      view, unless the viewer is busy with the page themselves. */
+  /* Watched for the whole time the board is up, not only while something is
+     pointed at: a viewer who scrolled while the picker was off the board is
+     still busy when the picker comes back to it. */
   const lastOwnMove = useRef(0);
-  const following = Boolean(pointer);
   useEffect(() => {
-    if (!following) return undefined;
     const mark = () => { lastOwnMove.current = Date.now(); };
     const events = ['touchstart', 'wheel', 'keydown'];
     events.forEach((e) => window.addEventListener(e, mark, { passive: true }));
     return () => events.forEach((e) => window.removeEventListener(e, mark));
-  }, [following]);
+  }, []);
+  /* Followed by where it points, not by the object, which is rebuilt
+     whenever a score or a name changes. */
+  const followCategory = pointer?.categoryIndex ?? null;
+  const followPoint = pointer?.pointIndex ?? null;
   useEffect(() => {
-    if (!pointer || !boardRef.current) return;
+    if (followCategory === null || !boardRef.current) return undefined;
     // A desktop shows the whole board; only a phone or a tablet needs to follow.
-    if (!window.matchMedia?.('(hover: none), (max-width: 768px)').matches) return;
-    if (Date.now() - lastOwnMove.current < FOLLOW_IDLE_MS) return;
-    const selector = pointer.pointIndex === null
-      ? `.category-header[data-category="${pointer.categoryIndex}"]`
-      : `.question-cell[data-category="${pointer.categoryIndex}"][data-point="${pointer.pointIndex}"]`;
-    const node = boardRef.current.querySelector(selector);
-    if (!node?.getBoundingClientRect) return;
-    const box = node.getBoundingClientRect();
-    const offscreen = box.top < 0 || box.bottom > window.innerHeight || box.left < 0 || box.right > window.innerWidth;
-    if (offscreen) node.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [pointer, reduceMotion]);
+    if (!window.matchMedia?.('(hover: none), (max-width: 768px)').matches) return undefined;
+    /* Only once the pointer has rested, as the wheel does: a mouse sweeping
+       a desktop board would otherwise scroll a phone's page back and forth. */
+    const timer = setTimeout(() => {
+      if (Date.now() - lastOwnMove.current < FOLLOW_IDLE_MS) return;
+      const selector = followPoint === null
+        ? `.category-header[data-category="${followCategory}"]`
+        : `.question-cell[data-category="${followCategory}"][data-point="${followPoint}"]`;
+      const node = boardRef.current?.querySelector(selector);
+      if (!node?.getBoundingClientRect) return;
+      const box = node.getBoundingClientRect();
+      const offscreen = box.top < 0 || box.bottom > window.innerHeight || box.left < 0 || box.right > window.innerWidth;
+      if (offscreen) node.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }, FOLLOW_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [followCategory, followPoint, reduceMotion]);
 
   const isPointed = (categoryIndex, pointIndex) => Boolean(pointer)
     && pointer.categoryIndex === categoryIndex && pointer.pointIndex === pointIndex;
