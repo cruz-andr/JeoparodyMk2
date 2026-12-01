@@ -5,7 +5,7 @@
  * No framework — plain assertions so it runs anywhere with zero install.
  */
 import assert from 'node:assert/strict';
-import { GameStateManager, placeDailyDoubles } from '../socket/GameStateManager.js';
+import { GameStateManager, placeDailyDoubles, finalSketch, FINAL_SKETCH_MAX } from '../socket/GameStateManager.js';
 
 let passed = 0;
 const failures = [];
@@ -1186,6 +1186,27 @@ test('getFJResults is idempotent and does not double-apply wagers', () => {
   assert.deepEqual(first, second);
   assert.equal(room.players.get(sockets[0].sessionId).score, 1500);
   assert.equal(room.players.get(sockets[1].sessionId).score, 500);
+});
+
+/* A drawing rides along with a Final response and comes back on that
+   player's result, to be shown on their podium. Only a small image data URL
+   is kept: it goes to everyone in the room. */
+test('a Final Jeopardy drawing is kept with the response, and only a real, small image', () => {
+  const { gm, code, sockets, room } = mkGame({ count: 3 });
+  for (const s of sockets) room.players.get(s.sessionId).score = 1000;
+  gm.startFinalJeopardy(code);
+  for (const s of sockets) gm.submitFJWager(code, s.sessionId, 100);
+  const png = 'data:image/png;base64,iVBORw0KGgo=';
+  gm.submitFJAnswer(code, sockets[0].sessionId, 'x', png);
+  gm.submitFJAnswer(code, sockets[1].sessionId, 'y', 'javascript:alert(1)');
+  gm.submitFJAnswer(code, sockets[2].sessionId, 'z');
+  const by = Object.fromEntries(gm.getFJResults(code).map((r) => [r.playerId, r.sketch]));
+  assert.equal(by[sockets[0].sessionId], png);
+  assert.equal(by[sockets[1].sessionId], null);
+  assert.equal(by[sockets[2].sessionId], null);
+  assert.equal(finalSketch(`data:image/png;base64,${'A'.repeat(FINAL_SKETCH_MAX)}`), null);
+  assert.equal(finalSketch('data:image/svg+xml;base64,PHN2Zz4='), null);
+  assert.equal(finalSketch({ src: png }), null);
 });
 
 test('an ineligible player cannot wager or answer in Final Jeopardy', () => {

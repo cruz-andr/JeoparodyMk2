@@ -633,9 +633,9 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     });
 
     // Final Jeopardy answer submitted
-    on('game:fj-answer', ({ roomCode, answer }) => {
+    on('game:fj-answer', ({ roomCode, answer, sketch }) => {
       console.log(`FJ answer from ${socket.sessionId} in room ${roomCode}`);
-      actions.fjAnswer(socket.sessionId, roomCode, answer);
+      actions.fjAnswer(socket.sessionId, roomCode, answer, sketch);
     });
 
     // Game ends

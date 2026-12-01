@@ -30,6 +30,8 @@ export default function FinalJeopardyModal({
   const [phase, setPhase] = useState('category'); // 'category' | 'wager' | 'clue' | 'answer' | 'reveal'
   const [wager, setWager] = useState(0);
   const [playerAnswer, setPlayerAnswer] = useState('');
+  // What they drew on the podium beside it. Shown at the reveal, never graded.
+  const [sketch, setSketch] = useState(null);
   const [result, setResult] = useState(null);
   const judged = useRef(false);
   const grading = useRef(false);
@@ -206,6 +208,7 @@ export default function FinalJeopardyModal({
                 value={playerAnswer}
                 onChange={setPlayerAnswer}
                 onSubmit={handleAnswerSubmit}
+                onSketch={setSketch}
                 awaiting={awaiting}
                 disabled={!playerAnswer.trim()}
                 autoFocus={!isPhone}
@@ -221,6 +224,7 @@ export default function FinalJeopardyModal({
               <div className="final-jeopardy-reveal">
                 <FinalReveal
                   response={playerAnswer}
+                  sketch={sketch}
                   correct={result.isCorrect}
                   wager={wager}
                   before={currentScore}

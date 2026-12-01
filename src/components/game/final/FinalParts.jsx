@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import ClueScreen from '../ClueScreen';
 import { usePrefersReducedMotion } from '../../../hooks/useMediaQuery';
 import { money, signedMoney } from './money';
+import FinalSketch from './FinalSketch';
 import './Final.css';
 
 /**
@@ -216,18 +217,45 @@ export function FinalResponse({
   value, onChange, onSubmit, awaiting = false, disabled = false, submitLabel = 'Submit Answer',
   label = 'Your response', placeholder = 'What is…', autoFocus = false,
   inputClassName = '', submitClassName = '', className = '',
+  // Given, the podium also has a drawing screen beside the typed one.
+  onSketch = null,
 }) {
   const form = useRef(null);
+  const input = useRef(null);
+  const [mode, setMode] = useState('type');
+  const drawing = onSketch && mode === 'draw';
+  const pick = (next) => {
+    setMode(next);
+    if (next === 'type') setTimeout(() => input.current?.focus(), 0);
+  };
   return (
     <form
       ref={form}
-      className={`final-response${awaiting ? ' is-awaiting' : ''} ${className}`.trim()}
+      className={`final-response${awaiting ? ' is-awaiting' : ''}${drawing ? ' is-drawing' : ''} ${className}`.trim()}
       aria-busy={awaiting}
       onSubmit={(e) => { e.preventDefault(); if (!disabled && !awaiting) onSubmit?.(); }}
     >
-      <label className="final-response-screen">
+      {onSketch && (
+        <div className="final-response-modes" role="tablist" aria-label="Write or draw">
+          {[['type', 'Type'], ['draw', 'Draw']].map(([id, text]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={mode === id}
+              className={`final-response-mode${mode === id ? ' is-on' : ''}`}
+              onClick={() => pick(id)}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      )}
+      {/* Both screens stay mounted, so switching never loses a drawing. */}
+      <label className="final-response-screen" hidden={drawing}>
         <span className="final-kicker">{label}</span>
         <input
+          ref={input}
           type="text"
           className={`final-response-input ${inputClassName}`.trim()}
           value={value}
@@ -244,6 +272,18 @@ export function FinalResponse({
           autoFocus={autoFocus}
         />
       </label>
+      {onSketch && (
+        <div className="final-response-screen is-sketch" hidden={!drawing}>
+          <span className="final-kicker">Draw anything</span>
+          <FinalSketch onChange={onSketch} disabled={awaiting} />
+          {/* The typed response is the one that counts; say so where they draw. */}
+          <p className="final-sketch-note">
+            {value.trim()
+              ? <>Graded: <span className="final-sketch-typed">{value.trim()}</span></>
+              : <>Your typed response is the one that gets graded. <button type="button" className="final-sketch-link" onClick={() => pick('type')}>Type it</button></>}
+          </p>
+        </div>
+      )}
       <button type="submit" className={`final-go ${submitClassName}`.trim()} disabled={disabled || awaiting}>
         {submitLabel}
       </button>
@@ -269,10 +309,11 @@ const STEPS = 4; // response, ruling, wager, new score
  * that paces it; left out, the card plays itself through at `beat` ms a step,
  * or all at once for anyone who asked for less motion. `before` is shown on
  * the score until the last step turns it over to `after`. `correct` null is
- * a ruling not yet made. `name` may be a drawn signature.
+ * a ruling not yet made. `name` may be a drawn signature. `sketch` is what
+ * they drew on the podium, shown above what they typed.
  */
 export function FinalReveal({
-  name = null, response, correct, wager, before = null, after,
+  name = null, response, correct, wager, before = null, after, sketch = null,
   step = null, beat = 750, className = '', rulingClassName = '',
 }) {
   const still = usePrefersReducedMotion();
@@ -292,7 +333,8 @@ export function FinalReveal({
     <article className={`final-reveal${tone} ${className}`.trim()} aria-live="polite">
       <div className="final-reveal-screen" {...shown(1)}>
         {name && <div className="final-reveal-name">{name}</div>}
-        <p className={`final-reveal-response${given ? '' : ' is-blank'}`}>{given || 'No response'}</p>
+        {sketch && <img className="final-reveal-sketch" src={sketch} alt="" />}
+        <p className={`final-reveal-response${given ? '' : ' is-blank'}${sketch ? ' has-sketch' : ''}`}>{given || 'No response'}</p>
       </div>
       <div className={`final-reveal-ruling ${rulingClassName}`.trim()} {...shown(2)}>
         {correct != null && <Mark ok={correct} />}

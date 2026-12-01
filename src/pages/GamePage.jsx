@@ -151,6 +151,8 @@ export default function GamePage() {
   const [fjPhase, setFjPhase] = useState(null); // 'category' | 'wager' | 'clue' | 'reveal' | null
   const [fjWager, setFjWager] = useState(0);
   const [fjAnswer, setFjAnswer] = useState('');
+  // The podium drawing that goes with it: shown to the room at the reveal, never graded.
+  const [fjSketch, setFjSketch] = useState(null);
   const [fjWagerSubmitted, setFjWagerSubmitted] = useState(false);
   const [fjAnswerSubmitted, setFjAnswerSubmitted] = useState(false);
   const [fjResults, setFjResults] = useState(null); // Array of { playerId, playerName, wager, answer, correct, finalScore }
@@ -668,6 +670,7 @@ export default function GamePage() {
       setFjPhase('category');
       setFjWager(0);
       setFjAnswer('');
+      setFjSketch(null);
       setFjWagerSubmitted(false);
       setFjAnswerSubmitted(false);
       setFjResults(null);
@@ -1377,9 +1380,10 @@ export default function GamePage() {
     socketClient.emit('game:fj-answer', {
       roomCode,
       answer: fjAnswer,
+      sketch: fjSketch,
     });
     setFjAnswerSubmitted(true);
-  }, [roomCode, fjAnswer]);
+  }, [roomCode, fjAnswer, fjSketch]);
 
   // Final Jeopardy timeout handlers
   const handleFJWagerTimeUp = useCallback(() => {
@@ -1395,14 +1399,16 @@ export default function GamePage() {
 
   const handleFJAnswerTimeUp = useCallback(() => {
     if (!fjAnswerSubmitted) {
-      // Auto-submit empty answer
+      /* Out of time, what was written counts, as on the show and in solo
+         play. This used to send a blank, throwing away a typed response. */
       socketClient.emit('game:fj-answer', {
         roomCode,
-        answer: '',
+        answer: fjAnswer,
+        sketch: fjSketch,
       });
       setFjAnswerSubmitted(true);
     }
-  }, [roomCode, fjAnswerSubmitted]);
+  }, [roomCode, fjAnswerSubmitted, fjAnswer, fjSketch]);
 
   // A typed response, for the server to grade
   const handleSubmitResponse = (answer) => {
@@ -1439,6 +1445,7 @@ export default function GamePage() {
         key: result.playerId,
         name: player ? renderPlayerName(player) : result.playerName,
         response: result.answer,
+        sketch: result.sketch ?? null,
         correct: Boolean(result.correct),
         wager,
         before: result.finalScore - (result.correct ? wager : -wager),
@@ -2205,6 +2212,7 @@ export default function GamePage() {
                       value={fjAnswer}
                       onChange={setFjAnswer}
                       onSubmit={handleFJAnswerSubmit}
+                      onSketch={setFjSketch}
                       autoFocus={!isPhone}
                       inputClassName="fj-answer-input"
                       submitClassName="fj-submit-btn"

@@ -474,6 +474,112 @@
 
 .final-response.is-awaiting .final-response-screen { opacity: 0.55; }
 
+.final-response-screen[hidden] { display: none; }
+
+/* Type or Draw: two tabs on the podium's rim. The typed one is graded; the
+   drawing rides along to the reveal. */
+.final-response-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid rgba(214, 159, 76, 0.55);
+  margin-bottom: -12px;
+  border-bottom: none;
+}
+
+.final-stage .final-response-mode {
+  min-height: 44px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-board);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--final-dim);
+  cursor: pointer;
+}
+
+.final-stage .final-response-mode + .final-response-mode { border-left: 1px solid rgba(214, 159, 76, 0.35); }
+
+.final-stage .final-response-mode:hover:not(.is-on) { background: rgba(214, 159, 76, 0.08); color: #f2ece0; }
+
+.final-stage .final-response-mode.is-on {
+  background: rgba(214, 159, 76, 0.1);
+  color: var(--jeopardy-gold-light);
+  box-shadow: inset 0 -3px 0 var(--jeopardy-gold);
+}
+
+.final-stage .final-response-mode:focus-visible { outline: 2px solid var(--jeopardy-gold-light); outline-offset: -4px; }
+
+.final-response-screen.is-sketch { cursor: default; position: relative; }
+
+.final-sketch { position: relative; margin-top: 6px; }
+
+.final-sketch-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(242, 236, 224, 0.22);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.final-sketch.is-awaiting .final-sketch-pad { pointer-events: none; }
+
+.final-sketch-hint {
+  position: absolute;
+  inset: 0 0 52px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  color: rgba(242, 236, 224, 0.28);
+  pointer-events: none;
+}
+
+.final-sketch-tools { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+.final-stage .final-sketch-tools .quiet-action { min-height: 44px; padding-inline: 14px; }
+
+.final-sketch-note {
+  margin: 6px 0 2px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--final-dim);
+  overflow-wrap: anywhere;
+}
+
+.final-sketch-typed { font-family: var(--font-hand); font-size: 1.25rem; font-weight: 700; color: #fff; }
+
+.final-stage .final-sketch-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--jeopardy-gold-light);
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.final-stage .final-sketch-link:hover { background: none; color: #fff; }
+
+/* A phone on its side has the height for a smaller pad only. Kept at two to
+   one, the shape it is drawn and sent at. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .final-sketch-pad { max-width: 280px; margin-inline: auto; }
+  .final-response-screen.is-sketch > .final-kicker { display: none; }
+}
+
 /* ── Waiting on the others ─────────────────────────────── */
 
 .final-waiting {
@@ -566,6 +672,19 @@
 }
 
 .final-reveal-response.is-blank { color: rgba(242, 236, 224, 0.4); font-weight: 600; }
+
+/* What they drew, on the screen it was drawn on, with the typed response
+   under it a size down. */
+.final-reveal-sketch {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  margin: 6px auto 0;
+}
+
+.final-reveal-response.has-sketch { font-size: clamp(1.5rem, 6vw, 1.9rem); }
 
 .final-reveal-ruling {
   display: flex;
@@ -904,4 +1023,10 @@
 @media (prefers-reduced-motion: reduce) {
   .final-reveal.is-standing,
   .final-reveal.is-standing [data-shown] > * { transition: none; }
+}
+
+/* Stacked podiums on a phone: a drawing a size down, so three of them still
+   read as a row of podiums rather than a gallery. */
+@media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
+  .final-roll .final-reveal-sketch { max-width: 220px; }
 }
