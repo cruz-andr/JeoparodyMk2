@@ -140,11 +140,6 @@
   max-width: 130px;
 }
 
-.fj-result-card .player-signature {
-  height: 40px;
-  max-width: 160px;
-}
-
 
 /* As in the proposal: a quiet line under the pad, Clear on the left and Undo
    on the right. They are not the same button, so they do not look alike by

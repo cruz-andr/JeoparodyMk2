@@ -517,8 +517,8 @@ export function createGameActions({
       return allIn;
     },
 
-    fjAnswer(sessionId, roomCode, answer) {
-      const allIn = gameManager.submitFJAnswer(roomCode, sessionId, answer);
+    fjAnswer(sessionId, roomCode, answer, sketch = null) {
+      const allIn = gameManager.submitFJAnswer(roomCode, sessionId, answer, sketch);
       /* Put to the judge now, as it is typed, so the reveal finds the
          verdict waiting rather than asking for it then. */
       const fj = rooms.get(roomCode)?.gameState?.finalJeopardy;

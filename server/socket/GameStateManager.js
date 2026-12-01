@@ -56,6 +56,15 @@ export const QUICKPLAY_PRESETS = {
   },
 };
 
+/* A Final Jeopardy drawing, as the browser exports it: a small PNG or JPEG
+   data URL. It is sent to everyone in the room at the reveal, so anything
+   else, or anything bigger than a sketch has any need to be, is dropped. */
+export const FINAL_SKETCH_MAX = 150_000;
+export function finalSketch(value) {
+  if (typeof value !== 'string' || value.length > FINAL_SKETCH_MAX) return null;
+  return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : null;
+}
+
 export class GameStateManager {
   constructor({
     now = () => Date.now(),
@@ -986,6 +995,8 @@ export class GameStateManager {
       media: randomFJ.media ?? null,
       wagers: new Map(),
       answers: new Map(),
+      // What each player drew on their podium screen, beside the typed response.
+      sketches: new Map(),
       eligiblePlayers: new Set(),
     };
 
@@ -1045,7 +1056,7 @@ export class GameStateManager {
     return allIn;
   }
 
-  submitFJAnswer(roomCode, playerId, answer) {
+  submitFJAnswer(roomCode, playerId, answer, sketch = null) {
     const room = this.rooms.get(roomCode);
     if (!room || !room.gameState?.finalJeopardy) return false;
 
@@ -1056,6 +1067,8 @@ export class GameStateManager {
     if (!fj.clueShown) return false;
 
     fj.answers.set(playerId, answer);
+    const drawn = finalSketch(sketch);
+    if (drawn) fj.sketches.set(playerId, drawn);
 
     // Check if everyone still playing has answered
     const participants = this.getFJParticipants(room);
@@ -1120,6 +1133,8 @@ export class GameStateManager {
         playerName: player.displayName || player.name,
         wager,
         answer,
+        // Shown on their podium at the reveal; never graded.
+        sketch: fj.sketches?.get(playerId) ?? null,
         correct,
         finalScore,
       });
