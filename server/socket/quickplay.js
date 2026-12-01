@@ -48,6 +48,10 @@ const FINAL_REVEAL_MS = 14000;
    for a reload to come back; short enough that bots do not play an empty
    room for half an hour. */
 const ABANDON_MS = 60000;
+/* How long before its pick a bot starts pointing at the board. */
+const BOT_LOOK_MS = 1400;
+
+const sameCell = (a, b) => a.categoryIndex === b.categoryIndex && a.pointIndex === b.pointIndex;
 
 /** A flat, category-major list of 30 clues into the 6x5 grid rooms use. */
 export function toGrid(board, rows = 5) {
@@ -295,22 +299,50 @@ export function createQuickplayDirector({
 
   // -------------------------------------------------------------- the bots
 
+  /* A bot about to pick looks the board over first, the way a person moves
+     the mouse: a tile it does not take, sometimes, then the one it does. The
+     room sees the pointer (presence.js) exactly as it sees a person's, and
+     the pick still lands when it would have without the looking. */
   function schedulePick(code, botId, ms) {
-    later(code, ms, () => {
+    const stillPicking = () => {
       const room = roomOf(code);
       const bot = tableOf(code)?.bots.get(botId);
-      if (!room?.gameState || !bot) return;
-      if (room.gameState.currentPickerId !== botId || room.gameState.currentQuestion) return;
-      const cell = pickCell(
-        bot.profile,
-        room.gameState.questions,
-        (c, r) => Boolean(room.gameState.questions[c]?.[r]?.revealed),
-        bot.lastPick,
-        random
-      );
+      if (!room?.gameState || !bot) return null;
+      if (room.gameState.currentPickerId !== botId || room.gameState.currentQuestion) return null;
+      return { room, bot };
+    };
+    const look = Math.min(BOT_LOOK_MS, Math.round(ms * 0.6));
+    let cell = null;
+
+    later(code, ms - look, () => {
+      const here = stillPicking();
+      if (!here) return;
+      const { room, bot } = here;
+      const gone = (c, r) => Boolean(room.gameState.questions[c]?.[r]?.revealed);
+      cell = pickCell(bot.profile, room.gameState.questions, gone, bot.lastPick, random);
       if (!cell) return;
-      bot.lastPick = cell;
-      actions.selectQuestion(botId, code, cell.categoryIndex, cell.pointIndex);
+      const decoy = random() < 0.6 ? pickCell(bot.profile, room.gameState.questions, gone, null, random) : null;
+      const first = decoy && !sameCell(decoy, cell) ? decoy : cell;
+      actions.pointAt(botId, code, first.categoryIndex, first.pointIndex);
+      if (first !== cell) {
+        later(code, Math.round(look * between(0.4, 0.6, random)), () => {
+          if (stillPicking()) actions.pointAt(botId, code, cell.categoryIndex, cell.pointIndex);
+        });
+      }
+    });
+
+    later(code, ms, () => {
+      const here = stillPicking();
+      if (!here) return;
+      const { room, bot } = here;
+      /* The tile it was looking at, unless the board changed under it. */
+      const gone = (c, r) => Boolean(room.gameState.questions[c]?.[r]?.revealed);
+      const pick = cell && !gone(cell.categoryIndex, cell.pointIndex)
+        ? cell
+        : pickCell(bot.profile, room.gameState.questions, gone, bot.lastPick, random);
+      if (!pick) return;
+      bot.lastPick = pick;
+      actions.selectQuestion(botId, code, pick.categoryIndex, pick.pointIndex);
     });
   }
 

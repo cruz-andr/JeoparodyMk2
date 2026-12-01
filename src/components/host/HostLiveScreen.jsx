@@ -44,6 +44,8 @@ export default function HostLiveScreen({
   dailyDoubleOwnerId = null,
   showAnswer = false,
   onQuestionSelect,
+  /* Where the host is pointing on the board, for the players' screens. */
+  onPoint,
   onLeave,
 }) {
   const [adjusting, setAdjusting] = useState(null);
@@ -216,6 +218,7 @@ export default function HostLiveScreen({
                wrong board cell, so the board only takes a pick between clues. */
             disabled={Boolean(currentQuestion)}
             players={players}
+            onPoint={onPoint}
           />
         </div>
 

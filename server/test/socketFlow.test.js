@@ -214,6 +214,43 @@ async function run() {
     assert.ok(await notEmitted(host, 'game:question-selected'));
   });
 
+  await test('the picker\'s pointer reaches the rest of the room, not the picker', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(host, guest);
+
+    const seen = once(guest, 'game:picker-pointer');
+    const echoed = notEmitted(host, 'game:picker-pointer');
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.deepEqual(await seen, { playerId: hostId, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await echoed, 'the picker is not sent their own pointer');
+  });
+
+  await test('a player without the pick cannot point, and nobody can once a clue is up', async (open) => {
+    const { host, guest, roomCode } = await startGame();
+    open.push(host, guest);
+
+    guest.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await notEmitted(host, 'game:picker-pointer'), 'not the picker');
+
+    const opened = once(guest, 'game:question-selected');
+    host.emit('game:select-question', { roomCode, categoryIndex: 0, pointIndex: 0 });
+    await opened;
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 0 });
+    assert.ok(await notEmitted(guest, 'game:picker-pointer'), 'a clue is up');
+  });
+
+  await test('a picker who drops has their pointer cleared on the other screens', async (open) => {
+    const { host, guest, roomCode, hostId } = await startGame();
+    open.push(guest);
+
+    const pointed = once(guest, 'game:picker-pointer');
+    host.emit('game:point', { roomCode, categoryIndex: 1, pointIndex: 1 });
+    await pointed;
+    const gone = once(guest, 'game:picker-pointer');
+    host.disconnect();
+    assert.deepEqual(await gone, { playerId: hostId, categoryIndex: null, pointIndex: null });
+  });
+
   await test('a non-host cannot replace the board mid-game', async (open) => {
     const { host, guest, roomCode } = await startGame();
     open.push(host, guest);

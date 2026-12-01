@@ -9,6 +9,7 @@ import { createEpisodeBoards } from '../services/episodeBoards.js';
 import { canPlayDate, isValidDateString } from '../shared/archiveWindow.js';
 import { createSessionClaims } from './sessionClaims.js';
 import { createWatchRooms } from './watchRooms.js';
+import { createPointBudget } from './presence.js';
 import { info as logInfo, error as logError } from '../utils/log.js';
 import { getAnswerJudge } from '../services/answerJudge.js';
 
@@ -100,9 +101,21 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     io.to(roomCode).emit('room:players', { roomCode, players: gameManager.publicPlayers(room) });
   }
 
+  /* Everyone in the room but one player, for what that player already knows
+     because they did it (where they are pointing on the board). Not volatile:
+     socket.io drops a volatile message whenever a socket is mid-write, and the
+     one dropped could be the last place the picker settled on. */
+  function emitOthers(roomCode, playerId, event, payload) {
+    const socketId = gameManager.rooms.get(roomCode)?.players.get(playerId)?.socketId;
+    const room = io.to(roomCode);
+    (socketId ? room.except(socketId) : room).emit(event, payload);
+  }
+
   /* One judge for every typed response on the site (services/answerJudge.js). */
   const answerJudge = getAnswerJudge({ log: (m) => logInfo({ msg: m }) });
-  const actions = createGameActions({ gameManager, emitRoom, emitSplit, emitPlayer, archiveRoom, answerJudge });
+  const actions = createGameActions({
+    gameManager, emitRoom, emitSplit, emitPlayer, emitOthers, archiveRoom, answerJudge,
+  });
 
   /* Quickplay and private rooms type their response and the server grades
      it; a player's own word on whether they were right is not taken. The
@@ -748,6 +761,14 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       actions.selectQuestion(socket.sessionId, roomCode, categoryIndex, pointIndex);
     });
 
+    /* Where the player with the board is pointing, for the rest of the room
+       to see. Checked and relayed, never kept (presence.js). */
+    const pointBudget = createPointBudget();
+    on('game:point', ({ roomCode, categoryIndex = null, pointIndex = null }) => {
+      if (!pointBudget.allow(Date.now())) return;
+      actions.pointAt(socket.sessionId, roomCode, categoryIndex, pointIndex);
+    });
+
     // Non-picker suggests a question
     on('game:suggest-question', ({ roomCode, categoryIndex, pointIndex }) => {
       const playerId = socket.sessionId;
@@ -968,6 +989,9 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
       if (!roomCode) return;
       // Everyone else sees them as away, and back when they return.
       if (away) sendRoster(roomCode);
+      /* Whatever they were pointing at, they are not any more. Screens only
+         clear it if it was theirs. */
+      io.to(roomCode).emit('game:picker-pointer', { playerId: socket.sessionId, categoryIndex: null, pointIndex: null });
       actions.playerDropped(roomCode, socket.sessionId);
       settleHostedAnswers(roomCode);
       director.onPlayerGone(roomCode);

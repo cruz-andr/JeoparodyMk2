@@ -16,6 +16,7 @@
 
 import { playerBoard, playerClue } from './GameStateManager.js';
 import { answerWindowFor, clipWaitMs, DAILY_DOUBLE_READ_MS } from '../shared/answerClock.js';
+import { pointerFor } from './presence.js';
 
 // On the show a contestant gets about five seconds to answer once they have
 // buzzed in. Reusing the full clue timer here gave them the whole 30 seconds
@@ -48,6 +49,9 @@ export function createGameActions({
   /* One event in two versions: the host's, and everyone else's. Without a
      socket layer to tell them apart, everyone gets the players' version. */
   emitSplit = (roomCode, event, _forHost, forPlayers) => emitRoom(roomCode, event, forPlayers),
+  /* Everyone in the room but one player, for what they already know because
+     they did it. Without a socket layer, everyone. */
+  emitOthers = (roomCode, _playerId, event, payload) => emitRoom(roomCode, event, payload),
   /* The site's answer judge (services/answerJudge.js), for a typed response
      the letters marked wrong. Without one the letters stand, as in tests. */
   answerJudge = null,
@@ -310,6 +314,17 @@ export function createGameActions({
       }
       openBuzzWindow(roomCode);
       return result;
+    },
+
+    /**
+     * The player with the board points at a tile, or a category, or nothing.
+     * The rest of the room is shown it (presence.js); the room itself is not
+     * touched. Returns what was relayed, or null if it was refused.
+     */
+    pointAt(sessionId, roomCode, categoryIndex, pointIndex) {
+      const pointer = pointerFor(rooms.get(roomCode), sessionId, categoryIndex, pointIndex);
+      if (pointer) emitOthers(roomCode, sessionId, 'game:picker-pointer', pointer);
+      return pointer;
     },
 
     /** A player rings in. Returns false if the buzz was refused. */

@@ -289,6 +289,41 @@ await atest('a bot holding the pick opens a clue, rings in, answers, and the nex
     'and it is the winner who holds the pick');
 });
 
+await atest('a bot looks the board over before it picks, and the room sees where', async () => {
+  /* Dice at 0.01: a look at a tile it does not take, then the one it does. */
+  const t = mkTable({ random: always(0.01) });
+  await t.clock.advance(DEAL_AFTER_MS);
+  t.room.gameState.currentPickerId = t.bots[0];
+  t.director.onRoomEvent(t.code, 'game:all-continued', { nextPickerId: t.bots[0] });
+  await t.clock.advance(3200);
+
+  const order = t.heard.filter((h) => h.event === 'game:picker-pointer' || h.event === 'game:question-selected');
+  const pointers = order.filter((h) => h.event === 'game:picker-pointer').map((h) => h.payload);
+  const selected = order.find((h) => h.event === 'game:question-selected');
+  assert.ok(selected, 'it picked');
+  assert.ok(pointers.length >= 1, 'it pointed first');
+  assert.equal(order[0].event, 'game:picker-pointer', 'before the pick, not after');
+  assert.ok(pointers.every((p) => p.playerId === t.bots[0]), 'as itself');
+  const last = pointers[pointers.length - 1];
+  assert.deepEqual([last.categoryIndex, last.pointIndex], [selected.payload.categoryIndex, selected.payload.pointIndex],
+    'and the last tile it pointed at is the one it opened');
+});
+
+await atest('a bot that loses the pick while looking stops pointing and does not pick', async () => {
+  const t = mkTable({ random: always(0.01) });
+  await t.clock.advance(DEAL_AFTER_MS);
+  t.room.gameState.currentPickerId = t.bots[0];
+  t.director.onRoomEvent(t.code, 'game:all-continued', { nextPickerId: t.bots[0] });
+  /* Pick delay at 0.01 is about 1.8s; the look starts 0.6 of it before. */
+  await t.clock.advance(900);
+  assert.ok(t.events('game:picker-pointer').length >= 1, 'it had started looking');
+  t.room.gameState.currentPickerId = t.humans[0].sessionId;
+  const seen = t.events('game:picker-pointer').length;
+  await t.clock.advance(3000);
+  assert.equal(t.events('game:picker-pointer').length, seen, 'no more pointing');
+  assert.equal(t.events('game:question-selected').length, 0, 'and no pick');
+});
+
 await atest('bots that know nothing pass, and the clue ends before the clock runs out', async () => {
   const t = mkTable({ random: always(0.99) });
   await t.clock.advance(DEAL_AFTER_MS);
