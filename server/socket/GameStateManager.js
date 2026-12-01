@@ -218,15 +218,18 @@ export class GameStateManager {
     return next;
   }
 
+  /* Returns whether anything changed hands: false for a room the socket is
+     not seated in, so the room is not told about a stranger. The flag is
+     kept a plain true or false, whatever the client sent, because it goes
+     out to every screen in the room. */
   setPlayerReady(socket, roomCode, ready) {
     const room = this.rooms.get(roomCode);
-    if (!room) return;
+    if (!room) return false;
 
-    const playerId = socket.sessionId;
-    const player = room.players.get(playerId);
-    if (player) {
-      player.isReady = ready;
-    }
+    const player = room.players.get(socket.sessionId);
+    if (!player) return false;
+    player.isReady = Boolean(ready);
+    return true;
   }
 
   updateRoomSettings(socket, roomCode, settings) {

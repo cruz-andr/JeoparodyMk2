@@ -749,6 +749,18 @@ async function run() {
     const refused = await emitAck(stranger, 'room:roster', { roomCode });
     assert.equal(refused.success, false);
     assert.equal(refused.players, undefined);
+
+    // Nor can a stranger who knows the code have the room sent anything.
+    const quiet = notEmitted(one, 'room:players', 400);
+    const unready = notEmitted(one, 'room:player-ready', 400);
+    stranger.emit('room:ready', { roomCode, ready: true });
+    assert.equal(await quiet, true, 'a stranger saying ready sends the room no list');
+    assert.equal(await unready, true, 'nor a ready');
+
+    // A seated player's ready goes out as a plain true or false.
+    const heard = rosterWhere(host, (m) => m.players.some((p) => p.displayName === 'One' && p.isReady === true));
+    one.emit('room:ready', { roomCode, ready: 'x'.repeat(50) });
+    await heard;
   });
 
   await test('a dropped connection shows as away, and an old connection timing out late does not', async (open) => {

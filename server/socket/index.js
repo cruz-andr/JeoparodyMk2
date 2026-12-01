@@ -403,11 +403,14 @@ export function initializeSocketHandlers(io, { env = process.env, boards = roomB
     });
 
     on('room:ready', ({ roomCode, ready }) => {
-      gameManager.setPlayerReady(socket, roomCode, ready);
+      /* Only a player seated in the room, and only true or false: a stranger
+         who knew the code could otherwise have every screen in it sent the
+         whole list again, as often as they liked. */
+      if (!gameManager.setPlayerReady(socket, roomCode, ready)) return;
 
       io.to(roomCode).emit('room:player-ready', {
         playerId: socket.sessionId,
-        ready,
+        ready: Boolean(ready),
       });
       sendRoster(roomCode);
     });
