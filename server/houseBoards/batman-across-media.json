@@ -1,0 +1,191 @@
+{
+  "title": "Batman: Film, TV and Comics",
+  "description": "Batman on film, on TV and on the page: the actors, the voices, the Bat-family, the rogues and the Nolan trilogy. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/batmanfactsandtrivia",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "BEHIND THE MASK",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He played Batman in Tim Burton's 1989 film",
+            "question": "Who is Michael Keaton?"
+          },
+          {
+            "points": 400,
+            "answer": "He played the Joker opposite Michael Keaton in 1989",
+            "question": "Who is Jack Nicholson?"
+          },
+          {
+            "points": 600,
+            "answer": "He won a posthumous Oscar for playing the Joker in The Dark Knight",
+            "question": "Who is Heath Ledger?"
+          },
+          {
+            "points": 800,
+            "answer": "She played Rachel Dawes in Batman Begins",
+            "question": "Who is Katie Holmes?"
+          },
+          {
+            "points": 1000,
+            "answer": "She took over as Rachel Dawes in The Dark Knight",
+            "question": "Who is Maggie Gyllenhaal?"
+          }
+        ]
+      },
+      {
+        "name": "GOTHAM CITY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Gotham's police commissioner and Batman's closest ally on the force",
+            "question": "Who is Jim Gordon?"
+          },
+          {
+            "points": 400,
+            "answer": "The grim nickname of the Gotham street where Bruce Wayne's parents were killed",
+            "question": "What is Crime Alley?"
+          },
+          {
+            "points": 600,
+            "answer": "This photojournalist, played by Kim Basinger, falls for Bruce Wayne in Batman (1989)",
+            "question": "Who is Vicki Vale?"
+          },
+          {
+            "points": 800,
+            "answer": "In Batman: Year One, this corrupt commissioner is Gordon's boss",
+            "question": "Who is Gillian Loeb?"
+          },
+          {
+            "points": 1000,
+            "answer": "According to a DC atlas, Gotham City sits in the south of this U.S. state",
+            "question": "What is New Jersey?"
+          }
+        ]
+      },
+      {
+        "name": "ANIMATED & CLASSIC",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He voiced Batman in Batman: The Animated Series",
+            "question": "Who is Kevin Conroy?"
+          },
+          {
+            "points": 400,
+            "answer": "This Star Wars actor voiced the Joker in Batman: The Animated Series",
+            "question": "Who is Mark Hamill?"
+          },
+          {
+            "points": 600,
+            "answer": "This Joker sidekick debuted not in comics but in Batman: The Animated Series",
+            "question": "Who is Harley Quinn?"
+          },
+          {
+            "points": 800,
+            "answer": "In the 1966 Batman movie, Adam West fends off a great white with this aerosol gadget",
+            "question": "What is Bat Shark Repellent?"
+          },
+          {
+            "points": 1000,
+            "answer": "He played the Joker on the 1960s TV series and refused to shave his mustache",
+            "question": "Who is Cesar Romero?"
+          }
+        ]
+      },
+      {
+        "name": "THE BAT-FAMILY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Batman's sidekick, the Boy Wonder",
+            "question": "Who is Robin?"
+          },
+          {
+            "points": 400,
+            "answer": "Bruce Wayne's loyal butler",
+            "question": "Who is Alfred Pennyworth?"
+          },
+          {
+            "points": 600,
+            "answer": "The Wayne Enterprises gadget genius played by Morgan Freeman",
+            "question": "Who is Lucius Fox?"
+          },
+          {
+            "points": 800,
+            "answer": "Bruce's father, a Gotham doctor",
+            "question": "Who is Thomas Wayne?"
+          },
+          {
+            "points": 1000,
+            "answer": "The hero name Dick Grayson takes after he outgrows being Robin",
+            "question": "What is Nightwing?"
+          }
+        ]
+      },
+      {
+        "name": "ROGUES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In Batman Forever, this puzzle-loving villain works out Batman's secret identity",
+            "question": "Who is the Riddler?"
+          },
+          {
+            "points": 400,
+            "answer": "Dr. Jonathan Crane uses fear toxin as this villain",
+            "question": "Who is the Scarecrow?"
+          },
+          {
+            "points": 600,
+            "answer": "Uma Thurman played this plant-loving villain in Batman & Robin",
+            "question": "Who is Poison Ivy?"
+          },
+          {
+            "points": 800,
+            "answer": "Waylon Jones, a man with scaly reptilian skin, goes by this villain name",
+            "question": "Who is Killer Croc?"
+          },
+          {
+            "points": 1000,
+            "answer": "This secret society, named for a nocturnal bird, has quietly ruled Gotham for centuries",
+            "question": "What is the Court of Owls?"
+          }
+        ]
+      },
+      {
+        "name": "THE NOLAN FILMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He plays Batman in Christopher Nolan's trilogy",
+            "question": "Who is Christian Bale?"
+          },
+          {
+            "points": 400,
+            "answer": "The secret society Ra's al Ghul leads in Batman Begins",
+            "question": "What is the League of Shadows?"
+          },
+          {
+            "points": 600,
+            "answer": "The name Ra's al Ghul goes by while training Bruce in Batman Begins",
+            "question": "Who is Henri Ducard?"
+          },
+          {
+            "points": 800,
+            "answer": "In The Dark Knight, the Joker's \"social experiment\" rigs two of these boats with explosives",
+            "question": "What are ferries?"
+          },
+          {
+            "points": 1000,
+            "answer": "The mob boss the Joker kills after asking \"Why so serious?\"",
+            "question": "Who is Gambol?"
+          }
+        ]
+      }
+    ]
+  }
+}

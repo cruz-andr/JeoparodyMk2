@@ -1,0 +1,191 @@
+{
+  "title": "Marvel Comics: X-Men, Avengers and More",
+  "description": "Comic-book Marvel: the X-Men, the Avengers, Spider-Man, the Fantastic Four and their villains. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/marveljeapordy",
+  "topic": "everything-else",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "X-MEN",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Wolverine's name when he's not in costume",
+            "question": "Who is Logan?"
+          },
+          {
+            "points": 400,
+            "answer": "The telepathic founder of the School for Gifted Youngsters",
+            "question": "Who is Charles Xavier (Professor X)?"
+          },
+          {
+            "points": 600,
+            "answer": "The fiery cosmic entity that possesses Jean Grey",
+            "question": "What is the Phoenix Force?"
+          },
+          {
+            "points": 800,
+            "answer": "The reality-bending daughter of Magneto",
+            "question": "Who is the Scarlet Witch?"
+          },
+          {
+            "points": 1000,
+            "answer": "Giant mutant-hunting robots that destroyed the island nation of Genosha",
+            "question": "What are the Sentinels?"
+          }
+        ]
+      },
+      {
+        "name": "AVENGERS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The eye-patched head of S.H.I.E.L.D. who brings the Avengers together in the films",
+            "question": "Who is Nick Fury?"
+          },
+          {
+            "points": 400,
+            "answer": "This S.H.I.E.L.D. agent is killed by Loki in the 2012 film The Avengers",
+            "question": "Who is Phil Coulson?"
+          },
+          {
+            "points": 600,
+            "answer": "In Avengers #4 (1964), the team finds this hero frozen in ice",
+            "question": "Who is Captain America?"
+          },
+          {
+            "points": 800,
+            "answer": "Janet van Dyne, the founding Avenger who gave the team its name",
+            "question": "Who is the Wasp?"
+          },
+          {
+            "points": 1000,
+            "answer": "The Avengers' butler, who lent his name to Tony Stark's A.I. in the films",
+            "question": "Who is Edwin Jarvis?"
+          }
+        ]
+      },
+      {
+        "name": "SPIDER-MAN",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Spider-Man's secret identity",
+            "question": "Who is Peter Parker?"
+          },
+          {
+            "points": 400,
+            "answer": "Peter's best friend, son of the Green Goblin",
+            "question": "Who is Harry Osborn?"
+          },
+          {
+            "points": 600,
+            "answer": "The relative whose death drove Peter to fight crime",
+            "question": "Who is Uncle Ben (Ben Parker)?"
+          },
+          {
+            "points": 800,
+            "answer": "The four-armed villain who founded the Sinister Six",
+            "question": "Who is Doctor Octopus?"
+          },
+          {
+            "points": 1000,
+            "answer": "A cartoon pig version of Spider-Man has this punny secret identity",
+            "question": "Who is Peter Porker?"
+          }
+        ]
+      },
+      {
+        "name": "THE FANTASTIC FOUR",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Sue Storm's hero name",
+            "question": "Who is the Invisible Woman?"
+          },
+          {
+            "points": 400,
+            "answer": "The Fantastic Four got their powers from this kind of radiation in space",
+            "question": "What are cosmic rays?"
+          },
+          {
+            "points": 600,
+            "answer": "The Thing's catchphrase before a fight",
+            "question": "What is \"It's clobberin' time\"?"
+          },
+          {
+            "points": 800,
+            "answer": "This herald of Galactus helped the team turn back his master",
+            "question": "Who is the Silver Surfer?"
+          },
+          {
+            "points": 1000,
+            "answer": "In Fantastic Four #21 (1963), this villain is unmasked as Adolf Hitler",
+            "question": "Who is the Hate-Monger?"
+          }
+        ]
+      },
+      {
+        "name": "VILLAINS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Thor's adopted brother, the god of mischief",
+            "question": "Who is Loki?"
+          },
+          {
+            "points": 400,
+            "answer": "The armored ruler of Latveria who hides his scarred face behind a metal mask",
+            "question": "Who is Doctor Doom?"
+          },
+          {
+            "points": 600,
+            "answer": "Thanos was born on this moon of Saturn",
+            "question": "What is Titan?"
+          },
+          {
+            "points": 800,
+            "answer": "Ms. Marvel foe whose creator spliced Thomas Edison's DNA with a cockatiel's",
+            "question": "Who is the Inventor?"
+          },
+          {
+            "points": 1000,
+            "answer": "Magneto's birth name in the comics",
+            "question": "Who is Max Eisenhardt (Erik Lehnsherr)?"
+          }
+        ]
+      },
+      {
+        "name": "MISCELLANEOUS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Punisher's real name",
+            "question": "Who is Frank Castle?"
+          },
+          {
+            "points": 400,
+            "answer": "This nearly unbreakable metal coats Wolverine's skeleton",
+            "question": "What is adamantium?"
+          },
+          {
+            "points": 600,
+            "answer": "In the 2017 film Guardians of the Galaxy Vol. 2, Star-Lord's father is this living planet",
+            "question": "Who is Ego?"
+          },
+          {
+            "points": 800,
+            "answer": "In a 2012 miniseries, this Merc with a Mouth kills the entire Marvel Universe",
+            "question": "Who is Deadpool?"
+          },
+          {
+            "points": 1000,
+            "answer": "The publisher now called Marvel was founded in 1939 under this name",
+            "question": "What is Timely Comics (Timely Publications)?"
+          }
+        ]
+      }
+    ]
+  }
+}

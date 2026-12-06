@@ -1,0 +1,191 @@
+{
+  "title": "Space and Astronomy",
+  "description": "An astronomy board: how the universe began and might end, the early universe, planets, galaxies, stars and a wild card column. Adapted from a community-made game: https://jeopardylabs.com/print/space-space-space-space-449",
+  "topic": "science",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "BEGINNINGS AND ENDINGS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The most widely accepted theory of how the universe began",
+            "question": "What is the Big Bang?"
+          },
+          {
+            "points": 400,
+            "answer": "In this possible ending, the universe expands forever and grows cold and dark",
+            "question": "What is the Big Freeze (heat death)?"
+          },
+          {
+            "points": 600,
+            "answer": "In this possible ending, gravity stops the expansion and the universe collapses back on itself",
+            "question": "What is the Big Crunch?"
+          },
+          {
+            "points": 800,
+            "answer": "In this possible ending, ever-faster expansion tears apart galaxies, stars and finally atoms",
+            "question": "What is the Big Rip?"
+          },
+          {
+            "points": 1000,
+            "answer": "Alan Guth proposed this super-fast expansion of space in the first split second after the Big Bang",
+            "question": "What is inflation?"
+          }
+        ]
+      },
+      {
+        "name": "THE EARLY UNIVERSE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Light from galaxies moving away from us is stretched toward this color end of the spectrum",
+            "question": "What is red (redshift)?"
+          },
+          {
+            "points": 400,
+            "answer": "This effect explains why a passing ambulance siren drops in pitch",
+            "question": "What is the Doppler effect?"
+          },
+          {
+            "points": 600,
+            "answer": "The approximate age of the universe, in billions of years",
+            "question": "What is 13.8?"
+          },
+          {
+            "points": 800,
+            "answer": "This faint leftover glow of the Big Bang fills the whole sky",
+            "question": "What is the cosmic microwave background?"
+          },
+          {
+            "points": 1000,
+            "answer": "Penzias and Wilson first blamed the static that turned out to be the Big Bang's afterglow on droppings from these birds",
+            "question": "What are pigeons?"
+          }
+        ]
+      },
+      {
+        "name": "PLANETS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The largest planet in the solar system",
+            "question": "What is Jupiter?"
+          },
+          {
+            "points": 400,
+            "answer": "The planet closest to the Sun",
+            "question": "What is Mercury?"
+          },
+          {
+            "points": 600,
+            "answer": "Rocky planets with solid surfaces, like Earth and Mars",
+            "question": "What are terrestrial planets?"
+          },
+          {
+            "points": 800,
+            "answer": "Another name for the gas giants, from the Latin name of the king of the Roman gods",
+            "question": "What are Jovian planets?"
+          },
+          {
+            "points": 1000,
+            "answer": "Tilted about 98 degrees, this planet spins on its side",
+            "question": "What is Uranus?"
+          }
+        ]
+      },
+      {
+        "name": "GALAXIES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The name of our home galaxy",
+            "question": "What is the Milky Way?"
+          },
+          {
+            "points": 400,
+            "answer": "The Milky Way is this type of galaxy, with a straight band of stars across its center",
+            "question": "What is a barred spiral?"
+          },
+          {
+            "points": 600,
+            "answer": "Galaxies with no regular shape",
+            "question": "What are irregular galaxies?"
+          },
+          {
+            "points": 800,
+            "answer": "The crowded central group of stars in a spiral galaxy",
+            "question": "What is the bulge?"
+          },
+          {
+            "points": 1000,
+            "answer": "Galaxies shaped like stretched spheres, made mostly of old stars with little gas",
+            "question": "What are elliptical galaxies?"
+          }
+        ]
+      },
+      {
+        "name": "STARS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The star closest to Earth",
+            "question": "What is the Sun?"
+          },
+          {
+            "points": 400,
+            "answer": "The huge explosion of a massive star at the end of its life",
+            "question": "What is a supernova?"
+          },
+          {
+            "points": 600,
+            "answer": "Clouds of gas and dust where new stars form",
+            "question": "What are nebulae?"
+          },
+          {
+            "points": 800,
+            "answer": "This astronomer showed in 1929 that the universe is expanding",
+            "question": "Who is Edwin Hubble?"
+          },
+          {
+            "points": 1000,
+            "answer": "On a Hertzsprung-Russell diagram, most stars, including the Sun, fall on this diagonal band",
+            "question": "What is the main sequence?"
+          }
+        ]
+      },
+      {
+        "name": "WILD CARD",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This unit of distance, about 9.46 trillion km, is how far light travels in 12 months",
+            "question": "What is a light-year?"
+          },
+          {
+            "points": 400,
+            "answer": "Jupiter is about 11 times wider than Earth. If a model Earth is 3 cm across, a model Jupiter is about this wide",
+            "question": "What is 33 cm?"
+          },
+          {
+            "points": 600,
+            "answer": "The light you see tonight from a star 400 light-years away left it this many years ago",
+            "question": "What is 400?"
+          },
+          {
+            "points": 800,
+            "answer": "The nearest star to the Sun, about 4.2 light-years away",
+            "question": "What is Proxima Centauri?"
+          },
+          {
+            "points": 1000,
+            "answer": "The two elements that formed first after the Big Bang",
+            "question": "What are hydrogen and helium?"
+          }
+        ]
+      }
+    ]
+  }
+}

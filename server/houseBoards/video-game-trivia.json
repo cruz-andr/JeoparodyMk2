@@ -1,0 +1,71 @@
+{
+  "title": "Video Game Trivia",
+  "description": "A six-category video-game board written by a Factile user, from arcade classics and consoles to Mario, Minecraft and Stardew Valley. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/lur5jrt46o",
+  "topic": "games",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "THE CLASSICS",
+        "questions": [
+          { "points": 200, "answer": "This famous arcade game was originally called Puckman in Japan", "question": "What is Pac-Man?" },
+          { "points": 400, "answer": "Atari's 1972 table tennis game, the first commercially successful arcade video game", "question": "What is Pong?" },
+          { "points": 600, "answer": "In this 1981 arcade game, you guide frogs across a busy road and a river", "question": "What is Frogger?" },
+          { "points": 800, "answer": "The number of ghosts chasing the hero in the original Pac-Man", "question": "What is four?" },
+          { "points": 1000, "answer": "This 1978 Taito alien-shooting game made saving the high score an arcade staple", "question": "What is Space Invaders?" }
+        ]
+      },
+      {
+        "name": "BIG HITS",
+        "questions": [
+          { "points": 200, "answer": "This electric yellow mouse is the Pokemon franchise's mascot", "question": "What is Pikachu?" },
+          { "points": 400, "answer": "In 2023, this block-building game became the first video game to pass 300 million copies sold", "question": "What is Minecraft?" },
+          { "points": 600, "answer": "Epic Games' 2017 battle royale where 100 players drop from a flying bus", "question": "What is Fortnite?" },
+          { "points": 800, "answer": "This winged Swiss medic is one of Overwatch's best-known healers", "question": "Who is Mercy?" },
+          { "points": 1000, "answer": "This 2025 Roblox farming game broke the platform's record for players online at once", "question": "What is Grow a Garden?" }
+        ]
+      },
+      {
+        "name": "CONSOLES",
+        "questions": [
+          { "points": 200, "answer": "This 2017 hybrid console, known for its neon red and blue Joy-Con controllers", "question": "What is the Nintendo Switch?" },
+          { "points": 400, "answer": "Sony's first home console, released in Japan in 1994", "question": "What is the PlayStation?" },
+          { "points": 600, "answer": "This speedy mascot fronted Sega in the console wars of the 1990s", "question": "Who is Sonic the Hedgehog?" },
+          { "points": 800, "answer": "Microsoft's console line, which launched in 2001 with Halo", "question": "What is the Xbox?" },
+          { "points": 1000, "answer": "Released in 1972, it was the first home video game console", "question": "What is the Magnavox Odyssey?" }
+        ]
+      },
+      {
+        "name": "MARIO",
+        "questions": [
+          { "points": 200, "answer": "Mario's trade, which he took up in 1983's Mario Bros.", "question": "What is a plumber?" },
+          { "points": 400, "answer": "In this 2001 GameCube launch game, Mario's brother hunts ghosts with a vacuum", "question": "What is Luigi's Mansion?" },
+          { "points": 600, "answer": "This pink dinosaur with a red bow shoots eggs from her snout", "question": "Who is Birdo?" },
+          { "points": 800, "answer": "The Mushroom Kingdom crew picks up rackets in this 2018 Switch sports game", "question": "What is Mario Tennis Aces?" },
+          { "points": 1000, "answer": "Mario's name in the original 1981 Donkey Kong", "question": "What is Jumpman?" }
+        ]
+      },
+      {
+        "name": "CHARACTERS",
+        "questions": [
+          { "points": 200, "answer": "Link's royal friend, whose name is in the title of his series", "question": "Who is Princess Zelda?" },
+          { "points": 400, "answer": "Sonic's black-and-red rival, the \"Ultimate Life Form\"", "question": "Who is Shadow?" },
+          { "points": 600, "answer": "This white-eyed figure is a famous fan legend said to haunt Minecraft worlds", "question": "Who is Herobrine?" },
+          { "points": 800, "answer": "Blathers, the nocturnal owl who runs the museum, is from this Nintendo series", "question": "What is Animal Crossing?" },
+          { "points": 1000, "answer": "Penny, Abigail, Haley and Emily are among the bachelorettes in this farming game", "question": "What is Stardew Valley?" }
+        ]
+      },
+      {
+        "name": "FUN FACTS",
+        "questions": [
+          { "points": 200, "answer": "Alexey Pajitnov designed this falling-block puzzle game in 1984", "question": "What is Tetris?" },
+          { "points": 400, "answer": "The fictional state of San Andreas comes from this game series", "question": "What is Grand Theft Auto?" },
+          { "points": 600, "answer": "The first Pokemon listed in the Pokedex", "question": "What is Bulbasaur?" },
+          { "points": 800, "answer": "The largest body of water on the original Chapter 1 Fortnite map", "question": "What is Loot Lake?" },
+          { "points": 1000, "answer": "Minecraft's original working title", "question": "What is Cave Game?" }
+        ]
+      }
+    ]
+  }
+}

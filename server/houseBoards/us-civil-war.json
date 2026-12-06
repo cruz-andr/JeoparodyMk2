@@ -1,0 +1,71 @@
+{
+  "title": "Civil War Jeopardy!",
+  "description": "Thirty clues on the American Civil War: the people, the causes, the events, the battles and the places, from Fort Sumter to Appomattox. Adapted from a community-made game: https://jeopardylabs.com/play/civil-war-jeopardy-1404",
+  "topic": "history",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "CIVIL WAR PEOPLE",
+        "questions": [
+          { "points": 200, "answer": "The president of the Confederacy", "question": "Who is Jefferson Davis?" },
+          { "points": 400, "answer": "He turned down command of the Union army and went on to lead the Army of Northern Virginia", "question": "Who is Robert E. Lee?" },
+          { "points": 600, "answer": "The Union general nicknamed \"Unconditional Surrender\"", "question": "Who is Ulysses S. Grant?" },
+          { "points": 800, "answer": "The Union general best known for his \"March to the Sea\"", "question": "Who is William Tecumseh Sherman?" },
+          { "points": 1000, "answer": "Nicknamed \"Fighting Joe,\" this Union general was beaten by Lee at Chancellorsville in 1863", "question": "Who is Joseph Hooker?" }
+        ]
+      },
+      {
+        "name": "CAUSES & TERMS",
+        "questions": [
+          { "points": 200, "answer": "People who worked to end slavery", "question": "Who are abolitionists?" },
+          { "points": 400, "answer": "Lincoln's 1863 order declaring enslaved people in the rebelling states to be free", "question": "What is the Emancipation Proclamation?" },
+          { "points": 600, "answer": "This 1850 law required citizens to help return people who had escaped slavery", "question": "What is the Fugitive Slave Act?" },
+          { "points": 800, "answer": "This 1854 act let settlers in two new territories vote on whether to allow slavery", "question": "What is the Kansas-Nebraska Act?" },
+          { "points": 1000, "answer": "The principle that a territory's voters, not Congress, should decide on slavery", "question": "What is popular sovereignty?" }
+        ]
+      },
+      {
+        "name": "CIVIL WAR EVENTS",
+        "questions": [
+          { "points": 200, "answer": "South Carolina became the first state to do this, leaving the Union in December 1860", "question": "What is secession?" },
+          { "points": 400, "answer": "Lincoln's short speech of November 19, 1863, honoring the dead at a Pennsylvania battlefield", "question": "What is the Gettysburg Address?" },
+          { "points": 600, "answer": "The number of states that made up the Confederacy", "question": "What is 11?" },
+          { "points": 800, "answer": "Harriet Beecher Stowe's 1852 antislavery novel", "question": "What is Uncle Tom's Cabin?" },
+          { "points": 1000, "answer": "This 1857 Supreme Court decision ruled that Black Americans could not be citizens", "question": "What is the Dred Scott decision?" }
+        ]
+      },
+      {
+        "name": "CIVIL WAR BATTLES",
+        "questions": [
+          { "points": 200, "answer": "This July 1861 clash in Virginia was the war's first major land fight", "question": "What is the First Battle of Bull Run (First Manassas)?" },
+          { "points": 400, "answer": "This July 1863 battle in Pennsylvania is often called the turning point of the war", "question": "What is Gettysburg?" },
+          { "points": 600, "answer": "This 1862 Maryland battle was the bloodiest single day in American history", "question": "What is Antietam?" },
+          { "points": 800, "answer": "This Black regiment led the 1863 assault on Fort Wagner, shown in the film Glory", "question": "What is the 54th Massachusetts?" },
+          { "points": 1000, "answer": "The 1862 clash of the Monitor and the Merrimack (CSS Virginia) was the first battle between these warships", "question": "What are ironclads?" }
+        ]
+      },
+      {
+        "name": "CIVIL WAR PLACES",
+        "questions": [
+          { "points": 200, "answer": "The first shots of the war were fired at this fort in Charleston Harbor", "question": "What is Fort Sumter?" },
+          { "points": 400, "answer": "The capital of the Confederacy for most of the war", "question": "What is Richmond?" },
+          { "points": 600, "answer": "In 1859 John Brown raided the federal armory in this Virginia town", "question": "What is Harpers Ferry?" },
+          { "points": 800, "answer": "Sherman's March to the Sea ended in this Georgia port city", "question": "What is Savannah?" },
+          { "points": 1000, "answer": "Lee surrendered to Grant here in April 1865", "question": "What is Appomattox Court House?" }
+        ]
+      },
+      {
+        "name": "CIVIL WAR MISC.",
+        "questions": [
+          { "points": 200, "answer": "He was president of the United States throughout the Civil War", "question": "Who is Abraham Lincoln?" },
+          { "points": 400, "answer": "Lincoln was shot at this Washington theater in April 1865", "question": "What is Ford's Theatre?" },
+          { "points": 600, "answer": "Confederate general Thomas Jackson earned this nickname at First Bull Run", "question": "What is Stonewall?" },
+          { "points": 800, "answer": "The Union strategy of blockading Southern ports and seizing the Mississippi was named for this snake", "question": "What is the Anaconda (Plan)?" },
+          { "points": 1000, "answer": "This state was carved out of the Old Dominion and joined the Union in 1863", "question": "What is West Virginia?" }
+        ]
+      }
+    ]
+  }
+}

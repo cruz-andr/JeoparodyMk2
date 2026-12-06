@@ -1,0 +1,191 @@
+{
+  "title": "Ancient India",
+  "description": "Thirty clues on ancient India: Hinduism, the caste system, the Buddha's teachings, the Indus Valley and the land itself. Adapted from a community-made game: https://jeopardylabs.com/play/ancient-india-2085",
+  "topic": "history",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "HINDUISM",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Hinduism's sacred river, flowing from the Himalayas to the Bay of Bengal",
+            "question": "What is the Ganges?"
+          },
+          {
+            "points": 400,
+            "answer": "Ganesha's father, the god known as the Destroyer",
+            "question": "Who is Shiva?"
+          },
+          {
+            "points": 600,
+            "answer": "The Hindu belief that the soul is reborn in a new body after death",
+            "question": "What is reincarnation (samsara)?"
+          },
+          {
+            "points": 800,
+            "answer": "The sum of a person's good and bad deeds, which decides the form they are reborn into",
+            "question": "What is karma?"
+          },
+          {
+            "points": 1000,
+            "answer": "The Hindu word for one's duty in life; fulfilling it earns good karma",
+            "question": "What is dharma?"
+          }
+        ]
+      },
+      {
+        "name": "SOCIAL CLASSES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The highest varna, made up of priests and scholars",
+            "question": "Who are the Brahmins?"
+          },
+          {
+            "points": 400,
+            "answer": "This varna was made up of rulers and warriors",
+            "question": "Who are the Kshatriyas?"
+          },
+          {
+            "points": 600,
+            "answer": "The third varna, made up of merchants, traders and farmers",
+            "question": "Who are the Vaishyas?"
+          },
+          {
+            "points": 800,
+            "answer": "The lowest of the four varnas, made up of laborers and servants",
+            "question": "Who are the Shudras?"
+          },
+          {
+            "points": 1000,
+            "answer": "People outside the varna system entirely, once called \"untouchables\"",
+            "question": "Who are the Dalits?"
+          }
+        ]
+      },
+      {
+        "name": "BUDDHISM",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The prince who became the Buddha",
+            "question": "Who is Siddhartha Gautama?"
+          },
+          {
+            "points": 400,
+            "answer": "According to the Second Noble Truth, this is the cause of suffering",
+            "question": "What is desire (craving)?"
+          },
+          {
+            "points": 600,
+            "answer": "The first step of the Eightfold Path",
+            "question": "What is Right View (Right Understanding)?"
+          },
+          {
+            "points": 800,
+            "answer": "Before his enlightenment, Siddhartha nearly starved himself practicing this extreme self-discipline, then chose the Middle Way",
+            "question": "What is asceticism (self-denial)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Meaning \"three baskets\", it is the oldest collection of the Buddha's teachings",
+            "question": "What is the Tripitaka?"
+          }
+        ]
+      },
+      {
+        "name": "INDUS VALLEY & EMPIRE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "India's first civilization grew up along this river, which gives the country its name",
+            "question": "What is the Indus?"
+          },
+          {
+            "points": 400,
+            "answer": "Indus Valley builders made these in standard sizes, fired in kilns",
+            "question": "What are bricks?"
+          },
+          {
+            "points": 600,
+            "answer": "This Indus Valley city in present-day Pakistan, whose name means \"mound of the dead\", had a famous Great Bath",
+            "question": "What is Mohenjo-daro?"
+          },
+          {
+            "points": 800,
+            "answer": "Around 1500 BC, these Indo-European-speaking nomads migrated into northern India",
+            "question": "Who are the Aryans?"
+          },
+          {
+            "points": 1000,
+            "answer": "This Mauryan emperor converted to Buddhism after the bloody Kalinga war and sent missionaries across Asia",
+            "question": "Who is Ashoka?"
+          }
+        ]
+      },
+      {
+        "name": "LAND & LEARNING",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "India is part of this continent",
+            "question": "What is Asia?"
+          },
+          {
+            "points": 400,
+            "answer": "This mountain range forms a barrier between India and China",
+            "question": "What are the Himalayas?"
+          },
+          {
+            "points": 600,
+            "answer": "The ancient language of the Ramayana and the Mahabharata",
+            "question": "What is Sanskrit?"
+          },
+          {
+            "points": 800,
+            "answer": "Indian mathematicians were the first to treat this number, written as a dot or circle, as a number in its own right",
+            "question": "What is zero?"
+          },
+          {
+            "points": 1000,
+            "answer": "The rust-resistant Iron Pillar of Delhi, about 1,600 years old, shows ancient India's skill in this science of working ores",
+            "question": "What is metallurgy?"
+          }
+        ]
+      },
+      {
+        "name": "BELIEFS & SOCIETY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Ancient India's rigid social hierarchy, into which a person was born and stayed for life",
+            "question": "What is the caste system?"
+          },
+          {
+            "points": 400,
+            "answer": "Hindus believed this inner self, or atman, is reborn again and again",
+            "question": "What is the soul?"
+          },
+          {
+            "points": 600,
+            "answer": "In the caste system, a person's place was set by this, not by talent or wealth",
+            "question": "What is birth?"
+          },
+          {
+            "points": 800,
+            "answer": "Hinduism's oldest sacred texts, four collections of Sanskrit hymns",
+            "question": "What are the Vedas?"
+          },
+          {
+            "points": 1000,
+            "answer": "The last step of the Eightfold Path: deep focus through meditation",
+            "question": "What is Right Concentration?"
+          }
+        ]
+      }
+    ]
+  }
+}

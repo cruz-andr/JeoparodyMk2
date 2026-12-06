@@ -1,0 +1,196 @@
+{
+  "title": "DreamWorks Animation",
+  "description": "Shrek, Madagascar, How to Train Your Dragon, Kung Fu Panda and more: thirty clues on the DreamWorks Animation films. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/mn0jgiaaq9",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "PLACES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The kingdom Shrek and Fiona visit to meet her parents in Shrek 2, modeled on Beverly Hills and Hollywood",
+            "question": "What is Far Far Away?"
+          },
+          {
+            "points": 400,
+            "answer": "The island where Alex the lion and his friends from the Central Park Zoo wash ashore",
+            "question": "What is Madagascar?"
+          },
+          {
+            "points": 600,
+            "answer": "The Viking village where Hiccup grows up in How to Train Your Dragon",
+            "question": "What is Berk?"
+          },
+          {
+            "points": 800,
+            "answer": "The Kung Fu Panda home where Po works in his dad's noodle shop",
+            "question": "What is the Valley of Peace?"
+          },
+          {
+            "points": 1000,
+            "answer": "The seedy tavern where Shrek, Donkey and Puss in Boots drown their sorrows in Shrek 2",
+            "question": "What is the Poison Apple?"
+          }
+        ]
+      },
+      {
+        "name": "WHO SAID THAT?",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "\"That'll do, Donkey. That'll do.\"",
+            "question": "Who is Shrek?"
+          },
+          {
+            "points": 400,
+            "answer": "\"Skadoosh!\"",
+            "question": "Who is Po?"
+          },
+          {
+            "points": 600,
+            "answer": "\"There is no secret ingredient.\"",
+            "question": "Who is Mr. Ping?"
+          },
+          {
+            "points": 800,
+            "answer": "\"Not my gumdrop buttons!\"",
+            "question": "Who is Gingy (the Gingerbread Man)?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"Finally, a worthy opponent. Our battle will be legendary!\"",
+            "question": "Who is Tai Lung?"
+          }
+        ]
+      },
+      {
+        "name": "NAME THAT CHARACTER",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A fast-talking animal who follows Shrek home and never leaves",
+            "question": "Who is Donkey?"
+          },
+          {
+            "points": 400,
+            "answer": "The self-serious commando who leads the penguins of Madagascar",
+            "question": "Who is Skipper?"
+          },
+          {
+            "points": 600,
+            "answer": "In Rise of the Guardians, this icy teen voiced by Chris Pine becomes the newest Guardian",
+            "question": "Who is Jack Frost?"
+          },
+          {
+            "points": 800,
+            "answer": "The leader of Kung Fu Panda's Furious Five, a South China tiger",
+            "question": "Who is Tigress?"
+          },
+          {
+            "points": 1000,
+            "answer": "Toothless belongs to this rare dragon species, feared above all others",
+            "question": "What is a Night Fury?"
+          }
+        ]
+      },
+      {
+        "name": "THE SOUNDTRACK SLAPS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This Smash Mouth song opens the original Shrek",
+            "question": "What is \"All Star\"?"
+          },
+          {
+            "points": 400,
+            "answer": "Justin Timberlake won a Grammy for this original song from Trolls",
+            "question": "What is \"Can't Stop the Feeling!\"?"
+          },
+          {
+            "points": 600,
+            "answer": "The Fairy Godmother belts out this Bonnie Tyler power ballad during Shrek 2's climax",
+            "question": "What is \"Holding Out for a Hero\"?"
+          },
+          {
+            "points": 800,
+            "answer": "Shrek ends with a party singalong of this Neil Diamond song, first a hit for the Monkees",
+            "question": "What is \"I'm a Believer\"?"
+          },
+          {
+            "points": 1000,
+            "answer": "The track from John Powell's How to Train Your Dragon score that plays as Hiccup and Toothless first bond",
+            "question": "What is \"Forbidden Friendship\"?"
+          }
+        ]
+      },
+      {
+        "name": "BEHIND THE BOOTH",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Mike Myers gave Shrek an accent from this country",
+            "question": "What is Scotland?"
+          },
+          {
+            "points": 400,
+            "answer": "Antonio Banderas voices Puss in Boots, a nod to the masked swordsman he played in a 1998 film",
+            "question": "Who is Zorro?"
+          },
+          {
+            "points": 600,
+            "answer": "Before Mike Myers took over, this late Saturday Night Live comedian had recorded most of Shrek's dialogue",
+            "question": "Who is Chris Farley?"
+          },
+          {
+            "points": 800,
+            "answer": "In Monsters vs. Aliens, this Comedy Central host voices the President, who greets an alien robot on a keyboard",
+            "question": "Who is Stephen Colbert?"
+          },
+          {
+            "points": 1000,
+            "answer": "Hiccup loses his left leg at the end of How to Train Your Dragon, mirroring the loss of this part of Toothless",
+            "question": "What is his left tail fin?"
+          }
+        ]
+      },
+      {
+        "name": "FAIRY TALES GONE WRONG",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The comically short ruler of Duloc who sends Shrek to rescue Princess Fiona",
+            "question": "Who is Lord Farquaad?"
+          },
+          {
+            "points": 400,
+            "answer": "In Madagascar, this self-proclaimed lemur ruler loves to party",
+            "question": "Who is King Julien?"
+          },
+          {
+            "points": 600,
+            "answer": "The enormous dragon that controls all the others in How to Train Your Dragon",
+            "question": "What is the Red Death?"
+          },
+          {
+            "points": 800,
+            "answer": "In Shrek 2, the \"Happily Ever After\" potion turns Donkey into this",
+            "question": "What is a white stallion?"
+          },
+          {
+            "points": 1000,
+            "answer": "The giant gingerbread man who storms the castle in Shrek 2",
+            "question": "Who is Mongo?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "ANIMATED HISTORY",
+      "answer": "Shrek (2001) made DreamWorks history by winning the very first Academy Award ever given in this brand-new Oscar category, beating out Monsters, Inc. and Jimmy Neutron.",
+      "question": "What is Best Animated Feature Film?"
+    }
+  }
+}

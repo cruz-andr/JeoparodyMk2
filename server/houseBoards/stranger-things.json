@@ -1,0 +1,196 @@
+{
+  "title": "Stranger Things",
+  "description": "A Stranger Things board: seasons 1 to 4, the cast and characters, and lines everyone quotes. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/l51jwagjr1",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "SEASON 1",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Season 1 opens with \"Chapter One: The Vanishing of\" this boy",
+            "question": "Who is Will Byers?"
+          },
+          {
+            "points": 400,
+            "answer": "The tabletop game the boys are playing in the first episode",
+            "question": "What is Dungeons & Dragons?"
+          },
+          {
+            "points": 600,
+            "answer": "Joyce talks to Will by stringing these up around her living room",
+            "question": "What are Christmas lights?"
+          },
+          {
+            "points": 800,
+            "answer": "The water-filled pit where Will's fake body is found",
+            "question": "What is Sattler Quarry?"
+          },
+          {
+            "points": 1000,
+            "answer": "The L.M. Montgomery novel Hopper read to his daughter Sara, and later to Eleven",
+            "question": "What is Anne of Green Gables?"
+          }
+        ]
+      },
+      {
+        "name": "SEASON 2",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The gaming hangout where the boys first learn of the mysterious MADMAX",
+            "question": "What is the Palace Arcade?"
+          },
+          {
+            "points": 400,
+            "answer": "Steve's recommended number of puffs of Farrah Fawcett hairspray",
+            "question": "What is four?"
+          },
+          {
+            "points": 600,
+            "answer": "Dustin's pet that grows into a demodog",
+            "question": "Who is Dart?"
+          },
+          {
+            "points": 800,
+            "answer": "Joyce's sweet boyfriend Bob Newby manages this electronics store",
+            "question": "What is RadioShack?"
+          },
+          {
+            "points": 1000,
+            "answer": "Eleven's psychic sister, Kali, goes by this number",
+            "question": "What is Eight?"
+          }
+        ]
+      },
+      {
+        "name": "SEASON 3",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The ice cream shop at Starcourt Mall where Steve and Robin work",
+            "question": "What is Scoops Ahoy?"
+          },
+          {
+            "points": 400,
+            "answer": "This country's agents are secretly trying to reopen the gate under the mall",
+            "question": "What is Russia (the Soviet Union)?"
+          },
+          {
+            "points": 600,
+            "answer": "The REO Speedwagon power ballad playing while Mike and El make out, to Hopper's horror",
+            "question": "What is \"Can't Fight This Feeling\"?"
+          },
+          {
+            "points": 800,
+            "answer": "Dustin's girlfriend, whom he met at Camp Know Where",
+            "question": "Who is Suzie?"
+          },
+          {
+            "points": 1000,
+            "answer": "The giant radio tower Dustin builds to reach his girlfriend",
+            "question": "What is Cerebro?"
+          }
+        ]
+      },
+      {
+        "name": "SEASON 4 AND BEYOND",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Max's on-and-off boyfriend",
+            "question": "Who is Lucas?"
+          },
+          {
+            "points": 400,
+            "answer": "The Hellfire Club's dungeon master, who plays Metallica in the Upside Down",
+            "question": "Who is Eddie Munson?"
+          },
+          {
+            "points": 600,
+            "answer": "Robin's band-geek crush in season 4",
+            "question": "Who is Vickie?"
+          },
+          {
+            "points": 800,
+            "answer": "Vecna's real name",
+            "question": "Who is Henry Creel?"
+          },
+          {
+            "points": 1000,
+            "answer": "The show's original working title, after a Long Island town tied to conspiracy legends",
+            "question": "What is Montauk?"
+          }
+        ]
+      },
+      {
+        "name": "THE CAST",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "She plays Eleven",
+            "question": "Who is Millie Bobby Brown?"
+          },
+          {
+            "points": 400,
+            "answer": "Mike's mom's first name",
+            "question": "Who is Karen?"
+          },
+          {
+            "points": 600,
+            "answer": "He plays Steve Harrington",
+            "question": "Who is Joe Keery?"
+          },
+          {
+            "points": 800,
+            "answer": "Dustin's mom's first name",
+            "question": "Who is Claudia?"
+          },
+          {
+            "points": 1000,
+            "answer": "Mike and Nancy's little sister",
+            "question": "Who is Holly?"
+          }
+        ]
+      },
+      {
+        "name": "WHO SAID IT",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "\"Friends don't lie.\"",
+            "question": "Who is Eleven?"
+          },
+          {
+            "points": 400,
+            "answer": "\"Mornings are for coffee and contemplation.\"",
+            "question": "Who is Hopper?"
+          },
+          {
+            "points": 600,
+            "answer": "Lucas's little sister, who insists you can't spell America without her name",
+            "question": "Who is Erica?"
+          },
+          {
+            "points": 800,
+            "answer": "\"She's our friend, and she's crazy!\"",
+            "question": "Who is Dustin?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"Chrissy, wake up!\"",
+            "question": "Who is Eddie?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "THE CAST",
+      "answer": "The actor who plays Bob Newby starred as Mikey in this 1985 adventure as a kid",
+      "question": "What is The Goonies?"
+    }
+  }
+}

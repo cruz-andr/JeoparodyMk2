@@ -1,0 +1,196 @@
+{
+  "title": "Superman Jeopardy",
+  "description": "Thirty clues on the Man of Steel: his powers, his villains, the Justice League, the wilder corners of the comics and his supporting cast. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/supermanstuff",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "THE BASICS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Superman's everyday name as a mild-mannered reporter",
+            "question": "Who is Clark Kent?"
+          },
+          {
+            "points": 400,
+            "answer": "The Kansas town where Superman grows up",
+            "question": "What is Smallville?"
+          },
+          {
+            "points": 600,
+            "answer": "The newspaper where Superman's alter ego works",
+            "question": "What is the Daily Planet?"
+          },
+          {
+            "points": 800,
+            "answer": "Superman's doomed home planet",
+            "question": "What is Krypton?"
+          },
+          {
+            "points": 1000,
+            "answer": "Superman's Kryptonian birth name",
+            "question": "What is Kal-El?"
+          }
+        ]
+      },
+      {
+        "name": "POWERS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The power that lets Superman shoot beams from his eyes",
+            "question": "What is heat vision?"
+          },
+          {
+            "points": 400,
+            "answer": "Before he could fly, the original Superman got around by doing this, a tall building at a time",
+            "question": "What is leaping (jumping)?"
+          },
+          {
+            "points": 600,
+            "answer": "Superman draws his powers from the light of this kind of star",
+            "question": "What is a yellow sun?"
+          },
+          {
+            "points": 800,
+            "answer": "The power Superman uses to ice things over or blow out fires",
+            "question": "What is super breath (freeze breath)?"
+          },
+          {
+            "points": 1000,
+            "answer": "The one metal Superman's X-ray vision can't see through",
+            "question": "What is lead?"
+          }
+        ]
+      },
+      {
+        "name": "VILLAINS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Bald billionaire who is Superman's arch-nemesis",
+            "question": "Who is Lex Luthor?"
+          },
+          {
+            "points": 400,
+            "answer": "Glowing green rocks from Superman's destroyed home world that weaken him",
+            "question": "What is kryptonite?"
+          },
+          {
+            "points": 600,
+            "answer": "Under a sun of this color, Superman loses his powers",
+            "question": "What is red?"
+          },
+          {
+            "points": 800,
+            "answer": "This alien android shrank and bottled the Kryptonian city of Kandor",
+            "question": "Who is Brainiac?"
+          },
+          {
+            "points": 1000,
+            "answer": "The monster who killed Superman in a famous 1992 storyline",
+            "question": "Who is Doomsday?"
+          }
+        ]
+      },
+      {
+        "name": "THE JUSTICE LEAGUE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Gotham hero who keeps a piece of kryptonite in case Superman ever goes rogue",
+            "question": "Who is Batman?"
+          },
+          {
+            "points": 400,
+            "answer": "The speedster who has famously raced Superman",
+            "question": "Who is the Flash?"
+          },
+          {
+            "points": 600,
+            "answer": "The Amazon princess Superman has dated in some comics",
+            "question": "Who is Wonder Woman?"
+          },
+          {
+            "points": 800,
+            "answer": "The Justice League's first villain, in 1960, was this giant alien starfish",
+            "question": "Who is Starro?"
+          },
+          {
+            "points": 1000,
+            "answer": "The evil Superman of Earth-3, who leads the Crime Syndicate",
+            "question": "Who is Ultraman?"
+          }
+        ]
+      },
+      {
+        "name": "CRAZY COMIC BOOK STUFF",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Superman's icy Arctic hideaway",
+            "question": "What is the Fortress of Solitude?"
+          },
+          {
+            "points": 400,
+            "answer": "Superman's superpowered dog",
+            "question": "Who is Krypto?"
+          },
+          {
+            "points": 600,
+            "answer": "Superman's cousin, Kara Zor-El, goes by this hero name",
+            "question": "Who is Supergirl?"
+          },
+          {
+            "points": 800,
+            "answer": "The Fortress of Solitude holds an interplanetary one of these, full of alien animals",
+            "question": "What is a zoo?"
+          },
+          {
+            "points": 1000,
+            "answer": "Besides kryptonite, this supernatural force can hurt Superman like anyone else",
+            "question": "What is magic?"
+          }
+        ]
+      },
+      {
+        "name": "SUPPORTING CAST",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Superman's longtime love, and later his wife",
+            "question": "Who is Lois Lane?"
+          },
+          {
+            "points": 400,
+            "answer": "The city Superman protects",
+            "question": "What is Metropolis?"
+          },
+          {
+            "points": 600,
+            "answer": "The gruff editor-in-chief who is Clark's boss",
+            "question": "Who is Perry White?"
+          },
+          {
+            "points": 800,
+            "answer": "Superman's pal, a young photographer",
+            "question": "Who is Jimmy Olsen?"
+          },
+          {
+            "points": 1000,
+            "answer": "This actor was cast as Superman in Tim Burton's Superman Lives, which was never made",
+            "question": "Who is Nicolas Cage?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "CREATORS",
+      "answer": "This writer and artist from Cleveland created Superman for Action Comics #1 in 1938",
+      "question": "Who are Jerry Siegel and Joe Shuster?"
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "title": "Music Class Review",
+  "description": "A music class review: notes on the treble clef staff, counting beats, notes and rests, Italian music terms, 2018 hits and Disney songs. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/sewrd1",
+  "topic": "music",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "TREBLE CLEF NOTES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The note on the bottom line of the treble clef staff",
+            "question": "What is E?"
+          },
+          {
+            "points": 400,
+            "answer": "The note in the second space of the treble clef staff",
+            "question": "What is A?"
+          },
+          {
+            "points": 600,
+            "answer": "The note on the top (fifth) line of the treble clef staff",
+            "question": "What is F?"
+          },
+          {
+            "points": 800,
+            "answer": "The note in the top (fourth) space of the treble clef staff",
+            "question": "What is E?"
+          },
+          {
+            "points": 1000,
+            "answer": "The note sitting in the space just above the treble clef staff",
+            "question": "What is G?"
+          }
+        ]
+      },
+      {
+        "name": "COUNTING BEATS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In 4/4 time, the number of beats a half note gets",
+            "question": "What is 2?"
+          },
+          {
+            "points": 400,
+            "answer": "In 4/4 time, the number of beats a whole note gets",
+            "question": "What is 4?"
+          },
+          {
+            "points": 600,
+            "answer": "In 4/4 time, the number of beats a dotted half note gets",
+            "question": "What is 3?"
+          },
+          {
+            "points": 800,
+            "answer": "In 4/4 time, the total beats in four whole notes",
+            "question": "What is 16?"
+          },
+          {
+            "points": 1000,
+            "answer": "In 4/4 time, three sixteenth notes add up to this fraction of a beat",
+            "question": "What is 3/4 (three quarters)?"
+          }
+        ]
+      },
+      {
+        "name": "NOTES AND RESTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This rest is silent for one beat in 4/4 time",
+            "question": "What is a quarter rest?"
+          },
+          {
+            "points": 400,
+            "answer": "This rest, which sits on top of the middle line, is silent for two beats",
+            "question": "What is a half rest?"
+          },
+          {
+            "points": 600,
+            "answer": "This rest, which hangs from the fourth line, is silent for an entire 4/4 measure",
+            "question": "What is a whole rest?"
+          },
+          {
+            "points": 800,
+            "answer": "Counted \"1 &\", two of these notes fill one beat",
+            "question": "What is an eighth note?"
+          },
+          {
+            "points": 1000,
+            "answer": "Counted \"1 e & a\", four of these notes fill one beat",
+            "question": "What is a sixteenth note?"
+          }
+        ]
+      },
+      {
+        "name": "ITALIAN MUSIC TERMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Italian dynamic marking that means loud, written f",
+            "question": "What is forte?"
+          },
+          {
+            "points": 400,
+            "answer": "The Italian dynamic marking that means soft, written p",
+            "question": "What is piano?"
+          },
+          {
+            "points": 600,
+            "answer": "This term means gradually getting louder",
+            "question": "What is crescendo?"
+          },
+          {
+            "points": 800,
+            "answer": "This tempo marking means fast and lively",
+            "question": "What is allegro?"
+          },
+          {
+            "points": 1000,
+            "answer": "This eye-shaped symbol tells you to hold a note longer than its value",
+            "question": "What is a fermata?"
+          }
+        ]
+      },
+      {
+        "name": "HITMAKERS OF 2018",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He topped the charts with \"God's Plan\"",
+            "question": "Who is Drake?"
+          },
+          {
+            "points": 400,
+            "answer": "She topped the charts with \"I Like It\", with Bad Bunny and J Balvin",
+            "question": "Who is Cardi B?"
+          },
+          {
+            "points": 600,
+            "answer": "This Atlanta trio had a hit with \"Walk It Talk It\"",
+            "question": "Who are Migos?"
+          },
+          {
+            "points": 800,
+            "answer": "He released \"This Is America\" under the stage name Childish Gambino",
+            "question": "Who is Donald Glover?"
+          },
+          {
+            "points": 1000,
+            "answer": "This rapper-comedian had a hit with \"Freaky Friday\", featuring Chris Brown",
+            "question": "Who is Lil Dicky?"
+          }
+        ]
+      },
+      {
+        "name": "DISNEY SONGS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Anna sings \"Do You Want to Build a Snowman?\" in this film",
+            "question": "What is Frozen?"
+          },
+          {
+            "points": 400,
+            "answer": "Maui sings \"You're Welcome\" in this film",
+            "question": "What is Moana?"
+          },
+          {
+            "points": 600,
+            "answer": "Young Simba sings \"I Just Can't Wait to Be King\" in this film",
+            "question": "What is The Lion King?"
+          },
+          {
+            "points": 800,
+            "answer": "The Genie sings \"Friend Like Me\" in this film",
+            "question": "What is Aladdin?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"Remember Me\" from this Pixar film won the Oscar for Best Original Song",
+            "question": "What is Coco?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "MUSIC NOTATION",
+      "answer": "This vertical line on the staff marks the end of a measure",
+      "question": "What is a bar line?"
+    }
+  }
+}

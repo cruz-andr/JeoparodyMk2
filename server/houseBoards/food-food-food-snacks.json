@@ -1,0 +1,191 @@
+{
+  "title": "Food, Snacks and Sweets",
+  "description": "Easy food trivia: holiday fare, desserts, fruits and vegetables, foods around the world, fast-food chains and snacks. Adapted from a community-made game: https://jeopardylabs.com/print/food-food-food-1213",
+  "topic": "food-drink",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "FOOD FOR THE HOLIDAYS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The bird served at most American Thanksgiving dinners",
+            "question": "What is turkey?"
+          },
+          {
+            "points": 400,
+            "answer": "Grilled on the Fourth of July and served on a long bun with mustard or relish",
+            "question": "What are hot dogs?"
+          },
+          {
+            "points": 600,
+            "answer": "Trick-or-treaters collect bags of it on Halloween",
+            "question": "What is candy?"
+          },
+          {
+            "points": 800,
+            "answer": "Spiced Christmas cookies cut in the shape of a little person",
+            "question": "What are gingerbread men?"
+          },
+          {
+            "points": 1000,
+            "answer": "Potato pancakes fried in oil for Hanukkah",
+            "question": "What are latkes?"
+          }
+        ]
+      },
+      {
+        "name": "DESSERTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Baked, frosted and topped with candles on birthdays",
+            "question": "What is cake?"
+          },
+          {
+            "points": 400,
+            "answer": "A dessert with a pastry crust and a filling such as apple, pumpkin or cherry",
+            "question": "What is pie?"
+          },
+          {
+            "points": 600,
+            "answer": "Fudgy chocolate squares, often served warm with ice cream on top",
+            "question": "What are brownies?"
+          },
+          {
+            "points": 800,
+            "answer": "The Toll House Inn in Massachusetts made this baked treat famous in the 1930s",
+            "question": "What are chocolate chip cookies?"
+          },
+          {
+            "points": 1000,
+            "answer": "Italian dessert of coffee-soaked ladyfingers layered with mascarpone",
+            "question": "What is tiramisu?"
+          }
+        ]
+      },
+      {
+        "name": "FRUITS AND VEGETABLES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "An orange, crunchy root vegetable that rabbits are famous for",
+            "question": "What is a carrot?"
+          },
+          {
+            "points": 400,
+            "answer": "A tree fruit that comes in red, green and yellow varieties",
+            "question": "What is an apple?"
+          },
+          {
+            "points": 600,
+            "answer": "A long green vegetable sliced into salads, and the vegetable most pickles are made from",
+            "question": "What is a cucumber?"
+          },
+          {
+            "points": 800,
+            "answer": "A tropical fruit with spiky skin, sweet yellow flesh and a crown of leaves",
+            "question": "What is a pineapple?"
+          },
+          {
+            "points": 1000,
+            "answer": "A small red stone fruit; legend says young George Washington chopped down one of its trees",
+            "question": "What is a cherry?"
+          }
+        ]
+      },
+      {
+        "name": "FOODS AROUND THE WORLD",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Long, thin Italian pasta often served with meatballs",
+            "question": "What is spaghetti?"
+          },
+          {
+            "points": 400,
+            "answer": "A Mexican dish: a flour tortilla wrapped around rice, beans, meat and cheese",
+            "question": "What is a burrito?"
+          },
+          {
+            "points": 600,
+            "answer": "Japanese dish of vinegared rice with raw fish, often rolled in seaweed",
+            "question": "What is sushi?"
+          },
+          {
+            "points": 800,
+            "answer": "Greek street food of roasted meat and tzatziki wrapped in pita",
+            "question": "What is a gyro?"
+          },
+          {
+            "points": 1000,
+            "answer": "An unleavened flatbread served with many Indian and Pakistani dishes",
+            "question": "What is roti (chapati)?"
+          }
+        ]
+      },
+      {
+        "name": "FAST-FOOD CHAINS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Burger chain famous for its golden arches",
+            "question": "What is McDonald's?"
+          },
+          {
+            "points": 400,
+            "answer": "Tex-Mex chain selling Crunchwraps, Chalupas and Doritos Locos",
+            "question": "What is Taco Bell?"
+          },
+          {
+            "points": 600,
+            "answer": "Sandwich chain whose slogan was \"Eat Fresh\"",
+            "question": "What is Subway?"
+          },
+          {
+            "points": 800,
+            "answer": "Seattle coffee chain with a green mermaid logo",
+            "question": "What is Starbucks?"
+          },
+          {
+            "points": 1000,
+            "answer": "Soft-serve chain famous for the Blizzard, served upside down",
+            "question": "What is Dairy Queen?"
+          }
+        ]
+      },
+      {
+        "name": "NAME THAT SNACK",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Pepperidge Farm's orange cheese crackers, \"the snack that smiles back\"",
+            "question": "What are Goldfish?"
+          },
+          {
+            "points": 400,
+            "answer": "Thin slices of spud fried crisp and sold in bags",
+            "question": "What are potato chips?"
+          },
+          {
+            "points": 600,
+            "answer": "Kellogg's frosted pastries that you heat in the toaster",
+            "question": "What are Pop-Tarts?"
+          },
+          {
+            "points": 800,
+            "answer": "A chewy snack of pressed oats, honey and nuts",
+            "question": "What is a granola bar?"
+          },
+          {
+            "points": 1000,
+            "answer": "A salty baked snack twisted into a knot",
+            "question": "What is a pretzel?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "title": "Physics: Newton, Hooke and Halley",
+  "description": "A classroom physics board: Isaac Newton and his contemporaries Robert Hooke and Edmond Halley, plus force, motion and formulas. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/physics-basics",
+  "topic": "science",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "NEWTON",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The falling fruit that, in the famous story, got Newton thinking about gravity",
+            "question": "What is an apple?"
+          },
+          {
+            "points": 400,
+            "answer": "Newton developed this branch of math, around the same time as Leibniz",
+            "question": "What is calculus?"
+          },
+          {
+            "points": 600,
+            "answer": "Newton built the first practical telescope of this kind, using a mirror instead of lenses",
+            "question": "What is a reflecting telescope?"
+          },
+          {
+            "points": 800,
+            "answer": "The London church where Newton was buried in 1727",
+            "question": "What is Westminster Abbey?"
+          },
+          {
+            "points": 1000,
+            "answer": "Newton's 1687 masterwork, Philosophiae Naturalis ___ Mathematica",
+            "question": "What is Principia?"
+          }
+        ]
+      },
+      {
+        "name": "FORCE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A push or a pull that can make an object accelerate",
+            "question": "What is force?"
+          },
+          {
+            "points": 400,
+            "answer": "The SI unit of force, named for a famous physicist",
+            "question": "What is the newton?"
+          },
+          {
+            "points": 600,
+            "answer": "This device measures force by how far a spring stretches",
+            "question": "What is a spring scale (newton meter)?"
+          },
+          {
+            "points": 800,
+            "answer": "Near Earth's surface, the acceleration from this force is about 9.8 m/s²",
+            "question": "What is gravity?"
+          },
+          {
+            "points": 1000,
+            "answer": "The force that resists motion between two surfaces rubbing together",
+            "question": "What is friction?"
+          }
+        ]
+      },
+      {
+        "name": "MOTION",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The number of laws of motion Newton described",
+            "question": "What is 3?"
+          },
+          {
+            "points": 400,
+            "answer": "Newton's third law: for every action there is an equal and opposite one of these",
+            "question": "What is a reaction?"
+          },
+          {
+            "points": 600,
+            "answer": "The tendency of an object to resist changes to its motion",
+            "question": "What is inertia?"
+          },
+          {
+            "points": 800,
+            "answer": "Mass times velocity gives you this quantity",
+            "question": "What is momentum?"
+          },
+          {
+            "points": 1000,
+            "answer": "Speed in a given direction",
+            "question": "What is velocity?"
+          }
+        ]
+      },
+      {
+        "name": "FORMULAS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Newton's second law, written as a formula",
+            "question": "What is F = ma?"
+          },
+          {
+            "points": 400,
+            "answer": "The SI unit of speed or velocity",
+            "question": "What are meters per second (m/s)?"
+          },
+          {
+            "points": 600,
+            "answer": "Distance divided by time gives you this",
+            "question": "What is speed?"
+          },
+          {
+            "points": 800,
+            "answer": "The acceleration due to gravity at Earth's surface, in m/s²",
+            "question": "What is 9.8?"
+          },
+          {
+            "points": 1000,
+            "answer": "At a steady 60 miles per hour, the distance you travel in 1 minute",
+            "question": "What is 1 mile?"
+          }
+        ]
+      },
+      {
+        "name": "HALLEY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Halley's Comet returns about every this many years",
+            "question": "What is 76 (75 to 76)?"
+          },
+          {
+            "points": 400,
+            "answer": "Halley used Newton's laws to predict the comet would return in this year",
+            "question": "What is 1758?"
+          },
+          {
+            "points": 600,
+            "answer": "Halley paid to print the Principia because this scientific society had spent its money on a book about fish",
+            "question": "What is the Royal Society?"
+          },
+          {
+            "points": 800,
+            "answer": "Halley catalogued southern stars from this remote South Atlantic island",
+            "question": "What is St. Helena?"
+          },
+          {
+            "points": 1000,
+            "answer": "Halley's 1686 chart of the trade winds is often called the first of this kind of map",
+            "question": "What is a weather map (meteorological chart)?"
+          }
+        ]
+      },
+      {
+        "name": "HOOKE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Looking at cork in 1665, Hooke named these tiny compartments",
+            "question": "What are cells?"
+          },
+          {
+            "points": 400,
+            "answer": "Hooke's 1665 book Micrographia showed drawings of things seen through this instrument",
+            "question": "What is a microscope?"
+          },
+          {
+            "points": 600,
+            "answer": "Hooke's law says these stretchy devices extend in proportion to the force on them",
+            "question": "What are springs?"
+          },
+          {
+            "points": 800,
+            "answer": "Hooke built this device for Robert Boyle's experiments on air pressure",
+            "question": "What is an air pump?"
+          },
+          {
+            "points": 1000,
+            "answer": "Hooke clashed with Newton over this field, the study of light",
+            "question": "What is optics?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "MOTION",
+      "answer": "Speeding up, slowing down and changing direction are all forms of this",
+      "question": "What is acceleration?"
+    }
+  }
+}

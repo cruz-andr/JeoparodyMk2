@@ -1,0 +1,191 @@
+{
+  "title": "Biology EOC Review",
+  "description": "An end-of-course biology review: biomolecules, cells and organelles, photosynthesis and respiration, the cell cycle and a genetics grab bag. Adapted from a community-made game: https://jeopardylabs.com/print/biology-eoc-review-459",
+  "topic": "science",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "BIOMOLECULES & TRANSPORT",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "These are the building blocks of proteins",
+            "question": "What are amino acids?"
+          },
+          {
+            "points": 400,
+            "answer": "Plant cell walls are made of cellulose, a type of this macromolecule",
+            "question": "What is a carbohydrate?"
+          },
+          {
+            "points": 600,
+            "answer": "Moving molecules from low concentration to high concentration requires energy in this kind of cellular transport",
+            "question": "What is active transport?"
+          },
+          {
+            "points": 800,
+            "answer": "These lipid molecules make up most of the cell membrane",
+            "question": "What are phospholipids?"
+          },
+          {
+            "points": 1000,
+            "answer": "These proteins act as catalysts to speed up reactions, and their names usually end in \"-ase\"",
+            "question": "What are enzymes?"
+          }
+        ]
+      },
+      {
+        "name": "CELLS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This type of cell has no nucleus or membrane-bound organelles",
+            "question": "What is a prokaryotic cell?"
+          },
+          {
+            "points": 400,
+            "answer": "This type of cell has chloroplasts and a cell wall",
+            "question": "What is a plant cell?"
+          },
+          {
+            "points": 600,
+            "answer": "This organelle comes in rough and smooth forms; the rough one is studded with ribosomes",
+            "question": "What is the endoplasmic reticulum (ER)?"
+          },
+          {
+            "points": 800,
+            "answer": "The storage unit of the cell, very large in plants",
+            "question": "What is a vacuole?"
+          },
+          {
+            "points": 1000,
+            "answer": "This organelle uses digestive enzymes to break down worn-out organelles",
+            "question": "What is a lysosome?"
+          }
+        ]
+      },
+      {
+        "name": "PLANTS & ENERGY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The process by which plants and other autotrophs turn light energy into sugar",
+            "question": "What is photosynthesis?"
+          },
+          {
+            "points": 400,
+            "answer": "This process in the mitochondria uses oxygen to release energy from food",
+            "question": "What is cellular respiration?"
+          },
+          {
+            "points": 600,
+            "answer": "This molecule, the cell's energy currency, powers both photosynthesis and respiration",
+            "question": "What is ATP?"
+          },
+          {
+            "points": 800,
+            "answer": "Another name for the light-independent reactions, where carbon dioxide is fixed into sugar",
+            "question": "What is the Calvin cycle?"
+          },
+          {
+            "points": 1000,
+            "answer": "These reactions take place in the thylakoids of the chloroplast",
+            "question": "What are the light-dependent reactions?"
+          }
+        ]
+      },
+      {
+        "name": "THE CELL CYCLE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "An organism made of just one cell is described with this word",
+            "question": "What is unicellular?"
+          },
+          {
+            "points": 400,
+            "answer": "A cell spends about 90% of its life in this stage",
+            "question": "What is interphase?"
+          },
+          {
+            "points": 600,
+            "answer": "DNA condenses into these structures during cell division",
+            "question": "What are chromosomes?"
+          },
+          {
+            "points": 800,
+            "answer": "The region where sister chromatids are joined and spindle fibers attach",
+            "question": "What is the centromere?"
+          },
+          {
+            "points": 1000,
+            "answer": "DNA is copied during this phase of interphase",
+            "question": "What is the S phase?"
+          }
+        ]
+      },
+      {
+        "name": "ORGANELLES & ENERGY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This green pigment absorbs light energy for photosynthesis",
+            "question": "What is chlorophyll?"
+          },
+          {
+            "points": 400,
+            "answer": "This organelle builds proteins",
+            "question": "What is a ribosome?"
+          },
+          {
+            "points": 600,
+            "answer": "The \"powerhouse of the cell\", where cellular respiration makes most ATP",
+            "question": "What is the mitochondrion?"
+          },
+          {
+            "points": 800,
+            "answer": "This organelle packages proteins and ships them around the cell",
+            "question": "What is the Golgi apparatus?"
+          },
+          {
+            "points": 1000,
+            "answer": "Movement of particles across a membrane through a protein channel, using no energy",
+            "question": "What is facilitated diffusion?"
+          }
+        ]
+      },
+      {
+        "name": "HODGEPODGE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A genotype made of two identical alleles is described with this word",
+            "question": "What is homozygous?"
+          },
+          {
+            "points": 400,
+            "answer": "Movement of molecules from high concentration to low, with no energy needed",
+            "question": "What is diffusion?"
+          },
+          {
+            "points": 600,
+            "answer": "This final step of cell division splits the cytoplasm into two daughter cells",
+            "question": "What is cytokinesis?"
+          },
+          {
+            "points": 800,
+            "answer": "The monomers that make up DNA and RNA",
+            "question": "What are nucleotides?"
+          },
+          {
+            "points": 1000,
+            "answer": "The chance that a heterozygous father and a homozygous recessive mother have a homozygous recessive child",
+            "question": "What is 50%?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "title": "Avatar: The Last Airbender",
+  "description": "Thirty clues on Avatar: The Last Airbender: the four nations, Team Avatar, bending lore, Toph, the Earth Kingdom capital and the comics that continue the story. Adapted from a community-made game: https://jeopardylabs.com/print/bggs-jeopardy-games-avatar-the-last-airbender",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "THE FOUR NATIONS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Nicknamed \"the Dragon of the West\", this Fire Nation general is Zuko's uncle",
+            "question": "Who is Iroh?"
+          },
+          {
+            "points": 400,
+            "answer": "Divided into an Upper, Middle and Lower Ring, this Earth Kingdom capital means \"Impenetrable City\"",
+            "question": "What is Ba Sing Se?"
+          },
+          {
+            "points": 600,
+            "answer": "Monk Gyatso raised Aang at this mountaintop home",
+            "question": "What is the Southern Air Temple?"
+          },
+          {
+            "points": 800,
+            "answer": "Unlike its battered southern counterpart, this polar home of waterbenders is a thriving city of ice canals and a moonlit spirit oasis",
+            "question": "What is the Northern Water Tribe?"
+          },
+          {
+            "points": 1000,
+            "answer": "This Fire Lord, son of Sozin and father of Iroh and Ozai, gave his name to the great gates guarding the Fire Nation capital",
+            "question": "Who is Azulon?"
+          }
+        ]
+      },
+      {
+        "name": "TEAM AVATAR",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Sokka's weapon of choice, which famously keeps coming back",
+            "question": "What is a boomerang?"
+          },
+          {
+            "points": 400,
+            "answer": "Before joining Team Avatar, Toph fought in underground Earth Rumble tournaments under this stage name",
+            "question": "Who is the Blind Bandit?"
+          },
+          {
+            "points": 600,
+            "answer": "The White Lotus swordmaster who teaches Sokka to forge and wield his meteorite sword",
+            "question": "Who is Piandao?"
+          },
+          {
+            "points": 800,
+            "answer": "Katara and Sokka's grandmother, once engaged to Master Pakku",
+            "question": "Who is Gran Gran (Kanna)?"
+          },
+          {
+            "points": 1000,
+            "answer": "In the comic trilogy The Search, Zuko learns he has a young half-sister by this name",
+            "question": "Who is Kiyi?"
+          }
+        ]
+      },
+      {
+        "name": "MASTER THE ELEMENTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Born an Air Nomad, Aang had to learn water, then earth, and last this element",
+            "question": "What is fire?"
+          },
+          {
+            "points": 400,
+            "answer": "The original firebenders learned from these majestic creatures",
+            "question": "What are dragons?"
+          },
+          {
+            "points": 600,
+            "answer": "Waterbending is modeled on the flowing, circular moves of this Chinese martial art",
+            "question": "What is tai chi?"
+          },
+          {
+            "points": 800,
+            "answer": "During the Siege of the North, Zuko overpowers Katara at dawn, telling her she rose with the moon but he rises with this",
+            "question": "What is the sun?"
+          },
+          {
+            "points": 1000,
+            "answer": "Toph teaches Aang this earthbending idea of waiting and listening for the right moment to strike",
+            "question": "What is neutral jing?"
+          }
+        ]
+      },
+      {
+        "name": "TOPH",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Toph's mocking nickname for Aang, a dig at his light, evasive footwork",
+            "question": "What is Twinkle Toes?"
+          },
+          {
+            "points": 400,
+            "answer": "Though blind, Toph \"sees\" by feeling vibrations through the ground using this technique",
+            "question": "What is seismic sense?"
+          },
+          {
+            "points": 600,
+            "answer": "On Ember Island, Toph plays a fruit-headed dummy of Ozai and gives herself this villainous title",
+            "question": "Who is the Melon Lord?"
+          },
+          {
+            "points": 800,
+            "answer": "Toph is the first person ever to bend this element, which the Beifongs later make famous",
+            "question": "What is metal?"
+          },
+          {
+            "points": 1000,
+            "answer": "In The Promise, Ho Tun, Penga and this gloomy boy are the first students at Toph's metalbending academy",
+            "question": "Who is The Dark One?"
+          }
+        ]
+      },
+      {
+        "name": "INSIDE THE WALLS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Every guide in the Earth Kingdom capital seems to share this name and insist \"There is no war\"",
+            "question": "Who is Joo Dee?"
+          },
+          {
+            "points": 400,
+            "answer": "The Dai Li's scheming leader, who kept the Earth King ignorant of the war",
+            "question": "Who is Long Feng?"
+          },
+          {
+            "points": 600,
+            "answer": "Azula, Mai and Ty Lee sneak into the royal palace disguised as this elite fighting force, after defeating Suki",
+            "question": "Who are the Kyoshi Warriors?"
+          },
+          {
+            "points": 800,
+            "answer": "Azula strikes Aang with lightning in these glowing caverns beneath the city",
+            "question": "What are the Crystal Catacombs?"
+          },
+          {
+            "points": 1000,
+            "answer": "Earth King Kuei's beloved pet bear",
+            "question": "Who is Bosco?"
+          }
+        ]
+      },
+      {
+        "name": "ANYTHING AVATAR",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Team Avatar keeps wrecking one unlucky vendor's cart; name the leafy vegetable he sells",
+            "question": "What are cabbages?"
+          },
+          {
+            "points": 400,
+            "answer": "Azula's gloomy, knife-throwing friend, who later dates Zuko",
+            "question": "Who is Mai?"
+          },
+          {
+            "points": 600,
+            "answer": "Katara learns this dark technique from Hama: controlling the water inside a living body",
+            "question": "What is bloodbending?"
+          },
+          {
+            "points": 800,
+            "answer": "At the Eastern Air Temple, this spiritual teacher shows Aang how to open his seven chakras",
+            "question": "Who is Guru Pathik?"
+          },
+          {
+            "points": 1000,
+            "answer": "Aang earned his tattoos by mastering 35 of the 36 tiers of his element and inventing this new move",
+            "question": "What is the air scooter?"
+          }
+        ]
+      }
+    ]
+  }
+}

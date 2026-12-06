@@ -1,0 +1,196 @@
+{
+  "title": "Human Body Systems",
+  "description": "A classroom review of human anatomy: cells and tissues, muscles and bones, and the body's organ systems. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/m98n2pox4u",
+  "topic": "science",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "CELLS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A large oval structure in a cell that acts as the cell's control center",
+            "question": "What is the nucleus?"
+          },
+          {
+            "points": 400,
+            "answer": "A thick, clear, gel-like fluid that fills the cell",
+            "question": "What is cytoplasm?"
+          },
+          {
+            "points": 600,
+            "answer": "The outer border of an animal cell, which controls what passes in or out",
+            "question": "What is the cell membrane?"
+          },
+          {
+            "points": 800,
+            "answer": "A rigid layer around plant cells, but not animal cells, that protects and supports them",
+            "question": "What is the cell wall?"
+          },
+          {
+            "points": 1000,
+            "answer": "A sac in the cell that stores water, food or waste",
+            "question": "What is a vacuole?"
+          }
+        ]
+      },
+      {
+        "name": "LEVELS OF ORGANIZATION",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The basic unit of structure and function in living things",
+            "question": "What is a cell?"
+          },
+          {
+            "points": 400,
+            "answer": "A group of similar cells that do the same job",
+            "question": "What is a tissue?"
+          },
+          {
+            "points": 600,
+            "answer": "A structure made of different tissues, like the stomach, heart or brain",
+            "question": "What is an organ?"
+          },
+          {
+            "points": 800,
+            "answer": "The stomach, intestines and liver working together form this level",
+            "question": "What is an organ system?"
+          },
+          {
+            "points": 1000,
+            "answer": "The most complex level of organization: a whole living thing",
+            "question": "What is an organism?"
+          }
+        ]
+      },
+      {
+        "name": "TISSUES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This type of tissue contracts, or shortens, to produce movement",
+            "question": "What is muscle tissue?"
+          },
+          {
+            "points": 400,
+            "answer": "This type of tissue carries electrical messages between the brain and the rest of the body",
+            "question": "What is nervous tissue?"
+          },
+          {
+            "points": 600,
+            "answer": "Bone, fat and blood are all examples of this tissue type, which supports the body and holds it together",
+            "question": "What is connective tissue?"
+          },
+          {
+            "points": 800,
+            "answer": "This type of tissue covers the body's surfaces, inside and out",
+            "question": "What is epithelial tissue?"
+          },
+          {
+            "points": 1000,
+            "answer": "The cells that make up nervous tissue",
+            "question": "What are neurons?"
+          }
+        ]
+      },
+      {
+        "name": "MUSCLES AND BONES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "These muscles are attached to bones and pull on them to move the body",
+            "question": "What are skeletal muscles?"
+          },
+          {
+            "points": 400,
+            "answer": "A place where two bones meet, like the elbow or shoulder",
+            "question": "What is a joint?"
+          },
+          {
+            "points": 600,
+            "answer": "This type of muscle is found only in the heart",
+            "question": "What is cardiac muscle?"
+          },
+          {
+            "points": 800,
+            "answer": "This type of muscle squeezes food through the digestive system",
+            "question": "What is smooth muscle?"
+          },
+          {
+            "points": 1000,
+            "answer": "This dome-shaped muscle under the lungs contracts to pull air in",
+            "question": "What is the diaphragm?"
+          }
+        ]
+      },
+      {
+        "name": "ORGAN SYSTEMS (STRUCTURES)",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This system includes the esophagus, stomach, intestines, liver and pancreas",
+            "question": "What is the digestive system?"
+          },
+          {
+            "points": 400,
+            "answer": "This system includes the brain, spinal cord and nerves",
+            "question": "What is the nervous system?"
+          },
+          {
+            "points": 600,
+            "answer": "This system includes the heart, blood and blood vessels",
+            "question": "What is the circulatory system?"
+          },
+          {
+            "points": 800,
+            "answer": "This system includes the nose, trachea, bronchi and lungs",
+            "question": "What is the respiratory system?"
+          },
+          {
+            "points": 1000,
+            "answer": "This system includes the kidneys, ureters, bladder and urethra",
+            "question": "What is the excretory system (urinary system)?"
+          }
+        ]
+      },
+      {
+        "name": "ORGAN SYSTEMS (FUNCTIONS)",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "About 206 bones in an adult support the body and protect its organs in this system",
+            "question": "What is the skeletal system?"
+          },
+          {
+            "points": 400,
+            "answer": "This system includes the biceps, triceps and quadriceps",
+            "question": "What is the muscular system?"
+          },
+          {
+            "points": 600,
+            "answer": "White blood cells and lymph nodes fight infection in this system",
+            "question": "What is the immune system?"
+          },
+          {
+            "points": 800,
+            "answer": "Glands such as the thyroid and pituitary release hormones in this system",
+            "question": "What is the endocrine system?"
+          },
+          {
+            "points": 1000,
+            "answer": "Skin, hair and nails make up this system",
+            "question": "What is the integumentary system?"
+          }
+        ]
+      }
+    ],
+    "finalJeopardy": {
+      "category": "HUMAN BODY",
+      "answer": "The longest and strongest bone in the human body, in the thigh",
+      "question": "What is the femur?"
+    }
+  }
+}

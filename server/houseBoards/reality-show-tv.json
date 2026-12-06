@@ -1,0 +1,191 @@
+{
+  "title": "Reality TV",
+  "description": "A reality-TV board: name the show, famous hosts and judges, streaming hits, catchphrases, throwback TV and which channel airs what. Adapted from a community-made game: https://jeopardylabs.com/print/reality-show-tv-10",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "NAME THAT SHOW",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Teams of two travel around the world, facing Roadblocks, Detours and a Pit Stop at the end of each leg",
+            "question": "What is The Amazing Race?"
+          },
+          {
+            "points": 400,
+            "answer": "Houseguests live together under constant camera watch, voting each other out week by week",
+            "question": "What is Big Brother?"
+          },
+          {
+            "points": 600,
+            "answer": "Snooki, The Situation and friends spend their summers in Seaside Heights",
+            "question": "What is Jersey Shore?"
+          },
+          {
+            "points": 800,
+            "answer": "Contestants face physical stunts and eat gross things to confront their fears",
+            "question": "What is Fear Factor?"
+          },
+          {
+            "points": 1000,
+            "answer": "Company executives put on disguises to work alongside their own employees",
+            "question": "What is Undercover Boss?"
+          }
+        ]
+      },
+      {
+        "name": "HOSTS AND JUDGES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This judge is known for blunt critiques on American Idol, The X Factor and Britain's Got Talent",
+            "question": "Who is Simon Cowell?"
+          },
+          {
+            "points": 400,
+            "answer": "He hosted the quiz show Jeopardy! from 1984 until 2020",
+            "question": "Who is Alex Trebek?"
+          },
+          {
+            "points": 600,
+            "answer": "This supermodel created and hosts America's Next Top Model",
+            "question": "Who is Tyra Banks?"
+          },
+          {
+            "points": 800,
+            "answer": "This short-tempered chef runs the kitchen on Hell's Kitchen",
+            "question": "Who is Gordon Ramsay?"
+          },
+          {
+            "points": 1000,
+            "answer": "He hosted The Bachelor from its 2002 debut until 2021",
+            "question": "Who is Chris Harrison?"
+          }
+        ]
+      },
+      {
+        "name": "STREAMING REALITY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Amateurs compete in a tent in the English countryside, with Signature, Technical and Showstopper challenges",
+            "question": "What is The Great British Baking Show (Bake Off)?"
+          },
+          {
+            "points": 400,
+            "answer": "Singles date in pods, talking through a wall, and get engaged before meeting face to face",
+            "question": "What is Love Is Blind?"
+          },
+          {
+            "points": 600,
+            "answer": "Agents at The Oppenheim Group sell luxury homes in Los Angeles, with plenty of drama",
+            "question": "What is Selling Sunset?"
+          },
+          {
+            "points": 800,
+            "answer": "Amateur bakers try to recreate elaborate desserts for a $10,000 prize, usually failing hilariously",
+            "question": "What is Nailed It?"
+          },
+          {
+            "points": 1000,
+            "answer": "Cardi B, Chance the Rapper and T.I. judge this Netflix rap competition",
+            "question": "What is Rhythm + Flow?"
+          }
+        ]
+      },
+      {
+        "name": "CATCHPHRASES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "\"The tribe has spoken\"",
+            "question": "What is Survivor?"
+          },
+          {
+            "points": 400,
+            "answer": "\"You're fired!\"",
+            "question": "What is The Apprentice?"
+          },
+          {
+            "points": 600,
+            "answer": "\"Is that your final answer?\"",
+            "question": "What is Who Wants to Be a Millionaire?"
+          },
+          {
+            "points": 800,
+            "answer": "\"Make it work!\"",
+            "question": "What is Project Runway?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"Will you accept this rose?\"",
+            "question": "What is The Bachelor?"
+          }
+        ]
+      },
+      {
+        "name": "THROWBACK TV",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Ashton Kutcher pranked celebrities on hidden camera in this MTV show",
+            "question": "What is Punk'd?"
+          },
+          {
+            "points": 400,
+            "answer": "Camera crews ride along with police officers on patrol in this long-running series",
+            "question": "What is Cops?"
+          },
+          {
+            "points": 600,
+            "answer": "John Walsh hosted this show of crime reenactments, with a hotline for viewer tips",
+            "question": "What is America's Most Wanted?"
+          },
+          {
+            "points": 800,
+            "answer": "This HBO series used hidden cameras to capture conversations with passengers in a cab",
+            "question": "What is Taxicab Confessions?"
+          },
+          {
+            "points": 1000,
+            "answer": "This syndicated 1996 to 2001 series showed rescues, stunts and accidents caught on amateur video",
+            "question": "What is Real TV?"
+          }
+        ]
+      },
+      {
+        "name": "CHANNEL SURFING",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The network behind 90 Day Fiancé",
+            "question": "What is TLC?"
+          },
+          {
+            "points": 400,
+            "answer": "The network that made Teen Mom",
+            "question": "What is MTV?"
+          },
+          {
+            "points": 600,
+            "answer": "The network behind Property Brothers",
+            "question": "What is HGTV?"
+          },
+          {
+            "points": 800,
+            "answer": "The network behind the plastic-surgery series Botched",
+            "question": "What is E!?"
+          },
+          {
+            "points": 1000,
+            "answer": "Adam Richman took on giant eating challenges in Man v. Food on this network",
+            "question": "What is the Travel Channel?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "title": "Everyday Idioms",
+  "description": "Fill in the missing word of thirty everyday idioms about houses, colors, the body, food, money and more. Adapted from a community-made game: https://jeopardylabs.com/print/idiom-review-30",
+  "topic": "wordplay",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "HOUSE IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A spooky home full of ghosts is a ___ house",
+            "question": "What is haunted?"
+          },
+          {
+            "points": 400,
+            "answer": "Free, paid for by the restaurant: \"on the ___\"",
+            "question": "What is house?"
+          },
+          {
+            "points": 600,
+            "answer": "To eat a huge amount of someone's food: to eat them out of house and ___",
+            "question": "What is home?"
+          },
+          {
+            "points": 800,
+            "answer": "To become friends quickly: to get on like a house on ___",
+            "question": "What is fire?"
+          },
+          {
+            "points": 1000,
+            "answer": "A plan so shaky it could collapse at any moment: a house of ___",
+            "question": "What are cards?"
+          }
+        ]
+      },
+      {
+        "name": "COLOR IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Very jealous: ___ with envy",
+            "question": "What is green?"
+          },
+          {
+            "points": 400,
+            "answer": "A small, harmless lie told to be polite: a ___ lie",
+            "question": "What is white?"
+          },
+          {
+            "points": 600,
+            "answer": "A notice that you've been fired: a ___ slip",
+            "question": "What is pink?"
+          },
+          {
+            "points": 800,
+            "answer": "An overnight flight: a ___-eye",
+            "question": "What is red?"
+          },
+          {
+            "points": 1000,
+            "answer": "Something that happens very rarely happens once in a ___ moon",
+            "question": "What is blue?"
+          }
+        ]
+      },
+      {
+        "name": "BODY IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Listening carefully: \"I'm all ___\"",
+            "question": "What are ears?"
+          },
+          {
+            "points": 400,
+            "answer": "Very expensive: it costs an ___ and a leg",
+            "question": "What is arm?"
+          },
+          {
+            "points": 600,
+            "answer": "Sensible and smart: has a good ___ on their shoulders",
+            "question": "What is head?"
+          },
+          {
+            "points": 800,
+            "answer": "An annoying person: a pain in the ___",
+            "question": "What is neck?"
+          },
+          {
+            "points": 1000,
+            "answer": "What actors say instead of \"Good luck\": break a ___",
+            "question": "What is leg?"
+          }
+        ]
+      },
+      {
+        "name": "FOOD IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A lazy person who watches lots of TV: a couch ___",
+            "question": "What is potato?"
+          },
+          {
+            "points": 400,
+            "answer": "To earn the family's income: to bring home the ___",
+            "question": "What is bacon?"
+          },
+          {
+            "points": 600,
+            "answer": "An important person: a big ___",
+            "question": "What is cheese?"
+          },
+          {
+            "points": 800,
+            "answer": "Pregnant: she has a ___ in the oven",
+            "question": "What is bun?"
+          },
+          {
+            "points": 1000,
+            "answer": "To have more important things to do: to have bigger ___ to fry",
+            "question": "What is fish?"
+          }
+        ]
+      },
+      {
+        "name": "MONEY IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "To feel great: to feel like a ___ bucks",
+            "question": "What is million?"
+          },
+          {
+            "points": 400,
+            "answer": "To split the bill: to go ___",
+            "question": "What is Dutch?"
+          },
+          {
+            "points": 600,
+            "answer": "Offering your opinion: \"That's my two ___\"",
+            "question": "What is cents?"
+          },
+          {
+            "points": 800,
+            "answer": "Having just enough money to get by: living hand to ___",
+            "question": "What is mouth?"
+          },
+          {
+            "points": 1000,
+            "answer": "To contribute money to a shared cost: to ___ in",
+            "question": "What is chip?"
+          }
+        ]
+      },
+      {
+        "name": "GENERAL IDIOMS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "To work very hard: to work like a ___",
+            "question": "What is dog?"
+          },
+          {
+            "points": 400,
+            "answer": "To start something: to get the ___ rolling",
+            "question": "What is ball?"
+          },
+          {
+            "points": 600,
+            "answer": "To study hard: to hit the ___",
+            "question": "What are books?"
+          },
+          {
+            "points": 800,
+            "answer": "To keep a promise: to keep your ___",
+            "question": "What is word?"
+          },
+          {
+            "points": 1000,
+            "answer": "To reveal a secret by accident: to let the cat out of the ___",
+            "question": "What is bag?"
+          }
+        ]
+      }
+    ]
+  }
+}

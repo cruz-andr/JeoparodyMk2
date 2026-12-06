@@ -1,0 +1,191 @@
+{
+  "title": "Spider-Man: Into the Spider-Verse",
+  "description": "Clues on Spider-Man: Into the Spider-Verse: Miles Morales, the Spider-Gang, the villains and the collider. Adapted from community-made games: https://www.playfactile.com/jeopardy/preview/intothespiderverse and https://jeopardylabs.com/print/the-ultimate-marvel-jeopardy",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "REAL NAMES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The tired, older Spider-Man from another universe who mentors Miles",
+            "question": "Who is Peter B. Parker?"
+          },
+          {
+            "points": 400,
+            "answer": "Miles's cool uncle",
+            "question": "Who is Aaron Davis?"
+          },
+          {
+            "points": 600,
+            "answer": "Miles's dad, a police officer",
+            "question": "Who is Jefferson Davis?"
+          },
+          {
+            "points": 800,
+            "answer": "Spider-Ham's real name",
+            "question": "Who is Peter Porker?"
+          },
+          {
+            "points": 1000,
+            "answer": "The real name of Spider-Man 2099, seen in the post-credits scene",
+            "question": "Who is Miguel O'Hara?"
+          }
+        ]
+      },
+      {
+        "name": "VILLAINS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The villain name of Wilson Fisk, who builds the collider",
+            "question": "Who is Kingpin?"
+          },
+          {
+            "points": 400,
+            "answer": "The masked identity of Miles's uncle Aaron",
+            "question": "Who is the Prowler?"
+          },
+          {
+            "points": 600,
+            "answer": "The villain name of scientist Olivia Octavius",
+            "question": "Who is Doc Ock (Doctor Octopus)?"
+          },
+          {
+            "points": 800,
+            "answer": "The tail-stinging enforcer, called Mac Gargan in the comics",
+            "question": "Who is the Scorpion?"
+          },
+          {
+            "points": 1000,
+            "answer": "Fisk's pale, hulking henchman, called Lonnie Lincoln in the comics",
+            "question": "Who is Tombstone?"
+          }
+        ]
+      },
+      {
+        "name": "THE SPIDER-GANG",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Gwen Stacy's hero name in her own universe",
+            "question": "What is Spider-Woman?"
+          },
+          {
+            "points": 400,
+            "answer": "The black-and-white hero from 1933, voiced by Nicolas Cage",
+            "question": "Who is Spider-Man Noir?"
+          },
+          {
+            "points": 600,
+            "answer": "The animal Spider-Ham is a cartoon version of",
+            "question": "What is a pig?"
+          },
+          {
+            "points": 800,
+            "answer": "The name of Peni Parker's spider-robot",
+            "question": "What is SP//dr?"
+          },
+          {
+            "points": 1000,
+            "answer": "The comedian who voices Spider-Ham",
+            "question": "Who is John Mulaney?"
+          }
+        ]
+      },
+      {
+        "name": "MILES MORALES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The New York borough where Miles lives",
+            "question": "What is Brooklyn?"
+          },
+          {
+            "points": 400,
+            "answer": "The elite boarding school Miles attends",
+            "question": "What is Visions Academy?"
+          },
+          {
+            "points": 600,
+            "answer": "The art Miles paints on walls with his uncle",
+            "question": "What is graffiti?"
+          },
+          {
+            "points": 800,
+            "answer": "Miles's electric attack that stuns whoever he touches",
+            "question": "What is the venom strike (venom blast)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Miles's other unique power: blending into his surroundings",
+            "question": "What is camouflage (invisibility)?"
+          }
+        ]
+      },
+      {
+        "name": "THE MOVIE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Kingpin builds this huge machine to reach other dimensions",
+            "question": "What is the super collider (particle collider)?"
+          },
+          {
+            "points": 400,
+            "answer": "Gwen plays drums in this band, named after another Spider-Man character",
+            "question": "What are the Mary Janes?"
+          },
+          {
+            "points": 600,
+            "answer": "Miles sings along to this Post Malone and Swae Lee song in his first scene",
+            "question": "What is \"Sunflower\"?"
+          },
+          {
+            "points": 800,
+            "answer": "The film won this Academy Award in 2019",
+            "question": "What is Best Animated Feature?"
+          },
+          {
+            "points": 1000,
+            "answer": "Kingpin wants to bring back his wife Vanessa and this son",
+            "question": "Who is Richard?"
+          }
+        ]
+      },
+      {
+        "name": "VOICE CAST",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He voices Miles Morales",
+            "question": "Who is Shameik Moore?"
+          },
+          {
+            "points": 400,
+            "answer": "She voices Gwen Stacy",
+            "question": "Who is Hailee Steinfeld?"
+          },
+          {
+            "points": 600,
+            "answer": "He voices Peter B. Parker",
+            "question": "Who is Jake Johnson?"
+          },
+          {
+            "points": 800,
+            "answer": "She voices Aunt May",
+            "question": "Who is Lily Tomlin?"
+          },
+          {
+            "points": 1000,
+            "answer": "He voices Kingpin",
+            "question": "Who is Liev Schreiber?"
+          }
+        ]
+      }
+    ]
+  }
+}

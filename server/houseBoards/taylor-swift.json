@@ -1,0 +1,71 @@
+{
+  "title": "Taylor Swift",
+  "description": "Song facts, albums, the Eras Tour, exes and feuds, trivia and collabs, re-priced into a full board from a JeopardyLabs author's Swiftie game. Adapted from a community-made game: https://jeopardylabs.com/print/taylor-swift-2814",
+  "topic": "music",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "SONG FACTS",
+        "questions": [
+          { "points": 200, "answer": "This Life of a Showgirl song is named for a man-made version of Travis Kelce's birthstone", "question": "What is Opalite?" },
+          { "points": 400, "answer": "Taylor wrote this 2026 song for Toy Story 5, inspired by the cowgirl Jessie", "question": "What is I Knew It, I Knew You?" },
+          { "points": 600, "answer": "Taylor changed a line in this Speak Now song for its 2023 Taylor's Version", "question": "What is Better Than Revenge?" },
+          { "points": 800, "answer": "This song, a thank-you to her band and fans, closes the standard edition of Speak Now", "question": "What is Long Live?" },
+          { "points": 1000, "answer": "This Midnights bonus track was first sold only on a Target-exclusive edition of the album", "question": "What is Hits Different?" }
+        ]
+      },
+      {
+        "name": "ALBUMS",
+        "questions": [
+          { "points": 200, "answer": "This album contains the song \"You're On Your Own, Kid\"", "question": "What is Midnights?" },
+          { "points": 400, "answer": "Taylor's first surprise-drop album, released in July 2020", "question": "What is folklore?" },
+          { "points": 600, "answer": "Taylor announced this album while accepting a Grammy in 2024", "question": "What is The Tortured Poets Department?" },
+          { "points": 800, "answer": "Taylor's first album to win a Grammy; it also won Album of the Year", "question": "What is Fearless?" },
+          { "points": 1000, "answer": "Taylor wrote every song on this 2010 album by herself", "question": "What is Speak Now?" }
+        ]
+      },
+      {
+        "name": "THE ERAS TOUR",
+        "questions": [
+          { "points": 200, "answer": "This era opens the Eras Tour show", "question": "What is Lover?" },
+          { "points": 400, "answer": "The Eras Tour ended in December 2024 in this Canadian city", "question": "What is Vancouver?" },
+          { "points": 600, "answer": "These were the colors of Taylor's sparkly snake bodysuit in the Reputation set", "question": "What are red and black?" },
+          { "points": 800, "answer": "When The Tortured Poets Department joined the show in 2024, evermore was merged into this album's era", "question": "What is folklore?" },
+          { "points": 1000, "answer": "The only Speak Now song on the tour's main set list", "question": "What is Enchanted?" }
+        ]
+      },
+      {
+        "name": "EXES AND FEUDS",
+        "questions": [
+          { "points": 200, "answer": "This actor is widely believed to have inspired \"All Too Well\"", "question": "Who is Jake Gyllenhaal?" },
+          { "points": 400, "answer": "In 2016 she posted edited clips of a phone call between Taylor and Kanye West", "question": "Who is Kim Kardashian?" },
+          { "points": 600, "answer": "This frontman of The 1975 is widely linked to Tortured Poets songs like \"Fortnight\" and \"Down Bad\"", "question": "Who is Matty Healy?" },
+          { "points": 800, "answer": "Taylor released five original albums while dating this British actor, from 2016 to 2023", "question": "Who is Joe Alwyn?" },
+          { "points": 1000, "answer": "This Big Machine Records founder sold the label, and Taylor's masters with it, to Scooter Braun's company in 2019", "question": "Who is Scott Borchetta?" }
+        ]
+      },
+      {
+        "name": "TAYLOR TRIVIA",
+        "questions": [
+          { "points": 200, "answer": "Taylor was born in this state", "question": "What is Pennsylvania?" },
+          { "points": 400, "answer": "This 2026 single from The Life of a Showgirl: The Encore debuted at No. 1 on the Billboard Hot 100", "question": "What is Patient Zero?" },
+          { "points": 600, "answer": "Taylor and Travis gave about this much to more than 20 charities in the days before their 2026 wedding", "question": "What is $26 million?" },
+          { "points": 800, "answer": "The Nashville venue where Scott Borchetta first saw Taylor perform", "question": "What is the Bluebird Cafe?" },
+          { "points": 1000, "answer": "Born on December 13, Taylor has this astrological sign", "question": "What is Sagittarius?" }
+        ]
+      },
+      {
+        "name": "COLLABS",
+        "questions": [
+          { "points": 200, "answer": "This former Eras Tour opener sings on the title track of The Life of a Showgirl", "question": "Who is Sabrina Carpenter?" },
+          { "points": 400, "answer": "This red-haired Brit duets with Taylor on \"Everything Has Changed\" and \"End Game\"", "question": "Who is Ed Sheeran?" },
+          { "points": 600, "answer": "In the \"Fortnight\" video, Taylor trades looks over a typewriter with this singer", "question": "Who is Post Malone?" },
+          { "points": 800, "answer": "Taylor duets with this indie band on \"exile,\" track 4 of folklore", "question": "Who is Bon Iver?" },
+          { "points": 1000, "answer": "This singer, married to a Louisiana airboat captain, joins Taylor on \"Snow on the Beach\"", "question": "Who is Lana Del Rey?" }
+        ]
+      }
+    ]
+  }
+}

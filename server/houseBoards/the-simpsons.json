@@ -1,0 +1,191 @@
+{
+  "title": "The Simpsons: Seasons 2-14",
+  "description": "Springfield places, episode titles, who-said-its, family lore, guest stars and deep cuts from a JeopardyLabs author's Simpsons board. Adapted from a community-made game: https://jeopardylabs.com/print/the-simpsons-seasons-2-14",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "AROUND SPRINGFIELD",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This giant doughnut-holding statue comes to life in \"Treehouse of Horror VI\"",
+            "question": "Who is Lard Lad?"
+          },
+          {
+            "points": 400,
+            "answer": "The bowling alley owned by Al, uncle of Moe's most loyal barfly, where Marge meets the smooth instructor Jacques in \"Life on the Fast Lane\"",
+            "question": "What is Barney's Bowlarama?"
+          },
+          {
+            "points": 600,
+            "answer": "The full name of Comic Book Guy's store",
+            "question": "What is The Android's Dungeon & Baseball Card Shop?"
+          },
+          {
+            "points": 800,
+            "answer": "Ned Flanders' failing store for left-handed people",
+            "question": "What is the Leftorium?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"A noble spirit embiggens the smallest man\" is the motto of this town founder",
+            "question": "Who is Jebediah Springfield?"
+          }
+        ]
+      },
+      {
+        "name": "NAME THAT EPISODE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Homer buys a snowplow and starts a business, until Barney launches a rival one",
+            "question": "What is \"Mr. Plow\"?"
+          },
+          {
+            "points": 400,
+            "answer": "Moe steals Homer's cough-syrup cocktail recipe",
+            "question": "What is \"Flaming Moe's\"?"
+          },
+          {
+            "points": 600,
+            "answer": "Homer becomes union president because Lisa needs braces",
+            "question": "What is \"Last Exit to Springfield\"?"
+          },
+          {
+            "points": 800,
+            "answer": "Frank Grimes can't stand Homer and meets a shocking end",
+            "question": "What is \"Homer's Enemy\"?"
+          },
+          {
+            "points": 1000,
+            "answer": "This Season 7 episode weaves together a string of vignettes, including \"Steamed Hams\"",
+            "question": "What is \"22 Short Films About Springfield\"?"
+          }
+        ]
+      },
+      {
+        "name": "WHO SAID IT?",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "\"I am so smart! S-M-R-T!\"",
+            "question": "Who is Homer Simpson?"
+          },
+          {
+            "points": 400,
+            "answer": "\"Ay, caramba!\"",
+            "question": "Who is Bart Simpson?"
+          },
+          {
+            "points": 600,
+            "answer": "\"Worst. Episode. Ever.\"",
+            "question": "Who is Comic Book Guy?"
+          },
+          {
+            "points": 800,
+            "answer": "Superintendent Chalmers asks, \"Aurora borealis? At this time of year...localized entirely within your kitchen?\" and this person answers \"Yes.\"",
+            "question": "Who is Principal Skinner?"
+          },
+          {
+            "points": 1000,
+            "answer": "\"That's a paddlin',\" said as a substitute teacher during a teachers' strike",
+            "question": "Who is Jasper?"
+          }
+        ]
+      },
+      {
+        "name": "FAMILY DETAILS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Homer's middle name",
+            "question": "What is Jay?"
+          },
+          {
+            "points": 400,
+            "answer": "Marge's maiden name",
+            "question": "What is Bouvier?"
+          },
+          {
+            "points": 600,
+            "answer": "Grampa's World War II squad, which ends up fighting over a stash of stolen paintings",
+            "question": "What are the Flying Hellfish?"
+          },
+          {
+            "points": 800,
+            "answer": "The disastrous car Herb lets his long-lost brother design, which bankrupts his company",
+            "question": "What is \"The Homer\"?"
+          },
+          {
+            "points": 1000,
+            "answer": "The first name of Marge's mother",
+            "question": "Who is Jacqueline?"
+          }
+        ]
+      },
+      {
+        "name": "GUEST STARS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This actor voiced both Troy McClure and Lionel Hutz",
+            "question": "Who is Phil Hartman?"
+          },
+          {
+            "points": 400,
+            "answer": "In \"Homer at the Bat,\" Mr. Burns sends Homer in to pinch-hit for this ringer, who had already hit nine home runs",
+            "question": "Who is Darryl Strawberry?"
+          },
+          {
+            "points": 600,
+            "answer": "Homer joins this music festival as a human cannonball and meets the Smashing Pumpkins and Cypress Hill",
+            "question": "What is Hullabalooza?"
+          },
+          {
+            "points": 800,
+            "answer": "This Frasier actor voiced Sideshow Bob's brother, Cecil",
+            "question": "Who is David Hyde Pierce?"
+          },
+          {
+            "points": 1000,
+            "answer": "Leonard Nimoy hosts this Season 8 episode that parodies Mulder and Scully's TV series",
+            "question": "What is \"The Springfield Files\"?"
+          }
+        ]
+      },
+      {
+        "name": "DEEP CUTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In \"HOMR,\" doctors find this object stuck in Homer's brain",
+            "question": "What is a crayon?"
+          },
+          {
+            "points": 400,
+            "answer": "Mr. Burns' long-lost childhood teddy bear",
+            "question": "Who is Bobo?"
+          },
+          {
+            "points": 600,
+            "answer": "The home planet of Kang and Kodos",
+            "question": "What is Rigel 7?"
+          },
+          {
+            "points": 800,
+            "answer": "The man who runs Itchy & Scratchy Studios",
+            "question": "Who is Roger Meyers Jr.?"
+          },
+          {
+            "points": 1000,
+            "answer": "The company run by supervillain Hank Scorpio",
+            "question": "What is the Globex Corporation?"
+          }
+        ]
+      }
+    ]
+  }
+}

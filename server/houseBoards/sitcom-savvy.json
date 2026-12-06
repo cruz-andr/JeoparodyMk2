@@ -1,0 +1,191 @@
+{
+  "title": "Sitcom Savvy",
+  "description": "Six sitcoms, five clues each: Friends, Psych, The Office, Brooklyn Nine-Nine, Parks and Recreation and Community. Adapted from a community-made game: https://jeopardylabs.com/print/sitcom-savvy",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "FRIENDS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The year Friends premiered on NBC",
+            "question": "What is 1994?"
+          },
+          {
+            "points": 400,
+            "answer": "The name of Ross and Rachel's daughter",
+            "question": "Who is Emma?"
+          },
+          {
+            "points": 600,
+            "answer": "The number of sisters Joey has",
+            "question": "What is 7?"
+          },
+          {
+            "points": 800,
+            "answer": "In \"The One with the Jellyfish\", he pees on Monica's jellyfish sting",
+            "question": "Who is Chandler?"
+          },
+          {
+            "points": 1000,
+            "answer": "The name of Rachel's hairless Sphynx cat",
+            "question": "Who is Mrs. Whiskerson?"
+          }
+        ]
+      },
+      {
+        "name": "PSYCH",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The California city where Psych takes place",
+            "question": "What is Santa Barbara?"
+          },
+          {
+            "points": 400,
+            "answer": "The fruit hidden in nearly every episode of Psych",
+            "question": "What is a pineapple?"
+          },
+          {
+            "points": 600,
+            "answer": "Shawn's father, a retired police detective",
+            "question": "Who is Henry Spencer?"
+          },
+          {
+            "points": 800,
+            "answer": "Gus's day job when he isn't helping Shawn solve crimes",
+            "question": "What is a pharmaceutical sales rep?"
+          },
+          {
+            "points": 1000,
+            "answer": "The nickname of Gus's little blue company car",
+            "question": "What is the Blueberry?"
+          }
+        ]
+      },
+      {
+        "name": "THE OFFICE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This temp starts his first day at Dunder Mifflin in the pilot",
+            "question": "Who is Ryan?"
+          },
+          {
+            "points": 400,
+            "answer": "The crop grown on Dwight's family farm",
+            "question": "What are beets?"
+          },
+          {
+            "points": 600,
+            "answer": "Scranton, Pennsylvania's nickname, thanks to its early trolley system",
+            "question": "What is the Electric City?"
+          },
+          {
+            "points": 800,
+            "answer": "The name of Angela's cat that Dwight puts in the freezer",
+            "question": "Who is Sprinkles?"
+          },
+          {
+            "points": 1000,
+            "answer": "Michael's homemade action movie starring Agent Michael Scarn",
+            "question": "What is Threat Level Midnight?"
+          }
+        ]
+      },
+      {
+        "name": "BROOKLYN NINE-NINE",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The name of Captain Holt's beloved corgi",
+            "question": "Who is Cheddar?"
+          },
+          {
+            "points": 400,
+            "answer": "The yearly contest the squad holds every October 31st to crown an \"amazing detective/genius\"",
+            "question": "What is the Halloween Heist?"
+          },
+          {
+            "points": 600,
+            "answer": "Jake's favorite movie, starring Bruce Willis as John McClane",
+            "question": "What is Die Hard?"
+          },
+          {
+            "points": 800,
+            "answer": "Captain Holt's husband, a classics professor",
+            "question": "Who is Kevin (Cozner)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Jake's friendly nemesis, the car thief known as the Pontiac Bandit",
+            "question": "Who is Doug Judy?"
+          }
+        ]
+      },
+      {
+        "name": "PARKS AND REC",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The state where the town of Pawnee is located",
+            "question": "What is Indiana?"
+          },
+          {
+            "points": 400,
+            "answer": "Ann's boyfriend Andy falls into this behind her house in the first episode",
+            "question": "What is the pit?"
+          },
+          {
+            "points": 600,
+            "answer": "Andy sings \"5,000 Candles in the Wind\" at the memorial for this miniature horse",
+            "question": "Who is Li'l Sebastian?"
+          },
+          {
+            "points": 800,
+            "answer": "This First Lady gave Leslie a pep talk in the season 6 finale",
+            "question": "Who is Michelle Obama?"
+          },
+          {
+            "points": 1000,
+            "answer": "The fantasy board game Ben invents while he is out of work",
+            "question": "What is The Cones of Dunshire?"
+          }
+        ]
+      },
+      {
+        "name": "COMMUNITY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Colorado community college where the study group meets",
+            "question": "What is Greendale?"
+          },
+          {
+            "points": 400,
+            "answer": "Greendale's costume-loving head administrator",
+            "question": "Who is Dean Pelton?"
+          },
+          {
+            "points": 600,
+            "answer": "This study group member confesses to cheating on a Spanish test in season 1",
+            "question": "Who is Britta?"
+          },
+          {
+            "points": 800,
+            "answer": "The number of ex-wives Pierce Hawthorne has",
+            "question": "What is 7?"
+          },
+          {
+            "points": 1000,
+            "answer": "The '80s instrument Señor Chang shreds on in a solo",
+            "question": "What is a keytar?"
+          }
+        ]
+      }
+    ]
+  }
+}
