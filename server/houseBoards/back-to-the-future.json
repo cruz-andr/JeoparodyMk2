@@ -1,0 +1,191 @@
+{
+  "title": "Back to the Future",
+  "description": "Doc, the DeLorean and Hill Valley: thirty clues on the Back to the Future trilogy, from Twin Pines Mall to 1885. Adapted from a community-made game: https://jeopardylabs.com/print/back-to-the-future-10-2025",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "DOC",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The eccentric scientist who invents time travel",
+            "question": "Who is Doc Brown (Emmett Brown)?"
+          },
+          {
+            "points": 400,
+            "answer": "The actor who plays Doc Brown",
+            "question": "Who is Christopher Lloyd?"
+          },
+          {
+            "points": 600,
+            "answer": "Doc's favorite exclamation when something unbelievable happens",
+            "question": "What is \"Great Scott!\"?"
+          },
+          {
+            "points": 800,
+            "answer": "The name of Doc's dog in 1985",
+            "question": "Who is Einstein?"
+          },
+          {
+            "points": 1000,
+            "answer": "The radioactive element Doc steals from Libyan terrorists to power the DeLorean",
+            "question": "What is plutonium?"
+          }
+        ]
+      },
+      {
+        "name": "TIME TRAVEL TECH",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The make of sports car Doc turns into a time machine",
+            "question": "What is a DeLorean?"
+          },
+          {
+            "points": 400,
+            "answer": "The speed the car must hit to travel through time",
+            "question": "What is 88 mph?"
+          },
+          {
+            "points": 600,
+            "answer": "The Y-shaped device that makes time travel possible",
+            "question": "What is the flux capacitor?"
+          },
+          {
+            "points": 800,
+            "answer": "By the end of the first film, Doc fuels the time machine with garbage using this kitchen gadget",
+            "question": "What is Mr. Fusion?"
+          },
+          {
+            "points": 1000,
+            "answer": "The DeLorean's dashboard shows three rows: present, last departed and this one, set by keypad",
+            "question": "What is destination time?"
+          }
+        ]
+      },
+      {
+        "name": "CHARACTERS & CAST",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The teenage hero of the trilogy",
+            "question": "Who is Marty McFly?"
+          },
+          {
+            "points": 400,
+            "answer": "The actor who plays him",
+            "question": "Who is Michael J. Fox?"
+          },
+          {
+            "points": 600,
+            "answer": "Marty's girlfriend",
+            "question": "Who is Jennifer Parker?"
+          },
+          {
+            "points": 800,
+            "answer": "The bully who torments Marty's family in every era",
+            "question": "Who is Biff Tannen?"
+          },
+          {
+            "points": 1000,
+            "answer": "This actor plays Biff, Griff and Buford \"Mad Dog\" Tannen",
+            "question": "Who is Thomas F. Wilson?"
+          }
+        ]
+      },
+      {
+        "name": "DATES & DESTINATIONS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In the first film, Marty travels from 1985 back to this year",
+            "question": "What is 1955?"
+          },
+          {
+            "points": 400,
+            "answer": "The Old West year in Part III",
+            "question": "What is 1885?"
+          },
+          {
+            "points": 600,
+            "answer": "In Part II, Marty and Doc travel forward to this year",
+            "question": "What is 2015?"
+          },
+          {
+            "points": 800,
+            "answer": "The date lightning strikes the Hill Valley clock tower",
+            "question": "What is November 12, 1955?"
+          },
+          {
+            "points": 1000,
+            "answer": "Marty arrives in the future on this October date, now celebrated by fans as Back to the Future Day",
+            "question": "What is October 21?"
+          }
+        ]
+      },
+      {
+        "name": "QUOTES & PHRASES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Marty's word for anything serious, which baffles Doc in 1955",
+            "question": "What is heavy?"
+          },
+          {
+            "points": 400,
+            "answer": "Doc's parting line at the end of the first film: where they're going, they don't need these",
+            "question": "What are roads?"
+          },
+          {
+            "points": 600,
+            "answer": "Marty can't stand being called this word, which goads him into risky dares",
+            "question": "What is chicken?"
+          },
+          {
+            "points": 800,
+            "answer": "Biff's favorite insult, usually followed by a knock on the head",
+            "question": "What is butthead?"
+          },
+          {
+            "points": 1000,
+            "answer": "Doc gasps that the time machine needs 1.21 of these units of power",
+            "question": "What are gigawatts (jigowatts)?"
+          }
+        ]
+      },
+      {
+        "name": "BACKDROPS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Doc first tests his time machine in the parking lot of this shopping center",
+            "question": "What is Twin Pines Mall?"
+          },
+          {
+            "points": 400,
+            "answer": "In 1955, Marty crashes through Old Man Peabody's farm and knocks down one of these, changing the mall's name",
+            "question": "What is a pine tree?"
+          },
+          {
+            "points": 600,
+            "answer": "Marty's parents share their first kiss at this 1955 school event",
+            "question": "What is the Enchantment Under the Sea dance?"
+          },
+          {
+            "points": 800,
+            "answer": "At the end of Part III, Doc returns to 1985 with his family in a time machine built from this",
+            "question": "What is a train (a steam locomotive)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Marty's family lives in this Hill Valley housing development",
+            "question": "What is Lyon Estates?"
+          }
+        ]
+      }
+    ]
+  }
+}

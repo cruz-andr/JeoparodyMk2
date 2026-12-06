@@ -1,0 +1,71 @@
+{
+  "title": "Universal Theme Parks",
+  "description": "Rides, lands and lore from Universal's theme parks: Studios Florida and Islands of Adventure, Epic Universe, Halloween Horror Nights and the parks overseas. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/mp7ld4nqno",
+  "topic": "everything-else",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "RIDE THE MOVIES",
+        "questions": [
+          { "points": 200, "answer": "The only opening-day ride still operating at Universal Studios Florida", "question": "What is E.T. Adventure?" },
+          { "points": 400, "answer": "This King Kong ride stood where Revenge of the Mummy is now", "question": "What is Kongfrontation?" },
+          { "points": 600, "answer": "This shark ride had so many mechanical problems after its 1990 debut that it was closed and rebuilt, reopening in 1993", "question": "What is Jaws?" },
+          { "points": 800, "answer": "The height, in feet, of Hollywood Rip Ride Rockit, which closed in 2025", "question": "What is 167?" },
+          { "points": 1000, "answer": "This original attraction first filled the building that now houses Villain-Con Minion Blast", "question": "What is Alfred Hitchcock: The Art of Making Movies?" }
+        ]
+      },
+      {
+        "name": "SPIELBERG SUMMER",
+        "questions": [
+          { "points": 200, "answer": "Henry Thomas and Drew Barrymore star in this 1982 Spielberg film", "question": "What is E.T. the Extra-Terrestrial?" },
+          { "points": 400, "answer": "In E.T., Elliott lures the alien with a trail of this candy", "question": "What are Reese's Pieces?" },
+          { "points": 600, "answer": "Roy Neary is drawn to Devils Tower in this 1977 Spielberg film", "question": "What is Close Encounters of the Third Kind?" },
+          { "points": 800, "answer": "Dan Aykroyd makes a cameo as a British agent in this 1984 Spielberg sequel", "question": "What is Indiana Jones and the Temple of Doom?" },
+          { "points": 1000, "answer": "Spielberg can be seen in a TV reflection, eating popcorn, in this 1997 sequel", "question": "What is The Lost World: Jurassic Park?" }
+        ]
+      },
+      {
+        "name": "ISLANDS OF ADVENTURE",
+        "questions": [
+          { "points": 200, "answer": "This pair of Marvel-themed drop towers is the tallest ride in the park", "question": "What is Doctor Doom's Fearfall?" },
+          { "points": 400, "answer": "This 2021 Jurassic coaster launches riders to 70 mph", "question": "What is the VelociCoaster?" },
+          { "points": 600, "answer": "The villain of the walk-through show Poseidon's Fury", "question": "Who is Lord Darkenon?" },
+          { "points": 800, "answer": "The Lost Continent area, home of The Flying Unicorn, that became part of Hogsmeade", "question": "What is Merlinwood?" },
+          { "points": 1000, "answer": "Hagrid's Magical Creatures Motorbike Adventure replaced this dueling coaster pair, originally named Dueling Dragons", "question": "What is Dragon Challenge?" }
+        ]
+      },
+      {
+        "name": "DESTINATIONS & EXPERIENCES",
+        "questions": [
+          { "points": 200, "answer": "Universal Studios Japan is in this city", "question": "What is Osaka?" },
+          { "points": 400, "answer": "Universal Studios Singapore sits on this resort island", "question": "What is Sentosa?" },
+          { "points": 600, "answer": "The year the Universal Studios Hollywood tram tour opened", "question": "What is 1964?" },
+          { "points": 800, "answer": "The name of the backwards-running version of Hollywood Dream at Universal Studios Japan", "question": "What is Backdrop?" },
+          { "points": 1000, "answer": "The Shrek-themed family coaster at Universal Studios Singapore", "question": "What is Enchanted Airways?" }
+        ]
+      },
+      {
+        "name": "EPIC UNIVERSE",
+        "questions": [
+          { "points": 200, "answer": "The date Epic Universe opened", "question": "What is May 22, 2025?" },
+          { "points": 400, "answer": "The number of roller coasters Epic Universe opened with", "question": "What is four?" },
+          { "points": 600, "answer": "The park's central hub, home of Stardust Racers", "question": "What is Celestial Park?" },
+          { "points": 800, "answer": "The How to Train Your Dragon land at Epic Universe", "question": "What is the Isle of Berk?" },
+          { "points": 1000, "answer": "The Ministry of Magic land, home of Battle at the Ministry, is set in the 1920s in this city", "question": "What is Paris?" }
+        ]
+      },
+      {
+        "name": "HALLOWEEN HORROR NIGHTS",
+        "questions": [
+          { "points": 200, "answer": "The name the event went by at its 1991 start at Universal Studios Florida", "question": "What is Fright Nights?" },
+          { "points": 400, "answer": "The last year the Bill & Ted show ran in Orlando", "question": "What is 2017?" },
+          { "points": 600, "answer": "This fictional late-night TV horror host was the face of HHN 21 in 2011", "question": "Who is HR Bloodengutz?" },
+          { "points": 800, "answer": "The last name of Jack the Clown", "question": "What is Schmidt?" },
+          { "points": 1000, "answer": "Jack the Clown debuted in this house at HHN X in 2000", "question": "What is Anxiety in 3-D?" }
+        ]
+      }
+    ]
+  }
+}

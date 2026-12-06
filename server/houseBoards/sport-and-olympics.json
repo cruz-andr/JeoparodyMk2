@@ -1,0 +1,191 @@
+{
+  "title": "Sport and the Olympics",
+  "description": "A sports board with an Australian flavour: sports movies, soccer, tennis, the NRL, and the Summer and Winter Olympics. Adapted from a community-made game: https://jeopardylabs.com/print/sport-15587",
+  "topic": "sport",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "SPORTS MOVIES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In this 1996 hit, Michael Jordan teams up with the Looney Tunes on the basketball court",
+            "question": "What is Space Jam?"
+          },
+          {
+            "points": 400,
+            "answer": "Sylvester Stallone stars as an underdog Philadelphia boxer in this 1976 classic",
+            "question": "What is Rocky?"
+          },
+          {
+            "points": 600,
+            "answer": "Denzel Washington plays coach Herman Boone in this 2000 football film based on a true story",
+            "question": "What is Remember the Titans?"
+          },
+          {
+            "points": 800,
+            "answer": "This comedy is loosely based on Jamaica's bobsled team at the 1988 Winter Olympics in Calgary",
+            "question": "What is Cool Runnings?"
+          },
+          {
+            "points": 1000,
+            "answer": "Sandra Bullock won the Best Actress Oscar for this 2009 football drama",
+            "question": "What is The Blind Side?"
+          }
+        ]
+      },
+      {
+        "name": "SOCCER",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The nickname of Australia's men's national soccer team",
+            "question": "What are the Socceroos?"
+          },
+          {
+            "points": 400,
+            "answer": "The nickname of Australia's women's national soccer team",
+            "question": "What are the Matildas?"
+          },
+          {
+            "points": 600,
+            "answer": "This country knocked Australia out of the 2022 World Cup in Qatar, on its way to the title",
+            "question": "What is Argentina?"
+          },
+          {
+            "points": 800,
+            "answer": "This striker captained the Matildas at the 2023 Women's World Cup, co-hosted by Australia",
+            "question": "Who is Sam Kerr?"
+          },
+          {
+            "points": 1000,
+            "answer": "This goalkeeper captained the Socceroos at the 2022 World Cup",
+            "question": "Who is Mathew Ryan?"
+          }
+        ]
+      },
+      {
+        "name": "TENNIS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Australian city that hosts the Australian Open",
+            "question": "What is Melbourne?"
+          },
+          {
+            "points": 400,
+            "answer": "The Grand Slam played on red clay at Roland-Garros in Paris",
+            "question": "What is the French Open?"
+          },
+          {
+            "points": 600,
+            "answer": "This Serbian holds the men's record of 24 Grand Slam singles titles",
+            "question": "Who is Novak Djokovic?"
+          },
+          {
+            "points": 800,
+            "answer": "These sisters won three Olympic gold medals together in women's doubles",
+            "question": "Who are Venus and Serena Williams?"
+          },
+          {
+            "points": 1000,
+            "answer": "Wimbledon switched from white to yellow tennis balls in this year",
+            "question": "What is 1986?"
+          }
+        ]
+      },
+      {
+        "name": "NRL",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This club won four straight premierships, from 2021 to 2024",
+            "question": "Who are the Penrith Panthers?"
+          },
+          {
+            "points": 400,
+            "answer": "This club holds the record for the most premierships",
+            "question": "Who are the South Sydney Rabbitohs?"
+          },
+          {
+            "points": 600,
+            "answer": "This Redcliffe-based club joined the NRL in 2023",
+            "question": "Who are the Dolphins?"
+          },
+          {
+            "points": 800,
+            "answer": "The year the State of Origin series began",
+            "question": "What is 1980?"
+          },
+          {
+            "points": 1000,
+            "answer": "The year the Newcastle Knights joined the competition",
+            "question": "What is 1988?"
+          }
+        ]
+      },
+      {
+        "name": "SUMMER OLYMPICS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The country that hosted the 2008 Summer Olympics",
+            "question": "What is China?"
+          },
+          {
+            "points": 400,
+            "answer": "The year Sydney hosted the Summer Olympics",
+            "question": "What is 2000?"
+          },
+          {
+            "points": 600,
+            "answer": "This dance sport made its Olympic debut at Paris 2024",
+            "question": "What is breaking (breakdancing)?"
+          },
+          {
+            "points": 800,
+            "answer": "Until Paris matched it in 2024, this was the only city to host the Summer Games three times",
+            "question": "What is London?"
+          },
+          {
+            "points": 1000,
+            "answer": "Half a world away from Paris, this French Polynesian island hosted the 2024 Olympic surfing",
+            "question": "What is Tahiti?"
+          }
+        ]
+      },
+      {
+        "name": "WINTER OLYMPICS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Winter Olympics have never been held in this half of the globe",
+            "question": "What is the Southern Hemisphere?"
+          },
+          {
+            "points": 400,
+            "answer": "This country has hosted the Winter Games four times, the most of any nation",
+            "question": "What is the United States?"
+          },
+          {
+            "points": 600,
+            "answer": "This Scandinavian country has won the most Winter Olympic medals of all time",
+            "question": "What is Norway?"
+          },
+          {
+            "points": 800,
+            "answer": "In this sliding sport, athletes race headfirst down an icy track on a small sled",
+            "question": "What is skeleton?"
+          },
+          {
+            "points": 1000,
+            "answer": "The year the first Winter Olympics were held, in Chamonix, France",
+            "question": "What is 1924?"
+          }
+        ]
+      }
+    ]
+  }
+}

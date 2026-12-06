@@ -1,0 +1,191 @@
+{
+  "title": "'80s Movies",
+  "description": "Thirty clues on the films of the 1980s: famous lines, Oscar winners, John Hughes classics, Spielberg and more. Adapted from a community-made game: https://jeopardylabs.com/print/80s-movies-18",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "'80S MOVIE TRIVIA",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The color of the slimy ghost Slimer in Ghostbusters",
+            "question": "What is green?"
+          },
+          {
+            "points": 400,
+            "answer": "As a child, she played Elliott's little sister Gertie in E.T. the Extra-Terrestrial",
+            "question": "Who is Drew Barrymore?"
+          },
+          {
+            "points": 600,
+            "answer": "This studio released Tim Burton's Batman in 1989",
+            "question": "What is Warner Bros.?"
+          },
+          {
+            "points": 800,
+            "answer": "In The Goonies, this gentle, deformed Fratelli brother befriends Chunk",
+            "question": "Who is Sloth?"
+          },
+          {
+            "points": 1000,
+            "answer": "This 1984 comedy about misfit cadets spawned six sequels, a cartoon and a TV series",
+            "question": "What is Police Academy?"
+          }
+        ]
+      },
+      {
+        "name": "'80S MOVIE QUOTES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Jack Nicholson breaks through a door with an axe and announces \"Here's Johnny!\" in this 1980 Stanley Kubrick film",
+            "question": "What is The Shining?"
+          },
+          {
+            "points": 400,
+            "answer": "\"Nobody puts Baby in a corner\" is a line from this 1987 film",
+            "question": "What is Dirty Dancing?"
+          },
+          {
+            "points": 600,
+            "answer": "Al Pacino's Tony Montana says \"Say hello to my little friend!\" in this 1983 film",
+            "question": "What is Scarface?"
+          },
+          {
+            "points": 800,
+            "answer": "This fish-faced Rebel commander shouts \"It's a trap!\" in Return of the Jedi",
+            "question": "Who is Admiral Ackbar?"
+          },
+          {
+            "points": 1000,
+            "answer": "He played the monotone economics teacher asking \"Anyone? Anyone?\" in Ferris Bueller's Day Off",
+            "question": "Who is Ben Stein?"
+          }
+        ]
+      },
+      {
+        "name": "'80S OSCARS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Meryl Streep won Best Actress for this 1982 film about a Holocaust survivor",
+            "question": "What is Sophie's Choice?"
+          },
+          {
+            "points": 400,
+            "answer": "Robert De Niro won Best Actor at the 1981 Oscars for this boxing film",
+            "question": "What is Raging Bull?"
+          },
+          {
+            "points": 600,
+            "answer": "She won her fourth Best Actress Oscar for On Golden Pond",
+            "question": "Who is Katharine Hepburn?"
+          },
+          {
+            "points": 800,
+            "answer": "This Tonight Show host emceed the Oscars four times in the 1980s",
+            "question": "Who is Johnny Carson?"
+          },
+          {
+            "points": 1000,
+            "answer": "With nine wins, this 1987 Bernardo Bertolucci epic took home the most Oscars of any '80s film",
+            "question": "What is The Last Emperor?"
+          }
+        ]
+      },
+      {
+        "name": "'80S TRIVIA PART DEUX",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Emilio Estevez, Molly Ringwald and Judd Nelson spend a Saturday detention together in this 1985 film",
+            "question": "What is The Breakfast Club?"
+          },
+          {
+            "points": 400,
+            "answer": "The Empire Strikes Back was released in this year",
+            "question": "What is 1980?"
+          },
+          {
+            "points": 600,
+            "answer": "Ferris Bueller skips classes at this suburban Chicago campus",
+            "question": "What is Shermer High?"
+          },
+          {
+            "points": 800,
+            "answer": "The amount in bearer bonds Hans Gruber plans to steal in Die Hard",
+            "question": "What is $640 million?"
+          },
+          {
+            "points": 1000,
+            "answer": "This publication coined the term \"Brat Pack\" in a 1985 cover story",
+            "question": "What is New York magazine?"
+          }
+        ]
+      },
+      {
+        "name": "'80S CLASSICS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He directed E.T. the Extra-Terrestrial and Raiders of the Lost Ark",
+            "question": "Who is Steven Spielberg?"
+          },
+          {
+            "points": 400,
+            "answer": "E.T. is lured out with a trail of this candy",
+            "question": "What are Reese's Pieces?"
+          },
+          {
+            "points": 600,
+            "answer": "The Terminator's target, a waitress whose unborn son will lead the human resistance",
+            "question": "Who is Sarah Connor?"
+          },
+          {
+            "points": 800,
+            "answer": "In The Breakfast Club, this character brings sushi for lunch",
+            "question": "Who is Claire?"
+          },
+          {
+            "points": 1000,
+            "answer": "He won Best Actor for playing Antonio Salieri in Amadeus",
+            "question": "Who is F. Murray Abraham?"
+          }
+        ]
+      },
+      {
+        "name": "BONUS ROUND",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Marty McFly travels from 1985 to 1955 in this film",
+            "question": "What is Back to the Future?"
+          },
+          {
+            "points": 400,
+            "answer": "This composer scored the Star Wars and Indiana Jones films",
+            "question": "Who is John Williams?"
+          },
+          {
+            "points": 600,
+            "answer": "Cary Elwes plays farmhand turned adventurer Westley in this 1987 fantasy film",
+            "question": "What is The Princess Bride?"
+          },
+          {
+            "points": 800,
+            "answer": "He won Best Actor at the 1986 Oscars for Kiss of the Spider Woman",
+            "question": "Who is William Hurt?"
+          },
+          {
+            "points": 1000,
+            "answer": "The Ghostbusters have their first ghost encounter at this Manhattan landmark",
+            "question": "What is the New York Public Library?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Teenage Mutant Ninja Turtles",
+  "description": "The Renaissance namesakes, bandana colours, the Foot Clan, hideouts and allies, from the comics, the classic animated series and the films. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/llokmlr1q1",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "THE NAMESAKES",
+        "questions": [
+          { "points": 200, "answer": "The turtles' namesake who painted the Mona Lisa", "question": "Who is Leonardo da Vinci?" },
+          { "points": 400, "answer": "The turtles' namesake who painted the Sistine Chapel ceiling", "question": "Who is Michelangelo?" },
+          { "points": 600, "answer": "The turtles' namesake who painted The School of Athens", "question": "Who is Raphael?" },
+          { "points": 800, "answer": "The turtles' namesake who sculpted a famous bronze David in Florence", "question": "Who is Donatello?" },
+          { "points": 1000, "answer": "All four namesakes were artists of this period of European history", "question": "What is the Renaissance?" }
+        ]
+      },
+      {
+        "name": "WEAPONS OF COLOR",
+        "questions": [
+          { "points": 200, "answer": "In the classic cartoon, the turtle with twin katanas wears a mask of this color", "question": "What is blue?" },
+          { "points": 400, "answer": "In the classic cartoon, the turtle with nunchucks wears a mask of this color", "question": "What is orange?" },
+          { "points": 600, "answer": "In the classic cartoon, the turtle with a bo staff wears a mask of this color", "question": "What is purple?" },
+          { "points": 800, "answer": "In the classic cartoon, the turtle with twin sai wears a mask of this color", "question": "What is red?" },
+          { "points": 1000, "answer": "Before the cartoon gave each turtle his own color, all four wore masks of this color in the original Mirage comics", "question": "What is red?" }
+        ]
+      },
+      {
+        "name": "BEHIND THE SHELL",
+        "questions": [
+          { "points": 200, "answer": "The turtles live beneath this American city", "question": "What is New York City?" },
+          { "points": 400, "answer": "This rapper performs the \"Ninja Rap\" in the 1991 film The Secret of the Ooze", "question": "Who is Vanilla Ice?" },
+          { "points": 600, "answer": "This puppet workshop, founded by the Muppets creator, built the turtle suits for the 1990 live-action film", "question": "What is Jim Henson's Creature Shop?" },
+          { "points": 800, "answer": "Kevin Eastman and Peter Laird published the first TMNT comic in 1984 under this studio name", "question": "What is Mirage Studios?" },
+          { "points": 1000, "answer": "Seth Rogen co-wrote and produced this 2023 animated TMNT film", "question": "What is Mutant Mayhem?" }
+        ]
+      },
+      {
+        "name": "NOT-SO-FRIENDLY FACES",
+        "questions": [
+          { "points": 200, "answer": "Leader of the Foot Clan and the turtles' main enemy", "question": "Who is the Shredder?" },
+          { "points": 400, "answer": "This warthog and rhinoceros were turned from human punks into mutants by the Shredder", "question": "Who are Bebop and Rocksteady?" },
+          { "points": 600, "answer": "This brainy alien villain rides around inside an android body", "question": "Who is Krang?" },
+          { "points": 800, "answer": "This scientist invented the robotic, rat-hunting Mousers", "question": "Who is Baxter Stockman?" },
+          { "points": 1000, "answer": "Mutated from an alligator snapping turtle and a gray wolf, this dim-witted duo appears in The Secret of the Ooze", "question": "Who are Tokka and Rahzar?" }
+        ]
+      },
+      {
+        "name": "HANGOUTS & HIDEOUTS",
+        "questions": [
+          { "points": 200, "answer": "The turtles' underground home", "question": "What is the sewer?" },
+          { "points": 400, "answer": "In the classic cartoon, April O'Neil reports for this TV station", "question": "What is Channel 6?" },
+          { "points": 600, "answer": "Operated by Krang, this huge mobile fortress is the villains' headquarters in the classic cartoon", "question": "What is the Technodrome?" },
+          { "points": 800, "answer": "The ancient ninja clan that the Shredder leads was founded in this country", "question": "What is Japan?" },
+          { "points": 1000, "answer": "In the 2012 animated series, the turtles order from this restaurant chain", "question": "What is Antonio's Pizza-Rama?" }
+        ]
+      },
+      {
+        "name": "SIDEKICKS & ALLIES",
+        "questions": [
+          { "points": 200, "answer": "This intrepid reporter is a close friend of the turtles", "question": "Who is April O'Neil?" },
+          { "points": 400, "answer": "This hockey-masked vigilante fights crime with sports equipment", "question": "Who is Casey Jones?" },
+          { "points": 600, "answer": "Depending on the origin story, Splinter was this ninja master's pet rat, or was this man before mutating", "question": "Who is Hamato Yoshi?" },
+          { "points": 800, "answer": "This mutant alligator has been both friend and foe to the turtles", "question": "Who is Leatherhead?" },
+          { "points": 1000, "answer": "Hamato Yoshi's love, killed by the Shredder in several versions of the story", "question": "Who is Tang Shen?" }
+        ]
+      }
+    ]
+  }
+}

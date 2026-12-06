@@ -1,0 +1,191 @@
+{
+  "title": "Guitar Basics",
+  "description": "A beginner guitar class in thirty clues: parts of the instrument, technique, rhythm and a little general music trivia. Adapted from a community-made game: https://jeopardylabs.com/print/guitar-jeopardy-68",
+  "topic": "music",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "GUITAR PARTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The thin metal strips across the neck of the guitar",
+            "question": "What are frets?"
+          },
+          {
+            "points": 400,
+            "answer": "The knobs on the head of the guitar that adjust the pitch of the strings",
+            "question": "What are tuning pegs?"
+          },
+          {
+            "points": 600,
+            "answer": "The piece at the bottom of the strings that anchors them to the body",
+            "question": "What is the bridge?"
+          },
+          {
+            "points": 800,
+            "answer": "The round opening in an acoustic guitar's body, under the strings",
+            "question": "What is the sound hole?"
+          },
+          {
+            "points": 1000,
+            "answer": "A plastic plate on the body that protects the finish from scratches while strumming",
+            "question": "What is the pick guard?"
+          }
+        ]
+      },
+      {
+        "name": "GUITAR QUESTIONS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The number of strings on a standard guitar",
+            "question": "What is six?"
+          },
+          {
+            "points": 400,
+            "answer": "A note that is \"flat\" is too high or too this",
+            "question": "What is low?"
+          },
+          {
+            "points": 600,
+            "answer": "The thickest and thinnest strings are both tuned to this note letter",
+            "question": "What is E?"
+          },
+          {
+            "points": 800,
+            "answer": "Tightening a string with its tuning peg makes the pitch go this way",
+            "question": "What is higher (up)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Guitar notation with six lines for the strings and numbers for the frets",
+            "question": "What is tab (tablature)?"
+          }
+        ]
+      },
+      {
+        "name": "GUITAR TRIVIA",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This Hawaiian instrument looks like a small guitar but has four strings",
+            "question": "What is a ukulele?"
+          },
+          {
+            "points": 400,
+            "answer": "This kind of six-string makes its sound with a hollow body, no amplifier needed",
+            "question": "What is an acoustic guitar?"
+          },
+          {
+            "points": 600,
+            "answer": "This kind of six-string needs an amplifier to be heard",
+            "question": "What is an electric guitar?"
+          },
+          {
+            "points": 800,
+            "answer": "Clamp this across a fret to raise the pitch of every string",
+            "question": "What is a capo?"
+          },
+          {
+            "points": 1000,
+            "answer": "This guitarist of The Who made smashing his guitar on stage famous",
+            "question": "Who is Pete Townshend?"
+          }
+        ]
+      },
+      {
+        "name": "RHYTHM",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A quarter note gets this many beats in 4/4 time",
+            "question": "What is one?"
+          },
+          {
+            "points": 400,
+            "answer": "A whole note gets this many beats in 4/4 time",
+            "question": "What is four?"
+          },
+          {
+            "points": 600,
+            "answer": "A dotted half note gets this many beats in 4/4 time",
+            "question": "What is three?"
+          },
+          {
+            "points": 800,
+            "answer": "An eighth note gets this much of a beat in 4/4 time",
+            "question": "What is one half?"
+          },
+          {
+            "points": 1000,
+            "answer": "This symbol after a note adds half of the note's value to it",
+            "question": "What is a dot?"
+          }
+        ]
+      },
+      {
+        "name": "MUSIC TRIVIA",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The family of instruments the trumpet belongs to",
+            "question": "What is brass?"
+          },
+          {
+            "points": 400,
+            "answer": "Three or more notes played together, often strummed on a guitar",
+            "question": "What is a chord?"
+          },
+          {
+            "points": 600,
+            "answer": "The note on the middle line of the treble clef staff",
+            "question": "What is B?"
+          },
+          {
+            "points": 800,
+            "answer": "He composed \"Für Elise\"",
+            "question": "Who is Beethoven?"
+          },
+          {
+            "points": 1000,
+            "answer": "This symbol, which looks like a hashtag, raises a note by a half step",
+            "question": "What is a sharp?"
+          }
+        ]
+      },
+      {
+        "name": "MORE MUSIC",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The number of lines on a musical staff",
+            "question": "What is five?"
+          },
+          {
+            "points": 400,
+            "answer": "The number of keys on a standard piano",
+            "question": "What is 88?"
+          },
+          {
+            "points": 600,
+            "answer": "The Italian dynamic marking meaning \"loud\", written f",
+            "question": "What is forte?"
+          },
+          {
+            "points": 800,
+            "answer": "Fiery guitar and dance style from Andalusia in southern Spain",
+            "question": "What is flamenco?"
+          },
+          {
+            "points": 1000,
+            "answer": "This company makes the Les Paul electric guitar",
+            "question": "What is Gibson?"
+          }
+        ]
+      }
+    ]
+  }
+}

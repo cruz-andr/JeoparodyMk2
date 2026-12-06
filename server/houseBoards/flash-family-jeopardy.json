@@ -1,0 +1,191 @@
+{
+  "title": "The Flash",
+  "description": "Four generations of speedsters, Jay Garrick, Barry Allen, Wally West and Bart Allen, plus their friends and their rogues. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/mewu957tk3",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "JAY GARRICK",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Golden Age Flash's wife",
+            "question": "Who is Joan Garrick?"
+          },
+          {
+            "points": 400,
+            "answer": "Jay's winged metal helmet is modeled on that of this Roman messenger god",
+            "question": "Who is Mercury?"
+          },
+          {
+            "points": 600,
+            "answer": "Jay's home city, the twin of Barry's Central City",
+            "question": "What is Keystone City?"
+          },
+          {
+            "points": 800,
+            "answer": "Jay debuted in Flash Comics #1, cover-dated January of this year",
+            "question": "What is 1940?"
+          },
+          {
+            "points": 1000,
+            "answer": "In a classic 1961 story, Barry vibrates across dimensions and finds Jay living on this parallel world",
+            "question": "What is Earth-Two?"
+          }
+        ]
+      },
+      {
+        "name": "BARRY ALLEN",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This yellow-suited villain from the future murdered Barry's mother",
+            "question": "Who is the Reverse-Flash (Eobard Thawne)?"
+          },
+          {
+            "points": 400,
+            "answer": "Barry's wife, a reporter",
+            "question": "Who is Iris West?"
+          },
+          {
+            "points": 600,
+            "answer": "Barry got his powers when lightning struck a shelf of these in his lab",
+            "question": "What are chemicals?"
+          },
+          {
+            "points": 800,
+            "answer": "Barry changes history in this 2011 event, which led to the New 52 reboot",
+            "question": "What is Flashpoint?"
+          },
+          {
+            "points": 1000,
+            "answer": "Barry first appeared in issue #4 of this 1956 comic, often called the start of the Silver Age",
+            "question": "What is Showcase?"
+          }
+        ]
+      },
+      {
+        "name": "WALLY WEST",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Wally's original hero name, as Barry's sidekick",
+            "question": "What is Kid Flash?"
+          },
+          {
+            "points": 400,
+            "answer": "Wally became the Flash after Barry died in this 1985 crossover",
+            "question": "What is Crisis on Infinite Earths?"
+          },
+          {
+            "points": 600,
+            "answer": "Wally's wife, a TV reporter",
+            "question": "Who is Linda Park?"
+          },
+          {
+            "points": 800,
+            "answer": "Wally and Linda's twins are son Jai and this daughter",
+            "question": "Who is Irey (Iris West)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Introduced in Mark Waid's 1990s run on Wally's series, this extradimensional energy powers every speedster",
+            "question": "What is the Speed Force?"
+          }
+        ]
+      },
+      {
+        "name": "BART ALLEN",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Bart's grandfather, the second Flash",
+            "question": "Who is Barry Allen?"
+          },
+          {
+            "points": 400,
+            "answer": "Bart's first hero name, fitting his reckless streak",
+            "question": "What is Impulse?"
+          },
+          {
+            "points": 600,
+            "answer": "The veteran speedster who mentors Bart",
+            "question": "Who is Max Mercury?"
+          },
+          {
+            "points": 800,
+            "answer": "Bart was born in this century, aging rapidly until he was sent to the past",
+            "question": "What is the 30th century?"
+          },
+          {
+            "points": 1000,
+            "answer": "Bart took over his grandfather's mantle in this 2006 series",
+            "question": "What is The Flash: The Fastest Man Alive?"
+          }
+        ]
+      },
+      {
+        "name": "FRIENDS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Wally's best friend, Batman's first Robin, later took this name",
+            "question": "Who is Nightwing?"
+          },
+          {
+            "points": 400,
+            "answer": "Bart's teen team, with Robin and Superboy",
+            "question": "What is Young Justice?"
+          },
+          {
+            "points": 600,
+            "answer": "Barry's best friend in the Justice League, a test pilot with a power ring",
+            "question": "Who is Hal Jordan (Green Lantern)?"
+          },
+          {
+            "points": 800,
+            "answer": "Jay's best friend, the Golden Age Green Lantern",
+            "question": "Who is Alan Scott?"
+          },
+          {
+            "points": 1000,
+            "answer": "Ralph Dibny, the stretchy detective who often teamed with Barry, goes by this name",
+            "question": "Who is the Elongated Man?"
+          }
+        ]
+      },
+      {
+        "name": "ENEMIES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This super-intelligent, telepathic ape from a hidden African city of apes",
+            "question": "Who is Gorilla Grodd?"
+          },
+          {
+            "points": 400,
+            "answer": "The leader of the Rogues, armed with a freeze gun",
+            "question": "Who is Captain Cold?"
+          },
+          {
+            "points": 600,
+            "answer": "Captain Cold's figure-skating sister",
+            "question": "Who is the Golden Glider?"
+          },
+          {
+            "points": 800,
+            "answer": "Bart's evil clone, Thaddeus Thawne",
+            "question": "Who is Inertia?"
+          },
+          {
+            "points": 1000,
+            "answer": "Hunter Zolomon took this villain name and attacked a pregnant Linda Park",
+            "question": "Who is Zoom?"
+          }
+        ]
+      }
+    ]
+  }
+}

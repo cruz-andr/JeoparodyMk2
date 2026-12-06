@@ -1,0 +1,191 @@
+{
+  "title": "Marvel: Heroes, Villains and Gear",
+  "description": "Marvel's heroes, villains, places, rides, weapons and battles across the films. Adapted from a community-made game: https://www.playfactile.com/jeopardy/preview/nicksmarvelquiz",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "VILLAINS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "One snap of his fingers wipes out half of all living things",
+            "question": "Who is Thanos?"
+          },
+          {
+            "points": 400,
+            "answer": "T'Challa's cousin, he challenges him for the throne of Wakanda",
+            "question": "Who is Killmonger?"
+          },
+          {
+            "points": 600,
+            "answer": "In Iron Man 3, this terrorist turns out to be an actor named Trevor Slattery",
+            "question": "Who is the Mandarin?"
+          },
+          {
+            "points": 800,
+            "answer": "Tony Stark's peacekeeping A.I. gone wrong, he tries to drop Sokovia on the world",
+            "question": "Who is Ultron?"
+          },
+          {
+            "points": 1000,
+            "answer": "This blue-skinned Kree fanatic, played by Lee Pace, is defeated by the Guardians on Xandar",
+            "question": "Who is Ronan the Accuser?"
+          }
+        ]
+      },
+      {
+        "name": "HEROES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He shoots webs and swings from building to building",
+            "question": "Who is Spider-Man?"
+          },
+          {
+            "points": 400,
+            "answer": "Odin's son, the god of thunder",
+            "question": "Who is Thor?"
+          },
+          {
+            "points": 600,
+            "answer": "He has adamantium claws and is named after an animal",
+            "question": "Who is Wolverine?"
+          },
+          {
+            "points": 800,
+            "answer": "Thanos's adopted daughter, sacrificed on Vormir for the Soul Stone",
+            "question": "Who is Gamora?"
+          },
+          {
+            "points": 1000,
+            "answer": "James \"Rhodey\" Rhodes's armored hero name",
+            "question": "Who is War Machine?"
+          }
+        ]
+      },
+      {
+        "name": "PLACES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Peter Quill was taken from this planet as a boy",
+            "question": "What is Earth?"
+          },
+          {
+            "points": 400,
+            "answer": "Black Panther's hidden, high-tech African nation",
+            "question": "What is Wakanda?"
+          },
+          {
+            "points": 600,
+            "answer": "Thor's home world, destroyed by the fire demon Surtur in Thor: Ragnarok",
+            "question": "What is Asgard?"
+          },
+          {
+            "points": 800,
+            "answer": "Tony's Manhattan skyscraper, later renamed for his team",
+            "question": "What is Stark Tower (Avengers Tower)?"
+          },
+          {
+            "points": 1000,
+            "answer": "Thanos's ruined home world, where Doctor Strange sees 14 million possible futures",
+            "question": "What is Titan?"
+          }
+        ]
+      },
+      {
+        "name": "RIDES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "In Black Panther, Shuri drives T'Challa's car by remote in Busan; it's made by this Japanese luxury brand",
+            "question": "What is Lexus?"
+          },
+          {
+            "points": 400,
+            "answer": "Sharing its name with a Pepperidge Farm cookie, Peter Quill's spaceship",
+            "question": "What is the Milano?"
+          },
+          {
+            "points": 600,
+            "answer": "Doctor Strange crashes his expensive Italian supercar from this maker",
+            "question": "What is Lamborghini?"
+          },
+          {
+            "points": 800,
+            "answer": "In Avengers: Infinity War the Guardians fly a ship named after this 1980s rock singer",
+            "question": "What is the Benatar?"
+          },
+          {
+            "points": 1000,
+            "answer": "Tony Stark drives an NSX roadster from this Honda luxury brand in The Avengers",
+            "question": "What is Acura?"
+          }
+        ]
+      },
+      {
+        "name": "WEAPONS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Thanos's golden glove, built to hold six stones",
+            "question": "What is the Infinity Gauntlet?"
+          },
+          {
+            "points": 400,
+            "answer": "The Infinity Stone set in Vision's forehead",
+            "question": "What is the Mind Stone?"
+          },
+          {
+            "points": 600,
+            "answer": "Loki uses this blue-gemmed weapon to control minds in The Avengers",
+            "question": "What is the scepter?"
+          },
+          {
+            "points": 800,
+            "answer": "This round, star-marked vibranium weapon is used more for defense",
+            "question": "What is Captain America's shield?"
+          },
+          {
+            "points": 1000,
+            "answer": "Clint Barton never misses with this weapon",
+            "question": "What is a bow (and arrow)?"
+          }
+        ]
+      },
+      {
+        "name": "BATTLES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The 2016 film in which the Avengers split into two sides and fight at a German airport",
+            "question": "What is Captain America: Civil War?"
+          },
+          {
+            "points": 400,
+            "answer": "The film in which Peter Quill fights his father Ego, who caused his mother's death",
+            "question": "What is Guardians of the Galaxy Vol. 2?"
+          },
+          {
+            "points": 600,
+            "answer": "The film in which Iron Man fights a mind-controlled Hulk in his Hulkbuster armor",
+            "question": "What is Avengers: Age of Ultron?"
+          },
+          {
+            "points": 800,
+            "answer": "The film in which the god of thunder fights Odin's firstborn, his sister Hela, to save Asgard",
+            "question": "What is Thor: Ragnarok?"
+          },
+          {
+            "points": 1000,
+            "answer": "The film in which T'Challa and Killmonger fight in a vibranium mine for the throne",
+            "question": "What is Black Panther?"
+          }
+        ]
+      }
+    ]
+  }
+}

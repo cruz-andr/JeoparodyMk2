@@ -1,0 +1,191 @@
+{
+  "title": "Marvel Cinematic Universe Phase Two",
+  "description": "Thirty clues on the six films of Marvel's Phase Two. Adapted from community-made games: https://jeopardylabs.com/print/marvel-cinematic-universe-phase-two and https://jeopardylabs.com/print/marvel-guardians-of-the-galaxy-quiz-spoilers-iuvpinkboards",
+  "topic": "film-tv",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "IRON MAN 3",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The regenerative virus developed by Maya Hansen and weaponized by Aldrich Killian",
+            "question": "What is Extremis?"
+          },
+          {
+            "points": 400,
+            "answer": "Tony wears this numbered suit, the Mark ___, for most of the film",
+            "question": "What is 42 (Mark 42)?"
+          },
+          {
+            "points": 600,
+            "answer": "Rhodey's red, white and blue rebranded armor",
+            "question": "What is Iron Patriot?"
+          },
+          {
+            "points": 800,
+            "answer": "Aldrich Killian's think tank, known by three letters",
+            "question": "What is A.I.M. (Advanced Idea Mechanics)?"
+          },
+          {
+            "points": 1000,
+            "answer": "A cage fighter with Extremis shows up in this 2021 MCU film",
+            "question": "What is Shang-Chi and the Legend of the Ten Rings?"
+          }
+        ]
+      },
+      {
+        "name": "THOR: THE DARK WORLD",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The city where Thor and Malekith have their final fight",
+            "question": "What is London?"
+          },
+          {
+            "points": 400,
+            "answer": "Sif and Volstagg take the Aether to Knowhere and leave it with this hoarder of rare relics",
+            "question": "Who is the Collector (Taneleer Tivan)?"
+          },
+          {
+            "points": 600,
+            "answer": "The Dark Elf brute who nearly kills Thor",
+            "question": "Who is Kurse (Algrim)?"
+          },
+          {
+            "points": 800,
+            "answer": "The name of Darcy's intern",
+            "question": "Who is Ian (Boothby)?"
+          },
+          {
+            "points": 1000,
+            "answer": "The rare alignment of the Nine Realms that Malekith needs to spread darkness",
+            "question": "What is the Convergence?"
+          }
+        ]
+      },
+      {
+        "name": "CAPTAIN AMERICA: THE WINTER SOLDIER",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Winter Soldier's real identity",
+            "question": "Who is Bucky Barnes?"
+          },
+          {
+            "points": 400,
+            "answer": "This winged hero, also known as the Falcon, makes his MCU debut in the film",
+            "question": "Who is Sam Wilson?"
+          },
+          {
+            "points": 600,
+            "answer": "Brock Rumlow's later supervillain name",
+            "question": "What is Crossbones?"
+          },
+          {
+            "points": 800,
+            "answer": "Under attack, Nick Fury's car A.I. reports that only this is fully operational",
+            "question": "What is air conditioning?"
+          },
+          {
+            "points": 1000,
+            "answer": "S.H.I.E.L.D.'s plan to use three helicarriers to wipe out threats before they act",
+            "question": "What is Project Insight?"
+          }
+        ]
+      },
+      {
+        "name": "GUARDIANS OF THE GALAXY",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Ronan agrees to bring the Orb to this Mad Titan in exchange for destroying Xandar",
+            "question": "Who is Thanos?"
+          },
+          {
+            "points": 400,
+            "answer": "This 1970s Redbone song plays as Peter Quill dances through the film's opening titles",
+            "question": "What is \"Come and Get Your Love\"?"
+          },
+          {
+            "points": 600,
+            "answer": "The name of Peter Quill's mixtape, a gift from his mother",
+            "question": "What is Awesome Mix Vol. 1?"
+          },
+          {
+            "points": 800,
+            "answer": "Ronan the Accuser also appears in this 2019 MCU film, set in the 1990s",
+            "question": "What is Captain Marvel?"
+          },
+          {
+            "points": 1000,
+            "answer": "Ronan's warship",
+            "question": "What is the Dark Aster?"
+          }
+        ]
+      },
+      {
+        "name": "AVENGERS: AGE OF ULTRON",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Maximoff twins got their powers from experiments with this weapon, once Loki's",
+            "question": "What is the scepter (Mind Stone)?"
+          },
+          {
+            "points": 400,
+            "answer": "The android born from Ultron's synthetic body, the Mind Stone and J.A.R.V.I.S.",
+            "question": "Who is Vision?"
+          },
+          {
+            "points": 600,
+            "answer": "Thor seeks this scientist's help to understand his visions",
+            "question": "Who is Erik Selvig?"
+          },
+          {
+            "points": 800,
+            "answer": "The name of Stark's robot drones that help civilians during battles",
+            "question": "What is the Iron Legion?"
+          },
+          {
+            "points": 1000,
+            "answer": "Ulysses Klaue tells the twins he is afraid of this sea creature",
+            "question": "What is a cuttlefish?"
+          }
+        ]
+      },
+      {
+        "name": "ANT-MAN",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Janet van Dyne is trapped in this subatomic dimension",
+            "question": "What is the Quantum Realm?"
+          },
+          {
+            "points": 400,
+            "answer": "Darren Cross plans to sell his Yellowjacket suits to this secret organization",
+            "question": "What is Hydra?"
+          },
+          {
+            "points": 600,
+            "answer": "A shrunken one of these armored vehicles hangs on Hank Pym's key chain",
+            "question": "What is a tank?"
+          },
+          {
+            "points": 800,
+            "answer": "Scott Lang is fired from this ice cream chain after his past comes out",
+            "question": "What is Baskin-Robbins?"
+          },
+          {
+            "points": 1000,
+            "answer": "Scott Lang has a master's degree in this field",
+            "question": "What is electrical engineering?"
+          }
+        ]
+      }
+    ]
+  }
+}

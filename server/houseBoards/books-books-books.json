@@ -1,0 +1,191 @@
+{
+  "title": "Children's Books",
+  "description": "Thirty clues on children's books: the parts of a book, pen names, famous characters, classic picture books, genres and authors. Adapted from a community-made game: https://jeopardylabs.com/print/books-books-books-422",
+  "topic": "everything-else",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "PARTS OF A BOOK",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The front of a book, showing its title and author",
+            "question": "What is the cover?"
+          },
+          {
+            "points": 400,
+            "answer": "This edge of a book shows the title, the author and the library call number on the shelf",
+            "question": "What is the spine?"
+          },
+          {
+            "points": 600,
+            "answer": "Many books are divided into these numbered sections",
+            "question": "What are chapters?"
+          },
+          {
+            "points": 800,
+            "answer": "Near the front of a book, this repeats the book's name and authors and gives the publisher",
+            "question": "What is the title page?"
+          },
+          {
+            "points": 1000,
+            "answer": "This date, usually on the back of the title page, tells when a book was published",
+            "question": "What is the copyright date?"
+          }
+        ]
+      },
+      {
+        "name": "THE PEN NAME IS MIGHTIER",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Theodor Geisel's pen name",
+            "question": "Who is Dr. Seuss?"
+          },
+          {
+            "points": 400,
+            "answer": "Samuel Clemens' pen name",
+            "question": "Who is Mark Twain?"
+          },
+          {
+            "points": 600,
+            "answer": "Charles Lutwidge Dodgson, author of Alice's Adventures in Wonderland, wrote as this",
+            "question": "Who is Lewis Carroll?"
+          },
+          {
+            "points": 800,
+            "answer": "Eric Arthur Blair wrote Animal Farm under this name",
+            "question": "Who is George Orwell?"
+          },
+          {
+            "points": 1000,
+            "answer": "J.K. Rowling writes her Cormoran Strike crime novels under this male pen name",
+            "question": "Who is Robert Galbraith?"
+          }
+        ]
+      },
+      {
+        "name": "LET'S GET LIT(ERARY)",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "I can't speak, but I get into mischief with my friend, the man in the yellow hat",
+            "question": "Who is Curious George?"
+          },
+          {
+            "points": 400,
+            "answer": "I live with 11 other little girls in an old house in Paris",
+            "question": "Who is Madeline?"
+          },
+          {
+            "points": 600,
+            "answer": "I spun the words \"Some Pig\", \"Terrific\", \"Radiant\" and \"Humble\" to save my friend Wilbur",
+            "question": "Who is Charlotte?"
+          },
+          {
+            "points": 800,
+            "answer": "I live in the Hundred Acre Wood, love honey, and my best human friend is Christopher Robin",
+            "question": "Who is Winnie-the-Pooh?"
+          },
+          {
+            "points": 1000,
+            "answer": "My brother gave me an old cupboard for my birthday, and it brings my plastic toys to life",
+            "question": "Who is Omri?"
+          }
+        ]
+      },
+      {
+        "name": "WAS IT SOMETHING I READ?",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Norman Bridwell's picture books about Emily Elizabeth's giant pet",
+            "question": "What is Clifford the Big Red Dog?"
+          },
+          {
+            "points": 400,
+            "answer": "Thing One and Thing Two first appear in this 1957 Dr. Seuss book",
+            "question": "What is The Cat in the Hat?"
+          },
+          {
+            "points": 600,
+            "answer": "Flopsy, Mopsy and Cotton-tail's naughty brother sneaks into Mr. McGregor's garden in this Beatrix Potter book",
+            "question": "What is The Tale of Peter Rabbit?"
+          },
+          {
+            "points": 800,
+            "answer": "In this Shel Silverstein book, an apple-bearing friend gives a boy everything until only a stump is left",
+            "question": "What is The Giving Tree?"
+          },
+          {
+            "points": 1000,
+            "answer": "It eats through one apple on Monday and two pears on Tuesday in this Eric Carle book",
+            "question": "What is The Very Hungry Caterpillar?"
+          }
+        ]
+      },
+      {
+        "name": "WHAT GENRE IS IT?",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "A Giraffe and a Half by Shel Silverstein, written in rhyming verse",
+            "question": "What is poetry?"
+          },
+          {
+            "points": 400,
+            "answer": "Encyclopedia Brown and the Case of the Midnight Visitor by Donald J. Sobol",
+            "question": "What is mystery?"
+          },
+          {
+            "points": 600,
+            "answer": "A Wrinkle in Time by Madeleine L'Engle",
+            "question": "What is science fiction (fantasy)?"
+          },
+          {
+            "points": 800,
+            "answer": "Alice's Adventures in Wonderland",
+            "question": "What is fantasy?"
+          },
+          {
+            "points": 1000,
+            "answer": "Island of the Blue Dolphins by Scott O'Dell, based on a real 1800s castaway",
+            "question": "What is historical fiction?"
+          }
+        ]
+      },
+      {
+        "name": "CHILDREN'S AUTHORS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "He wrote Charlie and the Chocolate Factory and Matilda",
+            "question": "Who is Roald Dahl?"
+          },
+          {
+            "points": 400,
+            "answer": "She wrote the Ramona Quimby books",
+            "question": "Who is Beverly Cleary?"
+          },
+          {
+            "points": 600,
+            "answer": "He wrote and illustrated Where the Wild Things Are",
+            "question": "Who is Maurice Sendak?"
+          },
+          {
+            "points": 800,
+            "answer": "She won the Newbery Medal for The Giver",
+            "question": "Who is Lois Lowry?"
+          },
+          {
+            "points": 1000,
+            "answer": "She won the Newbery Medal for Bridge to Terabithia",
+            "question": "Who is Katherine Paterson?"
+          }
+        ]
+      }
+    ]
+  }
+}

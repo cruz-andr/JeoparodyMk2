@@ -1,0 +1,71 @@
+{
+  "title": "World Geography: Flags, Countries and Capitals",
+  "description": "Thirty clues on geography: flags, countries, US state capitals, world capitals and landmarks from around the globe. Adapted from a community-made game: https://www.playfactile.com/jeopardy-game/trevangeography",
+  "topic": "geography",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "FLAGS",
+        "questions": [
+          { "points": 200, "answer": "The number of stars on the first official US flag", "question": "What is 13?" },
+          { "points": 400, "answer": "This Caribbean island nation's flag is black, green and gold, with a diagonal cross", "question": "What is Jamaica?" },
+          { "points": 600, "answer": "Its flag has the Union Jack in the corner, the Southern Cross and a large seven-pointed star", "question": "What is Australia?" },
+          { "points": 800, "answer": "The red cross on England's flag is named for this dragon-slaying patron of England", "question": "Who is Saint George?" },
+          { "points": 1000, "answer": "This Himalayan country has the only national flag that is not a rectangle", "question": "What is Nepal?" }
+        ]
+      },
+      {
+        "name": "COUNTRIES",
+        "questions": [
+          { "points": 200, "answer": "The largest country in the world by area", "question": "What is Russia?" },
+          { "points": 400, "answer": "The second-largest country by area, often called the coldest after Russia", "question": "What is Canada?" },
+          { "points": 600, "answer": "This South Pacific nation of about 330 islands has its capital at Suva", "question": "What is Fiji?" },
+          { "points": 800, "answer": "Africa's largest country by area", "question": "What is Algeria?" },
+          { "points": 1000, "answer": "With more than 800 languages, it is the most linguistically diverse country in the world", "question": "What is Papua New Guinea?" }
+        ]
+      },
+      {
+        "name": "STATE CAPITALS",
+        "questions": [
+          { "points": 200, "answer": "Delaware", "question": "What is Dover?" },
+          { "points": 400, "answer": "Louisiana", "question": "What is Baton Rouge?" },
+          { "points": 600, "answer": "Maryland", "question": "What is Annapolis?" },
+          { "points": 800, "answer": "Vermont", "question": "What is Montpelier?" },
+          { "points": 1000, "answer": "North Dakota", "question": "What is Bismarck?" }
+        ]
+      },
+      {
+        "name": "LANDMARKS",
+        "questions": [
+          { "points": 200, "answer": "The Suez Canal is in this country", "question": "What is Egypt?" },
+          { "points": 400, "answer": "The Forbidden City is in this capital", "question": "What is Beijing?" },
+          { "points": 600, "answer": "St. Basil's Cathedral stands on Red Square in this city", "question": "What is Moscow?" },
+          { "points": 800, "answer": "This Greek island's village of Oia is famous for its blue-domed churches", "question": "What is Santorini?" },
+          { "points": 1000, "answer": "The Great Pyramid stands on this plateau on the edge of Cairo", "question": "What is Giza?" }
+        ]
+      },
+      {
+        "name": "RANDOM TRIVIA",
+        "questions": [
+          { "points": 200, "answer": "The largest hot desert in the world", "question": "What is the Sahara?" },
+          { "points": 400, "answer": "It is the northernmost, westernmost and, because its Aleutian Islands cross the 180th meridian, easternmost US state", "question": "What is Alaska?" },
+          { "points": 600, "answer": "K2, the world's second-highest mountain, sits on the border of China and this country", "question": "What is Pakistan?" },
+          { "points": 800, "answer": "The deepest known point in the ocean, in the Mariana Trench", "question": "What is the Challenger Deep?" },
+          { "points": 1000, "answer": "Thanks to Earth's bulge at the equator, the summit of this Ecuadorian volcano is the point farthest from Earth's center", "question": "What is Chimborazo?" }
+        ]
+      },
+      {
+        "name": "COUNTRY CAPITALS",
+        "questions": [
+          { "points": 200, "answer": "Cuba", "question": "What is Havana?" },
+          { "points": 400, "answer": "Denmark", "question": "What is Copenhagen?" },
+          { "points": 600, "answer": "Guatemala", "question": "What is Guatemala City?" },
+          { "points": 800, "answer": "Sierra Leone", "question": "What is Freetown?" },
+          { "points": 1000, "answer": "Tuvalu", "question": "What is Funafuti?" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "title": "Food Around the World",
+  "description": "A world-food tour: restaurants, ingredients, fruits and vegetables, where familiar dishes come from, and a few kitchen facts. Adapted from a community-made game: https://jeopardylabs.com/print/food-food-food-2656",
+  "topic": "food-drink",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "RESTAURANTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The fast-food chain that sells the Big Mac",
+            "question": "What is McDonald's?"
+          },
+          {
+            "points": 400,
+            "answer": "Pizza chain with the slogan \"Better Ingredients. Better Pizza.\"",
+            "question": "What is Papa John's?"
+          },
+          {
+            "points": 600,
+            "answer": "Chain founded in Baldwin Park, California, in 1948, with a drive-thru two-way speaker box",
+            "question": "What is In-N-Out Burger?"
+          },
+          {
+            "points": 800,
+            "answer": "Dave Thomas founded this chain, known for square hamburger patties, and named it after his daughter",
+            "question": "What is Wendy's?"
+          },
+          {
+            "points": 1000,
+            "answer": "A French tire company's guide awards restaurants one to three of these",
+            "question": "What are Michelin stars?"
+          }
+        ]
+      },
+      {
+        "name": "INGREDIENTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "This fungus makes bread dough rise",
+            "question": "What is yeast?"
+          },
+          {
+            "points": 400,
+            "answer": "The classic topping spread on a carrot cake",
+            "question": "What is cream cheese frosting?"
+          },
+          {
+            "points": 600,
+            "answer": "Ladyfingers in tiramisu are soaked in this drink",
+            "question": "What is coffee (espresso)?"
+          },
+          {
+            "points": 800,
+            "answer": "This grain is the staple food for more than half the world's people",
+            "question": "What is rice?"
+          },
+          {
+            "points": 1000,
+            "answer": "Pesto genovese is made from basil, garlic, Parmesan, olive oil and these small, buttery seeds",
+            "question": "What are pine nuts?"
+          }
+        ]
+      },
+      {
+        "name": "FRUITS AND VEGETABLES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The fruit mashed to make guacamole",
+            "question": "What is an avocado?"
+          },
+          {
+            "points": 400,
+            "answer": "A peach with smooth, shiny skin instead of fuzz",
+            "question": "What is a nectarine?"
+          },
+          {
+            "points": 600,
+            "answer": "From 2013 to 2023 this pepper, bred by Ed Currie, held the Guinness record as the world's hottest",
+            "question": "What is the Carolina Reaper?"
+          },
+          {
+            "points": 800,
+            "answer": "Botanically a fruit, it was ruled a vegetable by the US Supreme Court in 1893",
+            "question": "What is a tomato?"
+          },
+          {
+            "points": 1000,
+            "answer": "Its Italian name, melanzana, is often traced to \"mela insana\", meaning \"crazy apple\"",
+            "question": "What is an eggplant (aubergine)?"
+          }
+        ]
+      },
+      {
+        "name": "WHERE IT COMES FROM",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Brie cheese comes from this country",
+            "question": "What is France?"
+          },
+          {
+            "points": 400,
+            "answer": "Gouda cheese is named after a city in this country",
+            "question": "What is the Netherlands?"
+          },
+          {
+            "points": 600,
+            "answer": "The smoky, paprika-spiced chorizo sausage comes from this European country",
+            "question": "What is Spain?"
+          },
+          {
+            "points": 800,
+            "answer": "Caesar salad was invented in Tijuana, in this country",
+            "question": "What is Mexico?"
+          },
+          {
+            "points": 1000,
+            "answer": "Kennett Square in this state calls itself the Mushroom Capital of the World",
+            "question": "What is Pennsylvania?"
+          }
+        ]
+      },
+      {
+        "name": "KITCHEN FACTS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Scoville scale measures this in chili peppers",
+            "question": "What is heat (spiciness)?"
+          },
+          {
+            "points": 400,
+            "answer": "In the 1830s ketchup was sold in pill form as this",
+            "question": "What is medicine?"
+          },
+          {
+            "points": 600,
+            "answer": "Saffron, the priciest spice by weight, comes from this part of a crocus flower",
+            "question": "What is the stigma?"
+          },
+          {
+            "points": 800,
+            "answer": "Created in Waco, Texas, in 1885, it is often called the oldest major US soft drink",
+            "question": "What is Dr Pepper?"
+          },
+          {
+            "points": 1000,
+            "answer": "Umami is often called the fifth one of these, after sweet, sour, salty and bitter",
+            "question": "What is taste?"
+          }
+        ]
+      },
+      {
+        "name": "DISHES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Enchiladas, tamales and pozole come from this country's cuisine",
+            "question": "What is Mexican?"
+          },
+          {
+            "points": 400,
+            "answer": "July 13 is National Day for this side dish in the US",
+            "question": "What are French fries?"
+          },
+          {
+            "points": 600,
+            "answer": "Raw fish in ceviche is \"cooked\" in the juice of this citrus fruit",
+            "question": "What is lime?"
+          },
+          {
+            "points": 800,
+            "answer": "Layers of pasta, ragù and béchamel baked together, a specialty of Bologna",
+            "question": "What is lasagna?"
+          },
+          {
+            "points": 1000,
+            "answer": "Airy chocolate dessert whose name is French for \"foam\"",
+            "question": "What is mousse?"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "World War II Review",
+  "description": "Thirty clues on the Second World War: its causes, the U.S. entry, the home front, the famous groups and plans, and the battles that won it. Adapted from a community-made game: https://jeopardylabs.com/play/world-war-2-review-173",
+  "topic": "history",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "CAUSES",
+        "questions": [
+          { "points": 200, "answer": "Hitler invaded this country on September 1, 1939, starting the war in Europe", "question": "What is Poland?" },
+          { "points": 400, "answer": "Germany and Italy were joined in the Axis by this Asian nation", "question": "What is Japan?" },
+          { "points": 600, "answer": "The policy of giving in to an aggressor's demands to avoid war, as Britain did at Munich in 1938", "question": "What is appeasement?" },
+          { "points": 800, "answer": "This 1919 treaty punished Germany for World War I and fed the resentment Hitler exploited", "question": "What is the Treaty of Versailles?" },
+          { "points": 1000, "answer": "Hitler's form of fascism, built on racist ideas and the persecution of Jews", "question": "What is Nazism?" }
+        ]
+      },
+      {
+        "name": "THE U.S. ENTERS THE WAR",
+        "questions": [
+          { "points": 200, "answer": "Japan's surprise attack on this US naval base in Hawaii brought America into the war", "question": "What is Pearl Harbor?" },
+          { "points": 400, "answer": "The US policy of staying out of foreign wars before 1941", "question": "What is isolationism?" },
+          { "points": 600, "answer": "The date FDR called \"a date which will live in infamy\"", "question": "What is December 7, 1941?" },
+          { "points": 800, "answer": "This 1941 program let the US send weapons and supplies to Britain and other Allies without paying up front", "question": "What is Lend-Lease?" },
+          { "points": 1000, "answer": "Japan's attack came after the US cut off its supply of this vital fuel", "question": "What is oil?" }
+        ]
+      },
+      {
+        "name": "THE HOME FRONT",
+        "questions": [
+          { "points": 200, "answer": "This bandana-wearing poster figure stood for the women who took factory jobs", "question": "Who is Rosie the Riveter?" },
+          { "points": 400, "answer": "He was president for most of the war, until his death in April 1945", "question": "Who is Franklin D. Roosevelt?" },
+          { "points": 600, "answer": "Government limits on buying sugar, gasoline, tires and other goods", "question": "What is rationing?" },
+          { "points": 800, "answer": "FDR's 1942 order that led to the internment of Japanese Americans", "question": "What is Executive Order 9066?" },
+          { "points": 1000, "answer": "This 1942 agreement with Mexico brought millions of Mexican men to work legally on US farms and railroads", "question": "What is the Bracero Program?" }
+        ]
+      },
+      {
+        "name": "WINNING THE WAR",
+        "questions": [
+          { "points": 200, "answer": "The first atomic bomb used in war fell on this Japanese city", "question": "What is Hiroshima?" },
+          { "points": 400, "answer": "Germany's \"lightning war\" strategy of fast tanks and planes", "question": "What is blitzkrieg?" },
+          { "points": 600, "answer": "This British prime minister led his country through most of the war", "question": "Who is Winston Churchill?" },
+          { "points": 800, "answer": "After the war the Allies divided this defeated country into four occupation zones", "question": "What is Germany?" },
+          { "points": 1000, "answer": "May 8, 1945, celebrated as the day Germany surrendered", "question": "What is V-E Day?" }
+        ]
+      },
+      {
+        "name": "WORLD WAR II ETC.",
+        "questions": [
+          { "points": 200, "answer": "The Nazi genocide of six million Jews", "question": "What is the Holocaust?" },
+          { "points": 400, "answer": "These Marines sent battlefield messages the Japanese never cracked, using their Native American language", "question": "Who are the Navajo Code Talkers?" },
+          { "points": 600, "answer": "The Allied landings on the beaches of Normandy on June 6, 1944", "question": "What is D-Day?" },
+          { "points": 800, "answer": "He became president when FDR died and decided to use the atomic bomb", "question": "Who is Harry Truman?" },
+          { "points": 1000, "answer": "Japan formally surrendered aboard this US battleship in Tokyo Bay", "question": "What is the USS Missouri?" }
+        ]
+      },
+      {
+        "name": "FAMOUS GROUPS & PLANS",
+        "questions": [
+          { "points": 200, "answer": "The first Black military pilots in the US armed forces, trained in Alabama", "question": "Who are the Tuskegee Airmen?" },
+          { "points": 400, "answer": "The secret US program to build the atomic bomb", "question": "What is the Manhattan Project?" },
+          { "points": 600, "answer": "The US strategy of capturing selected Pacific islands as stepping stones toward Japan", "question": "What is island hopping?" },
+          { "points": 800, "answer": "Nickname of the American volunteer pilots who flew for China against Japan", "question": "Who are the Flying Tigers?" },
+          { "points": 1000, "answer": "The nickname of the plutonium bomb dropped on Nagasaki", "question": "What is Fat Man?" }
+        ]
+      }
+    ]
+  }
+}

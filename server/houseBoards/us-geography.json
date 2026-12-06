@@ -1,0 +1,191 @@
+{
+  "title": "US Geography",
+  "description": "Thirty clues on United States geography: the states, their famous cities, the water, the landforms and the landmarks. Adapted from a community-made game: https://jeopardylabs.com/play/us-geography-455",
+  "topic": "geography",
+  "featured": false,
+  "board": {
+    "version": 1,
+    "categories": [
+      {
+        "name": "STATES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "I am on the west coast and my state capital is Olympia.",
+            "question": "What is Washington?"
+          },
+          {
+            "points": 400,
+            "answer": "I am a southern state, and most of me is a peninsula",
+            "question": "What is Florida?"
+          },
+          {
+            "points": 600,
+            "answer": "I am the smallest state.",
+            "question": "What is Rhode Island?"
+          },
+          {
+            "points": 800,
+            "answer": "I am in the Midwest Region and my state capital is Des Moines",
+            "question": "What is Iowa?"
+          },
+          {
+            "points": 1000,
+            "answer": "I am the only state not on the North American mainland, the only state that is an archipelago, and the only state in the tropics.",
+            "question": "What is Hawaii?"
+          }
+        ]
+      },
+      {
+        "name": "FAMOUS CITIES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The nation's capital, on the northern bank of the Potomac River",
+            "question": "What is Washington, D.C.?"
+          },
+          {
+            "points": 400,
+            "answer": "Its nickname is the Big Apple.",
+            "question": "What is New York City?"
+          },
+          {
+            "points": 600,
+            "answer": "It is the most populous city in the U.S. state of Nevada",
+            "question": "What is Las Vegas?"
+          },
+          {
+            "points": 800,
+            "answer": "French fur traders founded it in 1764 near where the Missouri meets the Mississippi, naming it for a French king",
+            "question": "What is St. Louis?"
+          },
+          {
+            "points": 1000,
+            "answer": "Spanish governor Felipe de Neve founded it in 1781; it became American after the Mexican-American War",
+            "question": "What is Los Angeles?"
+          }
+        ]
+      },
+      {
+        "name": "WATER",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "Five states, including Oregon, touch this body of water",
+            "question": "What is the Pacific Ocean?"
+          },
+          {
+            "points": 400,
+            "answer": "This body of water borders the states of the East Coast",
+            "question": "What is the Atlantic Ocean?"
+          },
+          {
+            "points": 600,
+            "answer": "The largest of the five Great Lakes, it borders Minnesota, Wisconsin and Michigan",
+            "question": "What is Lake Superior?"
+          },
+          {
+            "points": 800,
+            "answer": "The longest waterway in the United States, it joins the Mississippi just north of St. Louis",
+            "question": "What is the Missouri River?"
+          },
+          {
+            "points": 1000,
+            "answer": "The largest saltwater body in the Western Hemisphere, it lies just northwest of Utah's capital",
+            "question": "What is the Great Salt Lake?"
+          }
+        ]
+      },
+      {
+        "name": "PHYSICAL FEATURES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The largest range in the US, running from New Mexico up into Canada",
+            "question": "What are the Rocky Mountains?"
+          },
+          {
+            "points": 400,
+            "answer": "The oldest range in the US, running from Alabama up into Canada",
+            "question": "What are the Appalachian Mountains?"
+          },
+          {
+            "points": 600,
+            "answer": "This vast grassland region is called the \"breadbasket\" of the US",
+            "question": "What is the Great Plains?"
+          },
+          {
+            "points": 800,
+            "answer": "This waterway, which carved the Grand Canyon, is running low and supplies water to much of the Southwest",
+            "question": "What is the Colorado River?"
+          },
+          {
+            "points": 1000,
+            "answer": "The number of US states that border the Gulf of Mexico",
+            "question": "What is five?"
+          }
+        ]
+      },
+      {
+        "name": "LANDMARKS",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "The Alamo is in this state",
+            "question": "What is Texas?"
+          },
+          {
+            "points": 400,
+            "answer": "Mount Rushmore is in this state",
+            "question": "What is South Dakota?"
+          },
+          {
+            "points": 600,
+            "answer": "The Grand Canyon is in this state",
+            "question": "What is Arizona?"
+          },
+          {
+            "points": 800,
+            "answer": "The Gateway Arch is in this state",
+            "question": "What is Missouri?"
+          },
+          {
+            "points": 1000,
+            "answer": "Old Faithful geyser is in this state",
+            "question": "What is Wyoming?"
+          }
+        ]
+      },
+      {
+        "name": "SCRAMBLED STATES",
+        "questions": [
+          {
+            "points": 200,
+            "answer": "DEVANA",
+            "question": "What is Nevada?"
+          },
+          {
+            "points": 400,
+            "answer": "DIANNIA",
+            "question": "What is Indiana?"
+          },
+          {
+            "points": 600,
+            "answer": "TOMANAN",
+            "question": "What is Montana?"
+          },
+          {
+            "points": 800,
+            "answer": "LOROODAC",
+            "question": "What is Colorado?"
+          },
+          {
+            "points": 1000,
+            "answer": "SEPNYNALAIVN",
+            "question": "What is Pennsylvania?"
+          }
+        ]
+      }
+    ]
+  }
+}
